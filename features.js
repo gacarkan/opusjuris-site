@@ -600,14 +600,6 @@ module.exports = [
     ],
     "shots": [
       {
-        "src": "s-bv-full.jpg",
-        "w": 1488,
-        "h": 1050,
-        "display": 1100,
-        "full": true,
-        "alt": "The Brief Validator analyzing the opposing side's verified answer in a sample case"
-      },
-      {
         "src": "s-bv-analysis.jpg",
         "w": 1410,
         "h": 890,
