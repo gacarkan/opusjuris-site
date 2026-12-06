@@ -107,12 +107,12 @@ module.exports = [
     ],
     "shots": [
       {
-        "src": "s-sections-blur.jpg",
+        "src": "s-sections-soft.jpg",
         "w": 1920,
         "h": 885,
         "full": true,
         "display": 1100,
-        "alt": "The Precision Drafting workspace on a sample memorandum of law, shown blurred"
+        "alt": "The Precision Drafting workspace on a sample memorandum of law, shown slightly blurred"
       }
     ]
   },
@@ -152,12 +152,12 @@ module.exports = [
         "alt": "Cases and statutes from a sample brief, each checked"
       },
       {
-        "src": "s-research-pdf.jpg",
-        "w": 1264,
-        "h": 861,
+        "src": "s-research-pdf2.jpg",
+        "w": 1920,
+        "h": 1080,
         "full": true,
-        "display": 1000,
-        "alt": "A decision opened as a PDF in the research panel, beside the tools to cite it and read the decisions that cite it"
+        "display": 1100,
+        "alt": "A decision as a PDF, two pages across, with the assistant and the list of citing decisions open beside it"
       }
     ]
   },
@@ -295,6 +295,14 @@ module.exports = [
     ],
     "shots": [
       {
+        "src": "s-discovery-steps.jpg",
+        "w": 1920,
+        "h": 680,
+        "full": true,
+        "display": 1100,
+        "alt": "Discovery for a sample matter: the steps across the top, the case summary and the sets to serve"
+      },
+      {
         "src": "s-discovery-full.jpg",
         "w": 1910,
         "h": 1050,
@@ -363,12 +371,12 @@ module.exports = [
     "description": "Case Explorer in Opus Juris: every document of the matter in one place, and answers about the case drawn from its files.",
     "shots": [
       {
-        "src": "s-explorer-full.jpg",
-        "w": 1600,
-        "h": 800,
+        "src": "s-explorer-chat.jpg",
+        "w": 1920,
+        "h": 1050,
         "full": true,
         "display": 1100,
-        "alt": "Case Explorer listing the files of a sample matter"
+        "alt": "Case Explorer on a sample matter: the file list above, the AI chat box below for questions about the case"
       }
     ],
     "notes": [
@@ -377,8 +385,8 @@ module.exports = [
         "Pleadings, correspondence, discovery and exhibits, organized and shared with the team."
       ],
       [
-        "Ask the file.",
-        "Facts, dates, deadlines and arguments, answered from the documents themselves."
+        "Ask AI about the case.",
+        "Type a question in the chat box and get facts, dates, deadlines and arguments answered from the case documents themselves."
       ],
       [
         "Scanned papers count too.",
