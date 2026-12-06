@@ -49,7 +49,7 @@ module.exports = [
         "w": 560,
         "h": 600,
         "alt": "A page of a memorandum of law drafted for a sample motion"
-      }
+      },{"src":"s-sd-plan.jpg","w":610,"h":600,"alt":"The plan for a sample motion: the papers, what each one does, and what must be fixed before filing","row":true},{"src":"s-sd-facts.jpg","w":610,"h":600,"alt":"Facts of a sample case, grouped by topic and marked supporting, critical or context","row":true},{"src":"s-sd-args.jpg","w":610,"h":600,"alt":"The arguments of a sample memorandum of law, point by point","row":true}
     ]
   },
   {
