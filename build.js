@@ -38,17 +38,10 @@ const docs = fs.readdirSync(path.join(here, "legal")).filter((f) => f.endsWith("
   const title = (content.match(/<h1>([^<]+)<\/h1>/) || [, f])[1];
   return { name: f, title, html: docTemplate.replace("__TITLE__", title + " | Opus Juris").replace("__CONTENT__", content).replace(/__ENTITY__/g, ENTITY).replace(/__ADDRESS__/g, ADDRESS.join("<br>")) };
 });
-// The feature pages: the headline, the large screenshot, two notes, a row per detail, then the other features.
+// The feature pages: the headline, one tight screenshot faded at its edges, the notes, then the other features.
 const featureTemplate = fill(fs.readFileSync(path.join(here, "feature-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER);
 const img = (i, cls) => `<img class="pic${cls ? " " + cls : ""}" src="img/${i.src || i.img}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy">`;
 const featurePages = FEATURES.map((f) => {
-  const rows = f.rows.map((r) => `      <div class="feature${r.wide ? " wideimg-only" : r.narrow ? " tall" : ""}">
-        <div class="text">
-          <h2>${esc(r.t)}</h2>
-          <p>${esc(r.p)}</p>
-        </div>
-        ${img(r, r.narrow ? "narrow" : "")}
-      </div>`).join("\n");
   const others = FEATURES.filter((o) => o.slug !== f.slug).map((o) => `<a href="${o.slug}.html"><strong>${esc(o.menu)}</strong><span>${esc(o.blurb)}</span></a>`).join("");
   const content = `  <div class="wrap">
     <div class="hero">
@@ -58,15 +51,12 @@ const featurePages = FEATURES.map((f) => {
       <a class="btn" href="demo.html">Request a demo</a>
     </div>
   </div>
-  <div class="wide">
+  <div class="wrap">
     <div class="band">
-      ${img(f.hero).replace(' loading="lazy"', "")}
+      <div class="shot" style="max-width:${f.hero.w}px">${img(f.hero).replace(' loading="lazy"', "")}</div>
       <div class="band-notes">
 ${f.notes.map((n) => `        <div><strong>${esc(n[0])}</strong> ${esc(n[1])}</div>`).join("\n")}
       </div>
-    </div>
-    <div class="features">
-${rows}
     </div>
   </div>
   <div class="wrap">
