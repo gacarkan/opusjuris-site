@@ -109,22 +109,31 @@ module.exports = [
         "h": 1070,
         "alt": "Smart Drafting on a sample motion for summary judgment",
         "full": true
-      },
+      }
+    ],
+    "sections": [
       {
-        "src": "s-sd-facts.jpg",
-        "w": 610,
-        "display": 340,
-        "h": 600,
-        "alt": "Facts of a sample case, grouped by topic and marked supporting, critical or context",
-        "row": true
-      },
-      {
-        "src": "s-sd-args.jpg",
-        "w": 610,
-        "display": 340,
-        "h": 600,
-        "alt": "The arguments of a sample memorandum of law, point by point",
-        "row": true
+        "title": "The facts and the arguments, laid out.",
+        "text": "Before a word is drafted, the case is organized for you: every fact grouped by topic and marked supporting, critical or context, and every point of the memorandum with the reasons behind it.",
+        "max": 1200,
+        "shots": [
+          {
+            "src": "s-sd-facts2.jpg",
+            "w": 616,
+            "h": 810,
+            "display": 560,
+            "full": true,
+            "alt": "Facts of a sample case, grouped by topic and marked supporting, critical or context"
+          },
+          {
+            "src": "s-sd-args2.jpg",
+            "w": 616,
+            "h": 810,
+            "display": 560,
+            "full": true,
+            "alt": "The arguments of a sample memorandum of law, point by point"
+          }
+        ]
       }
     ]
   },
