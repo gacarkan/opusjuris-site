@@ -11,6 +11,55 @@
 // lists the rest of the app instead of showing screenshots.
 module.exports = [
   {
+    "slug": "ai-assisted-drafting",
+    "menu": "AI Assisted Drafting",
+    "blurb": "The boilerplate filled in from the case itself.",
+    "eyebrow": "AI Assisted Drafting",
+    "title": "The boilerplate, filled in from the case itself.",
+    "lead": "Every court paper repeats the same details: the court, the index number, the parties, the dates. Opus Juris reads the case documents, learns the case, and fills them in for you, so you start with the substance instead of the caption.",
+    "description": "AI Assisted Drafting in Opus Juris: the AI learns the case from its documents and fills in the court name, index or docket number, parties and dates in every paper, and keeps learning as you draft.",
+    "side": true,
+    "notes": [
+      [
+        "Learns the case from its documents.",
+        "Pleadings, orders and correspondence teach the AI who the parties are, which court hears the matter and where the case stands."
+      ],
+      [
+        "Boilerplate filled in for you.",
+        "Court name, index or docket number, parties, judge, court address and key dates go into every paper without retyping."
+      ],
+      [
+        "Keeps learning as you draft.",
+        "As the papers take shape, what you write and what you add to the file teaches it more, so each new document starts further along."
+      ],
+      [
+        "Every value shown with its source.",
+        "Each filled field says where it came from, the case file, a lookup or the assistant, so you can check it at a glance and change anything."
+      ],
+      [
+        "Template driven, in your format.",
+        "Papers are built from your firm’s own templates, so captions, layout and signature blocks look the way you want, and you can customize them at any time."
+      ],
+      [
+        "Flexible where it helps.",
+        "Generative AI does the writing where judgment and language matter, inside the structure your templates set."
+      ],
+      [
+        "Control over the drafting.",
+        "This is not another chat box that hands back a block of text. You decide what goes where, review every value and every section, and nothing is final until you say so."
+      ]
+    ],
+    "shots": [
+      {
+        "src": "s-ai-vars.jpg",
+        "w": 625,
+        "h": 705,
+        "display": 560,
+        "alt": "Details of a sample motion filled in from the case: index number, client, court address, return date and the relief requested, each with its source"
+      }
+    ]
+  },
+  {
     "slug": "smart-drafting",
     "menu": "Smart Drafting",
     "blurb": "Cut drafting time while staying in control.",
