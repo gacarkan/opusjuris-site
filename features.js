@@ -179,6 +179,53 @@ module.exports = [
         "display": 1100,
         "alt": "The Precision Drafting workspace on a sample memorandum of law, shown slightly blurred"
       }
+    ],
+    "sections": [
+      {
+        "title": "Tables built for you, always up to date.",
+        "text": "The table of contents and the table of authorities are generated from the paper itself: every heading and point with its page, every case, statute and rule with each page that cites it. Change the paper and both tables follow.",
+        "max": 1100,
+        "shots": [
+          {
+            "src": "s-pd-toc.jpg",
+            "w": 670,
+            "h": 420,
+            "display": 520,
+            "full": true,
+            "alt": "A table of contents generated for a sample memorandum of law"
+          },
+          {
+            "src": "s-pd-toa.jpg",
+            "w": 670,
+            "h": 475,
+            "display": 520,
+            "full": true,
+            "alt": "A table of authorities generated for a sample memorandum of law, with cases and statutes and their pages"
+          }
+        ]
+      },
+      {
+        "title": "Write right on the page.",
+        "text": "Click into the paper and type, just as in any word processor. Select a passage, say what should change, and AI rewrites only that text for you to keep or discard.",
+        "shots": [
+          {
+            "src": "s-pd-type.jpg",
+            "w": 850,
+            "h": 590,
+            "display": 600,
+            "full": true,
+            "alt": "Typing into the argument of a sample memorandum of law, right on the page"
+          },
+          {
+            "src": "s-pd-select.jpg",
+            "w": 850,
+            "h": 605,
+            "display": 600,
+            "full": true,
+            "alt": "A sentence selected in a sample memorandum, with the box to ask AI to change it"
+          }
+        ]
+      }
     ]
   },
   {
@@ -382,14 +429,6 @@ module.exports = [
     ],
     "shots": [
       {
-        "src": "s-discovery-steps.jpg",
-        "w": 1920,
-        "h": 680,
-        "full": true,
-        "display": 1100,
-        "alt": "Discovery for a sample matter: the steps across the top, the case summary and the sets to serve"
-      },
-      {
         "src": "s-discovery-full.jpg",
         "w": 1910,
         "h": 1050,
@@ -398,54 +437,30 @@ module.exports = [
         "alt": "Interrogatories drafted for a sample matter, each with the reason for the request"
       },
       {
-        "src": "s-discovery.jpg",
-        "w": 816,
-        "h": 640,
-        "alt": "A page of interrogatories drafted for a sample matter"
-      },
-      {
-        "src": "s-discovery-response.jpg",
-        "w": 1590,
-        "h": 330,
-        "alt": "A response to an interrogatory with its objection"
-      }
-    ]
-  },
-  {
-    "slug": "trial-toolkit",
-    "menu": "Trial Toolkit",
-    "blurb": "Walk into trial organized.",
-    "eyebrow": "Trial Toolkit",
-    "title": "Walk into trial organized.",
-    "lead": "Trial preparation is scattered across calendars, motions, memoranda and exhibit lists. The Trial Toolkit keeps the whole trial in one place, so nothing is missed when it counts.",
-    "description": "Trial Toolkit in Opus Juris: the trial's dates, motions, memoranda, daily logs and exhibits kept in one place.",
-    "shots": [
-      {
-        "src": "s-trial-full.jpg",
-        "w": 1600,
-        "h": 970,
+        "src": "s-discovery-steps.jpg",
+        "w": 1920,
+        "h": 680,
         "full": true,
         "display": 1100,
-        "alt": "The case overview of a sample trial: judge, courtroom, trial and conference dates, opposing counsel"
+        "alt": "Discovery for a sample matter: the steps across the top, the case summary and the sets to serve"
       }
     ],
-    "notes": [
-      [
-        "Every date in view.",
-        "Trial, conference and filing deadlines together with the case."
-      ],
-      [
-        "Motions tracked.",
-        "Pretrial motions and where each one stands, in one list."
-      ],
-      [
-        "A record of each day.",
-        "Daily logs that keep the trial's story straight."
-      ],
-      [
-        "Exhibits ready.",
-        "Exhibits followed from the binder to the courtroom."
-      ]
+    "sections": [
+      {
+        "title": "Served and answered, generated from your input.",
+        "text": "Pick the case and the sets, and Opus Juris writes the demands you serve and the responses you owe, ready to sign in the court's format.",
+        "max": 340,
+        "shots": [
+          {
+            "src": "s-discovery.jpg",
+            "w": 816,
+            "h": 640,
+            "display": 320,
+            "full": true,
+            "alt": "A preview of interrogatories generated for a sample matter"
+          }
+        ]
+      }
     ]
   },
   {
@@ -482,6 +497,43 @@ module.exports = [
       [
         "Nothing gets lost.",
         "Everyone on the matter works from the same files."
+      ]
+    ]
+  },
+  {
+    "slug": "trial-toolkit",
+    "menu": "Trial Toolkit",
+    "blurb": "Walk into trial organized.",
+    "eyebrow": "Trial Toolkit",
+    "title": "Walk into trial organized.",
+    "lead": "Trial preparation is scattered across calendars, motions, memoranda and exhibit lists. The Trial Toolkit keeps the whole trial in one place, so nothing is missed when it counts.",
+    "description": "Trial Toolkit in Opus Juris: the trial's dates, motions, memoranda, daily logs and exhibits kept in one place.",
+    "shots": [
+      {
+        "src": "s-trial-full.jpg",
+        "w": 1600,
+        "h": 970,
+        "full": true,
+        "display": 1100,
+        "alt": "The case overview of a sample trial: judge, courtroom, trial and conference dates, opposing counsel"
+      }
+    ],
+    "notes": [
+      [
+        "Every date in view.",
+        "Trial, conference and filing deadlines together with the case."
+      ],
+      [
+        "Motions tracked.",
+        "Pretrial motions and where each one stands, in one list."
+      ],
+      [
+        "A record of each day.",
+        "Daily logs that keep the trial's story straight."
+      ],
+      [
+        "Exhibits ready.",
+        "Exhibits followed from the binder to the courtroom."
       ]
     ]
   },

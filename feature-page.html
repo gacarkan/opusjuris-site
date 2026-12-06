@@ -23,6 +23,11 @@ __SHARED_CSS__
 .shot-row { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 40px); max-width: 900px; margin: 56px auto 0; align-items: start; justify-items: center; }
 .shot-row .shot { margin: 0; }
 @media (max-width: 820px) { .shot-row { grid-template-columns: 1fr; } }
+/* A section of its own: a heading, a line of text and its pictures. */
+.feat-sec { margin-top: 104px; text-align: center; }
+.feat-sec h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); margin: 0 0 12px; }
+.feat-sec p { max-width: 62ch; margin: 0 auto; color: var(--ink-2); font-size: 1.12rem; line-height: 1.55; }
+.feat-sec .shot-row { margin-top: 40px; }
 /* The rest of the app, as a grid of short cards. */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px 40px; max-width: 1200px; margin-inline: auto; }
 .cards div { display: grid; gap: 6px; padding-top: 18px; border-top: 1px solid var(--rule); }
