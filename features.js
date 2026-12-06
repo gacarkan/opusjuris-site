@@ -650,6 +650,17 @@ module.exports = [
         "An assistant on the selection.",
         "Highlight a passage and ask to tighten, formalize or strengthen it; the rewrite drops back into the document in one click."
       ]
+    ],
+    "side": true,
+    "shots": [
+      {
+        "src": "s-bv-full.jpg",
+        "w": 1488,
+        "h": 1050,
+        "display": 720,
+        "full": true,
+        "alt": "Every citation checked and the filing analyzed, from a sample case"
+      }
     ]
   },
   {
