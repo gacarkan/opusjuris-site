@@ -34,6 +34,22 @@ module.exports = [
       [
         "Your call at every step.",
         "Nothing leaves the office until you are satisfied with it."
+      ],
+      [
+        "Facts you can trust.",
+        "Every fact traces back to a document in the case file, so nothing in the papers is unsupported."
+      ],
+      [
+        "Arguments that hold together.",
+        "Each point of the memorandum lines up with the facts and authorities behind it."
+      ],
+      [
+        "Fewer surprises at filing.",
+        "Gaps and loose ends surface while there is still time to fix them, not after the papers are served."
+      ],
+      [
+        "In your firm's own format.",
+        "Papers come out in your templates, with your captions and signature blocks, ready to file."
       ]
     ],
     "shots": [
@@ -46,12 +62,21 @@ module.exports = [
         "full": true
       },
       {
-        "src": "s-drafting.jpg",
-        "w": 560,
-        "display": 420,
+        "src": "s-sd-facts.jpg",
+        "w": 610,
+        "display": 340,
         "h": 600,
-        "alt": "A page of a memorandum of law drafted for a sample motion"
-      },{"src":"s-sd-plan.jpg","w":610,"display":340,"h":600,"alt":"The plan for a sample motion: the papers, what each one does, and what must be fixed before filing","row":true},{"src":"s-sd-facts.jpg","w":610,"display":340,"h":600,"alt":"Facts of a sample case, grouped by topic and marked supporting, critical or context","row":true},{"src":"s-sd-args.jpg","w":610,"display":340,"h":600,"alt":"The arguments of a sample memorandum of law, point by point","row":true}
+        "alt": "Facts of a sample case, grouped by topic and marked supporting, critical or context",
+        "row": true
+      },
+      {
+        "src": "s-sd-args.jpg",
+        "w": 610,
+        "display": 340,
+        "h": 600,
+        "alt": "The arguments of a sample memorandum of law, point by point",
+        "row": true
+      }
     ]
   },
   {

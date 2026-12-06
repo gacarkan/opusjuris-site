@@ -55,7 +55,7 @@ ${notes}
       </div>` : [shots[0] ? shot(shots[0], 0) : "", notes].filter(Boolean).join("\n");
   // Shots marked row sit side by side, three across.
   const rest = shots.slice(1), plain = rest.filter((i) => !i.row), row = rest.filter((i) => i.row);
-  const rowHtml = row.length ? `      <div class="shot-row">\n${row.map((i) => shot(i, 1)).join("\n")}\n      </div>` : "";
+  const rowHtml = row.length ? `      <div class="shot-row" style="--n:${row.length}">\n${row.map((i) => shot(i, 1)).join("\n")}\n      </div>` : "";
   const body = [top, cards, ...plain.map((i) => shot(i, 1)), rowHtml].filter(Boolean).join("\n");
   const content = `  <div class="wrap">
     <div class="hero">
