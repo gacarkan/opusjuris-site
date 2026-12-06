@@ -134,9 +134,13 @@ module.exports = [
     "blurb": "AI-assisted drafting, section by section.",
     "eyebrow": "Precision Drafting",
     "title": "AI-assisted drafting, section by section.",
-    "lead": "Some papers need a careful hand on every paragraph. Precision Drafting lets you build the document section by section, with AI assistance at your side and every citation checked before it is filed.",
+    "lead": "Precision Drafting is a smart word processor for court papers. Type right on the page, just as you would in any word processing software, while AI assistance works at your side and every citation is checked before the paper is filed.",
     "description": "Precision Drafting in Opus Juris: AI-assisted drafting section by section in the firm’s court-ready templates, with every citation checked as you write.",
     "notes": [
+      [
+        "A smart word processor.",
+        "Type, edit and format directly on the page, the way you already work in a word processor, with the paper laid out as it will be filed."
+      ],
       [
         "AI assisted, attorney led.",
         "Suggestions and rewrites when you ask for them; the words that go out are yours."
