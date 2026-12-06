@@ -38,7 +38,7 @@ module.exports = [
       ],
       [
         "Template driven, in your format.",
-        "Papers are built from your firm’s own templates, so captions, layout and signature blocks look the way you want, and you can customize them at any time."
+        "Court-ready templates are provided, and the firm can customize every one of them: captions, layout, signature blocks and wording, so every paper looks the way the firm wants."
       ],
       [
         "Flexible where it helps.",
