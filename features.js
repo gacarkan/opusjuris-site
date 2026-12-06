@@ -80,6 +80,43 @@ module.exports = [
     ]
   },
   {
+    "slug": "precision-drafting",
+    "menu": "Precision Drafting",
+    "blurb": "AI-assisted drafting, section by section.",
+    "eyebrow": "Precision Drafting",
+    "title": "AI-assisted drafting, section by section.",
+    "lead": "Some papers need a careful hand on every paragraph. Precision Drafting lets you build the document section by section, with AI assistance at your side and every citation checked before it is filed.",
+    "description": "Precision Drafting in Opus Juris: AI-assisted drafting section by section in the firm’s court-ready templates, with every citation checked as you write.",
+    "notes": [
+      [
+        "AI assisted, attorney led.",
+        "Suggestions and rewrites when you ask for them; the words that go out are yours."
+      ],
+      [
+        "One section at a time.",
+        "Work on the part that matters now without losing sight of the whole paper."
+      ],
+      [
+        "Citations checked as you write.",
+        "Every case and statute verified against the law itself before the papers leave the office."
+      ],
+      [
+        "Court-ready from the start.",
+        "The firm’s templates carry the caption, the format and the signature block, so the document is ready to file when the writing is done."
+      ]
+    ],
+    "shots": [
+      {
+        "src": "s-sections-blur.jpg",
+        "w": 1920,
+        "h": 885,
+        "full": true,
+        "display": 1100,
+        "alt": "The Precision Drafting workspace on a sample memorandum of law, shown blurred"
+      }
+    ]
+  },
+  {
     "slug": "legal-research",
     "side": true,
     "menu": "Legal Research and Citation Validation",
@@ -113,6 +150,14 @@ module.exports = [
         "display": 820,
         "h": 590,
         "alt": "Cases and statutes from a sample brief, each checked"
+      },
+      {
+        "src": "s-research-pdf.jpg",
+        "w": 1264,
+        "h": 861,
+        "full": true,
+        "display": 1000,
+        "alt": "A decision opened as a PDF in the research panel, beside the tools to cite it and read the decisions that cite it"
       }
     ]
   },
@@ -150,6 +195,13 @@ module.exports = [
         "display": 820,
         "h": 540,
         "alt": "Part of the analysis of a sample memorandum of law"
+      },
+      {
+        "src": "s-analysis-panels.jpg",
+        "w": 1095,
+        "h": 660,
+        "display": 1000,
+        "alt": "Part of a review of a sample memorandum: unanswered counterarguments and how each authority checks out"
       }
     ]
   },
@@ -177,11 +229,12 @@ module.exports = [
     ],
     "shots": [
       {
-        "src": "s-transcript.jpg",
-        "w": 648,
-        "h": 430,
-        "alt": "An answer about a witness’s testimony with page and line cites",
-        "display": 480
+        "src": "s-transcript-full.jpg",
+        "w": 1910,
+        "h": 1050,
+        "full": true,
+        "display": 1100,
+        "alt": "Transcript Analyzer on a sample deposition: a question, the answer with page and line cites, and the transcript beside it"
       }
     ]
   },
@@ -209,11 +262,12 @@ module.exports = [
     ],
     "shots": [
       {
-        "src": "s-exhibit.jpg",
-        "w": 810,
-        "h": 528,
-        "alt": "Two exhibits of a sample matter, lettered and titled",
-        "display": 560
+        "src": "s-exhibit-full.jpg",
+        "w": 1920,
+        "h": 1050,
+        "full": true,
+        "display": 1100,
+        "alt": "Exhibit Creator on a sample matter: lettered exhibits on the left, the list of exhibits in the preview on the right"
       }
     ]
   },
@@ -241,16 +295,18 @@ module.exports = [
     ],
     "shots": [
       {
+        "src": "s-discovery-full.jpg",
+        "w": 1910,
+        "h": 1050,
+        "full": true,
+        "display": 1100,
+        "alt": "Interrogatories drafted for a sample matter, each with the reason for the request"
+      },
+      {
         "src": "s-discovery.jpg",
         "w": 816,
         "h": 640,
         "alt": "A page of interrogatories drafted for a sample matter"
-      },
-      {
-        "src": "s-discovery-requests.jpg",
-        "w": 1560,
-        "h": 170,
-        "alt": "A proposed interrogatory with the reason for the request"
       },
       {
         "src": "s-discovery-response.jpg",
@@ -270,9 +326,11 @@ module.exports = [
     "description": "Trial Toolkit in Opus Juris: the trial's dates, motions, memoranda, daily logs and exhibits kept in one place.",
     "shots": [
       {
-        "src": "s-trial.jpg",
-        "w": 1538,
-        "h": 556,
+        "src": "s-trial-full.jpg",
+        "w": 1600,
+        "h": 970,
+        "full": true,
+        "display": 1100,
         "alt": "The case overview of a sample trial: judge, courtroom, trial and conference dates, opposing counsel"
       }
     ],
@@ -305,11 +363,12 @@ module.exports = [
     "description": "Case Explorer in Opus Juris: every document of the matter in one place, and answers about the case drawn from its files.",
     "shots": [
       {
-        "src": "s-explorer.jpg",
-        "w": 600,
-        "h": 150,
-        "alt": "Questions the assistant offers about a case",
-        "display": 600
+        "src": "s-explorer-full.jpg",
+        "w": 1600,
+        "h": 800,
+        "full": true,
+        "display": 1100,
+        "alt": "Case Explorer listing the files of a sample matter"
       }
     ],
     "notes": [
