@@ -37,4 +37,4 @@ invented as a statistic.
 ## Product feature pages
 
 - features.js lists the feature pages (slug, menu label, copy, screenshots). build.js renders each through feature-page.html to dist/<slug>.html, served at /<slug>, and builds the header's Product features menu (on every page) from the same list.
-- Each page shows one tight screenshot, img/s-*.jpg, faded at its edges so it gives a feel without showing the workflow. They are taken from a made-up sample matter (Harbor Point Supply LLC v. Meridian Fabrication Corp.). Never a real client's case, and no firm names or addresses in the frame.
+- Screenshots are img/s-*.jpg: tight crops faded at the edges (or one full window, slightly blurred, on Smart Drafting), so they give a feel without showing the workflow. They are taken from a made-up sample matter (Harbor Point Supply LLC v. Meridian Fabrication Corp.). Never a real client's case, and no firm names or addresses in the frame.

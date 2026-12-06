@@ -2,9 +2,13 @@
 // renders each through feature-page.html to dist/<slug>.html (served at
 // /<slug>) and lists them in the header's Product features menu.
 //
-// The screenshot on each page is one tight crop (the page fades it at the edges) so it gives a feel without showing the workflow. It is of a made-up sample matter (Harbor Point Supply LLC v.
-// Meridian Fabrication Corp.); never a real client's case. Copy rules: no em
-// or en dashes, no vendor names, no invented statistics.
+// Screenshots are tight crops of a made-up sample matter (Harbor Point Supply
+// LLC v. Meridian Fabrication Corp.), faded at the edges so they give a feel
+// without showing the workflow; never a real client's case. A shot marked full
+// is a whole window, slightly blurred. display caps the width it is shown at.
+// The copy says what each tool solves, not how it works. Copy rules: no em or
+// en dashes, no vendor names, no invented statistics. A page with cards (more)
+// lists the rest of the app instead of showing screenshots.
 module.exports = [
   {
     "slug": "smart-drafting",
@@ -12,47 +16,51 @@ module.exports = [
     "blurb": "Cut drafting time while staying in control.",
     "eyebrow": "Smart Drafting",
     "title": "Cut drafting time while staying in control.",
-    "lead": "Pick the matter and the relief you are asking for. Opus Juris reads the case file, lays out a plan, and drafts every paper the motion needs in your firm's own templates. You approve the plan before a word is written.",
+    "lead": "A motion means days of assembling papers that repeat the same facts in different places. Opus Juris gives you a complete first draft to review, so your time goes to judgment instead of assembly.",
     "description": "Smart Drafting in Opus Juris: a plan from the case file, then every paper of the motion drafted in the firm's own templates, with the attorney in control.",
-    "hero": {
-      "src": "s-drafting.jpg",
-      "w": 560,
-      "h": 600,
-      "alt": "A page of a memorandum of law drafted for a sample motion"
-    },
     "notes": [
       [
-        "A plan first.",
-        "The papers to produce, the facts from the record, the arguments and the open questions, on one screen for your approval."
+        "Start from a draft, not a blank page.",
+        "Every paper the motion needs, ready for your review."
       ],
       [
-        "Every paper in one pass.",
-        "Notice of motion, memorandum of law, affirmations, proposed order and certification of service, drafted together and kept consistent."
+        "Consistent across the set.",
+        "The notice, the memorandum, the affirmations and the order tell the same story."
       ],
       [
-        "Facts straight from the record.",
-        "Each fact is drawn from the documents in the case folder, with its source, and marked as supporting, critical or context. You see what helps the motion and what still needs an answer."
+        "Grounded in your file.",
+        "Drafts come from the record of the case, not from guesswork."
       ],
       [
-        "You stay in charge.",
-        "Answer the open questions, change the plan, undo any step. The draft tells you what must be fixed before filing, and nothing leaves the office until you generate the final documents."
+        "Your call at every step.",
+        "Nothing leaves the office until you are satisfied with it."
       ]
+    ],
+    "shots": [
+      {
+        "src": "s-drafting-full.jpg",
+        "w": 1910,
+        "h": 1070,
+        "alt": "Smart Drafting on a sample motion for summary judgment",
+        "full": true
+      },
+      {
+        "src": "s-drafting.jpg",
+        "w": 560,
+        "h": 600,
+        "alt": "A page of a memorandum of law drafted for a sample motion"
+      }
     ]
   },
   {
     "slug": "legal-research",
+    "side": true,
     "menu": "Legal Research and Citation Validation",
     "blurb": "Every citation checked against the law itself.",
     "eyebrow": "Deep legal research",
     "title": "Every citation checked against the law itself.",
     "lead": "Search opinions, statutes and court rules from one library, ask questions about a decision, and validate every authority in a brief before it leaves the office.",
     "description": "Legal research and citation validation in Opus Juris: opinions, statutes and court rules in one library, and every authority in a brief checked before filing.",
-    "hero": {
-      "src": "s-research.jpg",
-      "w": 1118,
-      "h": 590,
-      "alt": "Cases and statutes from a sample brief, each checked"
-    },
     "notes": [
       [
         "Read the decision itself.",
@@ -70,22 +78,26 @@ module.exports = [
         "Authorities at a glance.",
         "Each draft keeps the list of cases and statutes it relies on, with a check mark for those verified and a flag for anything still to read."
       ]
+    ],
+    "shots": [
+      {
+        "src": "s-research.jpg",
+        "w": 1118,
+        "display": 820,
+        "h": 590,
+        "alt": "Cases and statutes from a sample brief, each checked"
+      }
     ]
   },
   {
     "slug": "legal-analysis",
+    "side": true,
     "menu": "Legal Analysis",
     "blurb": "Analyze issues and draft stronger arguments.",
     "eyebrow": "Legal analysis",
     "title": "Analyze issues and draft stronger arguments.",
     "lead": "A second reader for every memorandum of law. Opus Juris reviews the whole brief for legal accuracy, the record behind each point, and the arguments the other side is likely to raise.",
     "description": "Legal analysis in Opus Juris: a full review of the memorandum of law for legal accuracy, record support and the other side's likely arguments.",
-    "hero": {
-      "src": "s-analysis.jpg",
-      "w": 1090,
-      "h": 540,
-      "alt": "Part of the analysis of a sample memorandum of law"
-    },
     "notes": [
       [
         "The bottom line first.",
@@ -103,6 +115,15 @@ module.exports = [
         "Weak spots flagged before filing.",
         "Gaps in the record, risky characterizations and unverified authorities are flagged for you to resolve, not discovered in the opposition papers."
       ]
+    ],
+    "shots": [
+      {
+        "src": "s-analysis.jpg",
+        "w": 1090,
+        "display": 820,
+        "h": 540,
+        "alt": "Part of the analysis of a sample memorandum of law"
+      }
     ]
   },
   {
@@ -111,27 +132,30 @@ module.exports = [
     "blurb": "Extract testimony insights with speed and clarity.",
     "eyebrow": "Transcript Analyzer",
     "title": "Extract testimony insights with speed and clarity.",
-    "lead": "Load a deposition or hearing transcript and ask what the witness said. Answers come back with page and line cites, and one click turns the transcript to the testimony.",
+    "lead": "Finding what a witness said can take hours of reading. Ask a question and get the answer with its page and line, so you can cite testimony with confidence.",
     "description": "Transcript Analyzer in Opus Juris: ask what a witness said and get answers with page and line cites into the deposition or hearing transcript.",
-    "hero": {
-      "src": "s-transcript.jpg",
-      "w": 648,
-      "h": 430,
-      "alt": "An answer about a witness’s testimony with page and line cites"
-    },
     "notes": [
       [
-        "Any transcript in the case.",
-        "Load it from the case folder or from your computer, and ask in plain words."
+        "Hours of reading, in minutes.",
+        "Find the testimony that matters without paging through the whole transcript."
+      ],
+      [
+        "Every answer can be checked.",
+        "Page and line cites lead straight to the testimony."
       ],
       [
         "Ready for the brief.",
-        "Answers quote the testimony with the record cite attached, ready for an affirmation or a memorandum of law."
-      ],
-      [
-        "Cites you can check.",
-        "Every answer cites page and line. Click a cite and the transcript turns to that page, so you read the testimony in context before you rely on it."
+        "Testimony you can quote in an affirmation or a memorandum of law."
       ]
+    ],
+    "shots": [
+      {
+        "src": "s-transcript.jpg",
+        "w": 648,
+        "h": 430,
+        "alt": "An answer about a witness’s testimony with page and line cites",
+        "display": 480
+      }
     ]
   },
   {
@@ -140,27 +164,30 @@ module.exports = [
     "blurb": "Compile files into a polished labeled PDF.",
     "eyebrow": "Exhibit Creator",
     "title": "Compile files into a polished labeled PDF.",
-    "lead": "Pick the documents, put them in order, and build one exhibit binder with tab pages, Bates numbers and a list of exhibits, ready to file or serve.",
+    "lead": "Assembling exhibits by hand is slow and easy to get wrong. Opus Juris produces one clean, labeled binder, ready to file or serve.",
     "description": "Exhibit Creator in Opus Juris: compile the case documents into one labeled PDF with tab pages, Bates numbers and a list of exhibits.",
-    "hero": {
-      "src": "s-exhibit.jpg",
-      "w": 810,
-      "h": 528,
-      "alt": "Two exhibits of a sample matter, lettered and titled"
-    },
     "notes": [
       [
-        "Lettered or numbered.",
-        "Exhibit A, B, C or 1, 2, 3, with a tab page for each exhibit and an optional list of exhibits up front."
+        "Labeled the way courts expect.",
+        "Exhibit tabs, Bates numbers and a list of exhibits."
       ],
       [
-        "Bates numbering your way.",
-        "Choose the prefix, the starting number and the digits, stamped on every page."
+        "No more last-minute assembly.",
+        "When an exhibit changes, the binder is rebuilt in moments."
       ],
       [
-        "See it before you build it.",
-        "The preview shows each tab page and document in order. Drag to reorder, pick the pages to include, then build the binder and save it to the case folder."
+        "Kept with the case.",
+        "The finished binder is saved with the matter, where the team can find it."
       ]
+    ],
+    "shots": [
+      {
+        "src": "s-exhibit.jpg",
+        "w": 810,
+        "h": 528,
+        "alt": "Two exhibits of a sample matter, lettered and titled",
+        "display": 560
+      }
     ]
   },
   {
@@ -169,30 +196,174 @@ module.exports = [
     "blurb": "Serve discovery and answer it, from one place.",
     "eyebrow": "Discovery exchange",
     "title": "Serve discovery and answer it, from one place.",
-    "lead": "Draft interrogatories, notices to produce and requests for admission from the pleadings, and answer the other side's demands with objections and responses, all in the court's format.",
+    "lead": "Discovery is volume work that eats attorney time. Opus Juris drafts the demands you serve and helps you answer the ones you receive, in the court's format.",
     "description": "Discovery in Opus Juris: interrogatories, notices to produce and requests for admission drafted from the pleadings, and responses with objections in the court's format.",
-    "hero": {
-      "src": "s-discovery.jpg",
-      "w": 816,
-      "h": 640,
-      "alt": "A page of interrogatories drafted for a sample matter"
-    },
     "notes": [
       [
         "Requests aimed at the issues.",
-        "Opus Juris reads the pleading and proposes requests aimed at the facts in dispute, each with the reason for asking."
+        "Discovery that targets the facts actually in dispute."
       ],
       [
-        "Responses with the right objections.",
-        "Pick the objections, write or draft the answer, and generate the formatted response."
+        "Responses on time.",
+        "Objections and answers handled request by request, without losing the thread."
       ],
       [
-        "Answer request by request.",
-        "Each demand on its own page with the objections beside it. Move through the set, then review and generate the full response."
+        "Court-ready format.",
+        "Sets that are ready to serve, every time."
+      ]
+    ],
+    "shots": [
+      {
+        "src": "s-discovery.jpg",
+        "w": 816,
+        "h": 640,
+        "alt": "A page of interrogatories drafted for a sample matter"
+      },
+      {
+        "src": "s-discovery-requests.jpg",
+        "w": 1560,
+        "h": 170,
+        "alt": "A proposed interrogatory with the reason for the request"
+      },
+      {
+        "src": "s-discovery-response.jpg",
+        "w": 1590,
+        "h": 330,
+        "alt": "A response to an interrogatory with its objection"
+      }
+    ]
+  },
+  {
+    "slug": "trial-toolkit",
+    "menu": "Trial Toolkit",
+    "blurb": "Walk into trial organized.",
+    "eyebrow": "Trial Toolkit",
+    "title": "Walk into trial organized.",
+    "lead": "Trial preparation is scattered across calendars, motions, memoranda and exhibit lists. The Trial Toolkit keeps the whole trial in one place, so nothing is missed when it counts.",
+    "description": "Trial Toolkit in Opus Juris: the trial's dates, motions, memoranda, daily logs and exhibits kept in one place.",
+    "shots": [
+      {
+        "src": "s-trial.jpg",
+        "w": 1538,
+        "h": 556,
+        "alt": "The case overview of a sample trial: judge, courtroom, trial and conference dates, opposing counsel"
+      }
+    ],
+    "notes": [
+      [
+        "Every date in view.",
+        "Trial, conference and filing deadlines together with the case."
       ],
       [
-        "Preview before you serve.",
-        "The finished set in the court's format, ready to download, print or serve."
+        "Motions tracked.",
+        "Pretrial motions and where each one stands, in one list."
+      ],
+      [
+        "A record of each day.",
+        "Daily logs that keep the trial's story straight."
+      ],
+      [
+        "Exhibits ready.",
+        "Exhibits followed from the binder to the courtroom."
+      ]
+    ]
+  },
+  {
+    "slug": "case-explorer",
+    "menu": "Case Explorer",
+    "blurb": "Every file in the case, one question away.",
+    "eyebrow": "Case Explorer",
+    "title": "Every file in the case, one question away.",
+    "lead": "Case files grow faster than anyone can read them. Case Explorer keeps every document of the matter in one place and answers questions about them, naming the document each answer comes from.",
+    "description": "Case Explorer in Opus Juris: every document of the matter in one place, and answers about the case drawn from its files.",
+    "shots": [
+      {
+        "src": "s-explorer.jpg",
+        "w": 600,
+        "h": 150,
+        "alt": "Questions the assistant offers about a case",
+        "display": 600
+      }
+    ],
+    "notes": [
+      [
+        "One home for the matter.",
+        "Pleadings, correspondence, discovery and exhibits, organized and shared with the team."
+      ],
+      [
+        "Ask the file.",
+        "Facts, dates, deadlines and arguments, answered from the documents themselves."
+      ],
+      [
+        "Scanned papers count too.",
+        "Even scanned documents can be searched and asked about."
+      ],
+      [
+        "Nothing gets lost.",
+        "Everyone on the matter works from the same files."
+      ]
+    ]
+  },
+  {
+    "slug": "more",
+    "menu": "And more",
+    "blurb": "Everything else Opus Juris does for the firm.",
+    "eyebrow": "And more",
+    "title": "Built for the whole practice.",
+    "lead": "Beyond drafting and research, Opus Juris takes care of the work around every matter, so the firm runs on one system instead of a dozen.",
+    "description": "More from Opus Juris: court papers from the firm's templates, tables of authorities, contracts, letters to the court, team notes, permissions and client billing.",
+    "cards": [
+      [
+        "Precision drafting",
+        "Court papers from the firm's own templates, with captions, numbering and signatures in place."
+      ],
+      [
+        "Tables of authorities",
+        "Tables of authorities and contents that are right the first time."
+      ],
+      [
+        "Court word limits",
+        "Word counts that follow the court's rules, before the clerk counts them."
+      ],
+      [
+        "Letters to the court",
+        "Correspondence to judges in the form each court expects."
+      ],
+      [
+        "Contracts",
+        "Agreements drafted from the firm's own forms."
+      ],
+      [
+        "Family law",
+        "Tools built for matrimonial and family practice."
+      ],
+      [
+        "Reusable passages",
+        "The firm's best language, kept in one library and ready to use."
+      ],
+      [
+        "An assistant for anything",
+        "A private assistant for questions outside a single matter."
+      ],
+      [
+        "Bring your cases in",
+        "Existing matters brought in with their files, ready to work."
+      ],
+      [
+        "Notes and mentions",
+        "Notes stay with the matter, and a mention reaches the right colleague."
+      ],
+      [
+        "Roles and access",
+        "Each person sees the matters and tools they should, and nothing else."
+      ],
+      [
+        "Client billing",
+        "Usage recorded per client, ready for the invoice."
+      ],
+      [
+        "Private by design",
+        "Each firm's data kept in its own private environment."
       ]
     ]
   }

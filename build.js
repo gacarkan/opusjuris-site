@@ -43,6 +43,17 @@ const featureTemplate = fill(fs.readFileSync(path.join(here, "feature-page.html"
 const img = (i, cls) => `<img class="pic${cls ? " " + cls : ""}" src="img/${i.src || i.img}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy">`;
 const featurePages = FEATURES.map((f) => {
   const others = FEATURES.filter((o) => o.slug !== f.slug).map((o) => `<a href="${o.slug}.html"><strong>${esc(o.menu)}</strong><span>${esc(o.blurb)}</span></a>`).join("");
+  // The screenshots: the first above the notes, the rest after them. A full shot is a framed window, the others fade into the page.
+  const shot = (i, n) => `      <div class="shot${i.full ? " full" : ""}" style="max-width:${i.display || i.w}px">${n ? img(i) : img(i).replace(' loading="lazy"', "")}</div>`;
+  const shots = f.shots || [];
+  const notes = f.notes ? `      <div class="band-notes">\n${f.notes.map((n) => `        <div><strong>${esc(n[0])}</strong> ${esc(n[1])}</div>`).join("\n")}\n      </div>` : "";
+  const cards = f.cards ? `      <div class="cards">${f.cards.map((c) => `<div><strong>${esc(c[0])}</strong><span>${esc(c[1])}</span></div>`).join("")}</div>` : "";
+  // side: the first screenshot on the left, the notes beside it on the right.
+  const top = f.side && shots[0] ? `      <div class="side">
+${shot(shots[0], 0)}
+${notes}
+      </div>` : [shots[0] ? shot(shots[0], 0) : "", notes].filter(Boolean).join("\n");
+  const body = [top, cards, ...shots.slice(1).map((i) => shot(i, 1))].filter(Boolean).join("\n");
   const content = `  <div class="wrap">
     <div class="hero">
       <p class="eyebrow">${esc(f.eyebrow)}</p>
@@ -53,10 +64,7 @@ const featurePages = FEATURES.map((f) => {
   </div>
   <div class="wrap">
     <div class="band">
-      <div class="shot" style="max-width:${f.hero.w}px">${img(f.hero).replace(' loading="lazy"', "")}</div>
-      <div class="band-notes">
-${f.notes.map((n) => `        <div><strong>${esc(n[0])}</strong> ${esc(n[1])}</div>`).join("\n")}
-      </div>
+${body}
     </div>
   </div>
   <div class="wrap">
