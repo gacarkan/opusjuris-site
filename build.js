@@ -21,15 +21,61 @@ const FOOTER = `<div class="edge">
     <nav aria-label="Site"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="security.html">Security</a><a href="accessibility.html">Accessibility</a><a href="mailto:info@opusjuris.com">info@opusjuris.com</a><a href="tel:+15513510500">+1 (551) 351-0500</a></nav>
   </footer>
 </div>`;
-const page = fill(fs.readFileSync(path.join(here, "page.html"), "utf8")).replace("__FOOTER__", FOOTER);
+// The product feature pages (features.js) and the header's Product features menu that lists them.
+const FEATURES = require("./features.js");
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const CHEVRON = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
+// The menu opens on hover (a mouse), on click (touch) and on focus (the keyboard); Escape and a click outside close it.
+const MENU_SCRIPT = `<script>(function(){var m=document.currentScript.parentNode,b=m.querySelector(".menu-btn");function set(o){m.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");}b.addEventListener("click",function(e){e.stopPropagation();set(!m.classList.contains("open"));});m.addEventListener("focusin",function(){set(true);});m.addEventListener("focusout",function(e){if(!m.contains(e.relatedTarget))set(false);});document.addEventListener("click",function(e){if(!m.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open")){set(false);b.focus();}});})();</script>`;
+const menu = (current) => `<div class="menu"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="features-menu">Product features ${CHEVRON}</button><div class="menu-list" id="features-menu"><nav class="menu-card" aria-label="Product features">${FEATURES.map((f) => `<a href="${f.slug}.html"${f.slug === current ? ' aria-current="page"' : ""}><strong>${esc(f.menu)}</strong><span>${esc(f.blurb)}</span></a>`).join("")}</nav></div>${MENU_SCRIPT}</div>`;
+const page = fill(fs.readFileSync(path.join(here, "page.html"), "utf8")).replace("__FOOTER__", FOOTER).replace("__FEATURES_MENU__", menu(""));
 const sharedCss = (page.match(/<style>[\s\S]*?<\/style>/) || [""])[0];
-const demo = fill(fs.readFileSync(path.join(here, "demo-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER);
+const demo = fill(fs.readFileSync(path.join(here, "demo-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER).replace("__FEATURES_MENU__", menu(""));
 // The text pages: each file in legal/ is the content of one page built through doc-page.html.
-const docTemplate = fill(fs.readFileSync(path.join(here, "doc-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER);
+const docTemplate = fill(fs.readFileSync(path.join(here, "doc-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER).replace("__FEATURES_MENU__", menu(""));
 const docs = fs.readdirSync(path.join(here, "legal")).filter((f) => f.endsWith(".html")).map((f) => {
   const content = fs.readFileSync(path.join(here, "legal", f), "utf8").trim();
   const title = (content.match(/<h1>([^<]+)<\/h1>/) || [, f])[1];
   return { name: f, title, html: docTemplate.replace("__TITLE__", title + " | Opus Juris").replace("__CONTENT__", content).replace(/__ENTITY__/g, ENTITY).replace(/__ADDRESS__/g, ADDRESS.join("<br>")) };
+});
+// The feature pages: the headline, the large screenshot, two notes, a row per detail, then the other features.
+const featureTemplate = fill(fs.readFileSync(path.join(here, "feature-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER);
+const img = (i, cls) => `<img class="pic${cls ? " " + cls : ""}" src="img/${i.src || i.img}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy">`;
+const featurePages = FEATURES.map((f) => {
+  const rows = f.rows.map((r) => `      <div class="feature${r.wide ? " wideimg-only" : r.narrow ? " tall" : ""}">
+        <div class="text">
+          <h2>${esc(r.t)}</h2>
+          <p>${esc(r.p)}</p>
+        </div>
+        ${img(r, r.narrow ? "narrow" : "")}
+      </div>`).join("\n");
+  const others = FEATURES.filter((o) => o.slug !== f.slug).map((o) => `<a href="${o.slug}.html"><strong>${esc(o.menu)}</strong><span>${esc(o.blurb)}</span></a>`).join("");
+  const content = `  <div class="wrap">
+    <div class="hero">
+      <p class="eyebrow">${esc(f.eyebrow)}</p>
+      <h1>${esc(f.title)}</h1>
+      <p>${esc(f.lead)}</p>
+      <a class="btn" href="demo.html">Request a demo</a>
+    </div>
+  </div>
+  <div class="wide">
+    <div class="band">
+      ${img(f.hero).replace(' loading="lazy"', "")}
+      <div class="band-notes">
+${f.notes.map((n) => `        <div><strong>${esc(n[0])}</strong> ${esc(n[1])}</div>`).join("\n")}
+      </div>
+    </div>
+    <div class="features">
+${rows}
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="more" aria-labelledby="more-title">
+      <h2 id="more-title">More from Opus Juris</h2>
+      <div class="more-grid">${others}</div>
+    </section>
+  </div>`;
+  return { name: f.slug + ".html", slug: f.slug, description: f.description, html: featureTemplate.replace("__TITLE__", esc(f.menu) + " | Opus Juris").replace("__FEATURES_MENU__", menu(f.slug)).replace("__CONTENT__", content) };
 });
 fs.mkdirSync(path.join(here, "dist", "img"), { recursive: true });
 for (const f of fs.readdirSync(path.join(here, "img"))) fs.copyFileSync(path.join(here, "img", f), path.join(here, "dist", "img", f));
@@ -39,7 +85,8 @@ fs.writeFileSync(path.join(here, "dist", "page.embedded.html"), page);
 // so the links say /demo, and the home page is /. The sources keep the file
 // names so the embedded preview copy, which has no server, still works.
 const CLEAN = { "index.html": "/", "demo.html": "/demo", "privacy.html": "/privacy", "terms.html": "/terms", "security.html": "/security", "accessibility.html": "/accessibility" };
-const cleanLinks = (html) => html.replace(/href="([a-z]+\.html)"/g, (m, f) => (CLEAN[f] ? 'href="' + CLEAN[f] + '"' : m));
+for (const f of FEATURES) CLEAN[f.slug + ".html"] = "/" + f.slug;
+const cleanLinks = (html) => html.replace(/href="([a-z-]+\.html)"/g, (m, f) => (CLEAN[f] ? 'href="' + CLEAN[f] + '"' : m));
 // A full document for hosting: head parts first, then the rest in the body.
 const wrap = (src, description) => {
   src = cleanLinks(src);
@@ -69,5 +116,7 @@ fs.writeFileSync(path.join(here, "dist", "CNAME"), "opusjuris.com\n");
 fs.writeFileSync(path.join(here, "dist", ".nojekyll"), "");
 fs.writeFileSync(path.join(here, "dist", "demo.html"), demoDoc);
 for (const doc of docs) fs.writeFileSync(path.join(here, "dist", doc.name), wrap(doc.html, doc.title + " for opusjuris.com, the website of " + ENTITY + "."));
+for (const p of featurePages) fs.writeFileSync(path.join(here, "dist", p.name), wrap(p.html, p.description));
+console.log("built " + featurePages.map((p) => "dist/" + p.name).join(", "));
 console.log("built " + docs.map((d) => "dist/" + d.name).join(", "));
 console.log("built dist/index.html (" + Math.round(indexDoc.length / 1024) + " KB), dist/demo.html (" + Math.round(demoDoc.length / 1024) + " KB) and dist/page.embedded.html");

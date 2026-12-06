@@ -33,3 +33,8 @@ invented as a statistic.
 - Today the form has no form service: on submit it opens the visitor's mail app with the request pre-filled to info@opusjuris.com (works on GitHub Pages with nothing to set up).
 - To receive requests without the mail app: create a form endpoint (for example a Formspree form, free tier) and put its URL in the form's data-endpoint attribute in demo-page.html; the page then posts the fields as JSON and shows the thank-you state. Rebuild and publish.
 - Fields: first name, last name, email, phone (optional), firm, firm size, where they file (optional).
+
+## Product feature pages
+
+- features.js lists the feature pages (slug, menu label, copy, screenshots). build.js renders each through feature-page.html to dist/<slug>.html, served at /<slug>, and builds the header's Product features menu (on every page) from the same list.
+- Screenshots are img/f-*.jpg, taken from a made-up sample matter (Harbor Point Supply LLC v. Meridian Fabrication Corp.). Never a real client's case, and no firm names or addresses in the frame.

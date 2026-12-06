@@ -50,9 +50,25 @@ header { border-bottom: 1px solid var(--rule); background: var(--bg); position: 
 .nav a.demo { color: var(--accent); }
 .nav a.demo:hover { color: var(--accent-2); }
 /* Sign in (the firm's account portal) sits beside the demo link, quieter. */
-.nav .nav-links { display: flex; align-items: center; gap: 24px; }
+.nav .nav-links { display: flex; align-items: center; gap: 10px 24px; flex-wrap: wrap; }
 .nav a.signin { font-size: 0.92rem; font-weight: 600; text-decoration: none; color: var(--ink); }
 .nav a.signin:hover { color: var(--accent); }
+/* Product features: a menu in the header, one link per feature page. Opens on hover, click or keyboard focus. */
+.menu { position: relative; }
+.menu-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.92rem; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 6px 0; cursor: pointer; }
+.menu-btn:hover, .menu.open .menu-btn { color: var(--accent); }
+.menu-btn svg { width: 12px; height: 12px; transition: transform .15s ease; }
+.menu.open .menu-btn svg { transform: rotate(180deg); }
+.menu-list { display: none; position: absolute; top: 100%; right: -16px; padding-top: 10px; z-index: 10; }
+.menu-list .menu-card { width: min(400px, 92vw); background: var(--bg); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 2px 6px rgba(15,23,42,0.06), 0 24px 60px rgba(15,23,42,0.16); padding: 8px; display: grid; }
+.menu.open .menu-list { display: block; }
+@media (hover: hover) { .menu:hover .menu-list { display: block; } .menu:hover .menu-btn svg { transform: rotate(180deg); } }
+.menu-list a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--ink); }
+.menu-list a strong { font-size: 0.95rem; font-weight: 600; }
+.menu-list a span { font-size: 0.85rem; color: var(--ink-2); line-height: 1.4; }
+.menu-list a:hover, .menu-list a:focus-visible, .menu-list a[aria-current="page"] { background: var(--tint); }
+.menu-list a:hover strong, .menu-list a[aria-current="page"] strong { color: var(--accent); }
+@media (max-width: 560px) { .menu { position: static; } .menu-list { left: 12px; right: 12px; } .menu-list .menu-card { width: auto; } }
 
 .hero { padding-block: 72px 40px; display: grid; gap: 18px; justify-items: center; text-align: center; }
 .hero .eyebrow { font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
@@ -137,7 +153,7 @@ footer a:hover { color: var(--accent); }
 <header>
   <div class="nav">
     <img src="data:image/png;base64,__LOGO__" alt="Opus Juris">
-    <span class="nav-links"><a class="signin" href="https://app.opusjuris.com">Sign in</a><a class="demo" href="demo.html">Request a demo</a></span>
+    <span class="nav-links">__FEATURES_MENU__<a class="signin" href="https://app.opusjuris.com">Sign in</a><a class="demo" href="demo.html">Request a demo</a></span>
   </div>
 </header>
 

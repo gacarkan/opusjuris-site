@@ -1,0 +1,29 @@
+<title>__TITLE__</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+__SHARED_CSS__
+<style>
+/* A product feature page: the headline and a large screenshot, two short notes, then a row per detail, then the other features. */
+.feature .pic.narrow { max-width: 460px; justify-self: center; }
+.feature.wideimg-only { grid-template-columns: 1fr; }
+.feature.wideimg-only .text { max-width: 60ch; }
+.more { padding-block: 24px 72px; }
+.more h2 { font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.1rem); margin-bottom: 22px; }
+.more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.more-grid a { display: grid; gap: 6px; padding: 20px 22px; border: 1px solid var(--rule); border-radius: 14px; background: var(--panel); text-decoration: none; color: var(--ink); transition: border-color .12s ease; }
+.more-grid a:hover { border-color: var(--accent); }
+.more-grid strong { font-weight: 600; font-size: 1.05rem; }
+.more-grid span { color: var(--ink-2); font-size: 0.95rem; }
+</style>
+
+<header>
+  <div class="nav">
+    <a href="index.html" aria-label="Opus Juris home"><img src="data:image/png;base64,__LOGO__" alt="Opus Juris"></a>
+    <span class="nav-links">__FEATURES_MENU__<a class="signin" href="https://app.opusjuris.com">Sign in</a><a class="demo" href="demo.html">Request a demo</a></span>
+  </div>
+</header>
+
+<main>
+__CONTENT__
+</main>
+
+__FOOTER__
