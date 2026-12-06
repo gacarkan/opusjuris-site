@@ -49,7 +49,11 @@ const featurePages = FEATURES.map((f) => {
   const notes = f.notes ? `      <div class="band-notes">\n${f.notes.map((n) => `        <div${n[2] ? ' class="key"' : ""}><strong>${esc(n[0])}</strong> ${esc(n[1])}</div>`).join("\n")}\n      </div>` : "";
   const cards = f.cards ? `      <div class="cards">${f.cards.map((c) => `<div><strong>${esc(c[0])}</strong><span>${esc(c[1])}</span></div>`).join("")}</div>` : "";
   // side: the first screenshot on the left, the notes beside it on the right.
-  const top = f.side && shots[0] ? `      <div class="side">
+  // pair: two pictures side by side above the notes, each column sized to its picture so both stand the same height.
+  const pairHtml = (p) => `      <div class="shot-row" style="grid-template-columns:${p.map((i) => (i.w / i.h).toFixed(3) + "fr").join(" ")};max-width:${f.pairMax || 1200}px;margin-top:0">
+${p.map((i, k) => shot(i, k)).join("\n")}
+      </div>`;
+  const top = f.pair ? [pairHtml(f.pair), notes].join("\n") : f.side && shots[0] ? `      <div class="side">
 ${shot(shots[0], 0)}
 ${notes}
       </div>` : [shots[0] ? shot(shots[0], 0) : "", notes].filter(Boolean).join("\n");

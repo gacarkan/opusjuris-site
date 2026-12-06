@@ -598,16 +598,24 @@ module.exports = [
         "Validate a whole set of papers together and download the results as one report."
       ]
     ],
-    "shots": [
+    "shots": [],
+    "pair": [
       {
-        "src": "s-bv-analysis.jpg",
-        "w": 1410,
+        "src": "s-bv-analysis-half.jpg",
+        "w": 705,
         "h": 890,
-        "display": 1000,
         "full": true,
-        "alt": "The analysis of an opposing verified answer: legal accuracy, form problems, and gaps and risks"
+        "alt": "The analysis of the opposing side's verified answer in a sample case: the bottom line, legal accuracy, and gaps and risks"
+      },
+      {
+        "src": "s-bv-grid.jpg",
+        "w": 1060,
+        "h": 819,
+        "full": true,
+        "alt": "Every citation in a sample memorandum of law checked: each case found, valid, with its court and date"
       }
-    ]
+    ],
+    "pairMax": 1240
   },
   {
     "slug": "word-add-in",
