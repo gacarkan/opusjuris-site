@@ -188,12 +188,21 @@ module.exports = [
     "blurb": "Every citation checked against the law itself.",
     "eyebrow": "Deep legal research",
     "title": "Every citation checked against the law itself.",
-    "lead": "Search opinions, statutes and court rules from one library, ask questions about a decision, and validate every authority in a brief before it leaves the office.",
+    "lead": "Every U.S. court opinion in one library: all 50 states, the District of Columbia and the federal courts. Search the case law, statutes and court rules, ask questions about a decision, and validate every authority in a brief before it leaves the office.",
     "description": "Legal research and citation validation in Opus Juris: opinions, statutes and court rules in one library, and every authority in a brief checked before filing.",
     "notes": [
       [
+        "All of U.S. case law, built in.",
+        "The complete body of published opinions from all 50 states, the District of Columbia and every level of the federal courts, searchable in full and ready to cite.",
+        1
+      ],
+      [
         "Read the decision itself.",
         "The full opinion with its page numbers, and an assistant that answers questions about it with pinpoint pages."
+      ],
+      [
+        "Negative treatment identified.",
+        "See which later decisions followed, distinguished, questioned, criticized or overruled a case, so bad law never slips into a brief."
       ],
       [
         "Statutes and rules included.",
@@ -253,8 +262,16 @@ module.exports = [
         "Gaps in the record, risky characterizations and unverified authorities are flagged for you to resolve, not discovered in the opposition papers."
       ],
       [
+        "Suggestions, not just findings.",
+        "Every weak passage comes with a proposed rewrite, shown marked up against your text so you see exactly what would change."
+      ],
+      [
         "Apply suggestions in one click.",
-        "Where the review proposes better wording, it shows the change marked up against your text. Click Apply and the paper is changed in place; undo puts it back."
+        "Click Apply and the paper is changed in place; undo puts it back. Skip any suggestion you do not want."
+      ],
+      [
+        "New cases suggested.",
+        "Where a point needs more support, the review suggests decisions that back it, ready to read and cite."
       ]
     ],
     "shots": [
@@ -264,13 +281,6 @@ module.exports = [
         "display": 820,
         "h": 540,
         "alt": "Part of the analysis of a sample memorandum of law"
-      },
-      {
-        "src": "s-analysis-panels.jpg",
-        "w": 1095,
-        "h": 660,
-        "display": 1000,
-        "alt": "Part of a review of a sample memorandum: unanswered counterarguments and how each authority checks out"
       },
       {
         "src": "s-analysis-apply.jpg",

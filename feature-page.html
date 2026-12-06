@@ -7,6 +7,9 @@ __SHARED_CSS__
 /* The screenshot is a glimpse, not a tour: it fades into the page on every edge. */
 .shot .pic { border-radius: 0; box-shadow: none; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 78%, transparent), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 78%, transparent), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
 .band-notes { max-width: 1100px; margin-inline: auto; }
+/* A key note: the one fact the page leads with, set larger with an accent rule. */
+.band-notes .key { padding-left: 16px; border-left: 3px solid var(--accent); color: var(--ink); font-size: 1.15rem; }
+.band-notes .key strong { display: block; margin-bottom: 4px; font-size: 1.45rem; line-height: 1.25; }
 .shot + .shot, .band-notes + .shot, .cards + .shot, .side + .shot { margin-top: 64px; }
 /* A whole window, slightly blurred: framed like the home page images instead of faded. */
 .shot.full .pic { -webkit-mask-image: none; mask-image: none; border-radius: 14px; box-shadow: 0 2px 6px rgba(15,23,42,0.05), 0 30px 70px rgba(15,23,42,0.12); }

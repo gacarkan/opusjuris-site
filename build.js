@@ -46,7 +46,7 @@ const featurePages = FEATURES.map((f) => {
   // The screenshots: the first above the notes, the rest after them. A full shot is a framed window, the others fade into the page.
   const shot = (i, n) => `      <div class="shot${i.full ? " full" : ""}" style="max-width:${i.display || i.w}px">${n ? img(i) : img(i).replace(' loading="lazy"', "")}</div>`;
   const shots = f.shots || [];
-  const notes = f.notes ? `      <div class="band-notes">\n${f.notes.map((n) => `        <div><strong>${esc(n[0])}</strong> ${esc(n[1])}</div>`).join("\n")}\n      </div>` : "";
+  const notes = f.notes ? `      <div class="band-notes">\n${f.notes.map((n) => `        <div${n[2] ? ' class="key"' : ""}><strong>${esc(n[0])}</strong> ${esc(n[1])}</div>`).join("\n")}\n      </div>` : "";
   const cards = f.cards ? `      <div class="cards">${f.cards.map((c) => `<div><strong>${esc(c[0])}</strong><span>${esc(c[1])}</span></div>`).join("")}</div>` : "";
   // side: the first screenshot on the left, the notes beside it on the right.
   const top = f.side && shots[0] ? `      <div class="side">
