@@ -60,17 +60,25 @@ module.exports = [
     ],
     "sections": [
       {
-        "title": "The caption, filled in for any court.",
-        "text": "State or federal, the court, the parties and the case number go where they belong. Here, a federal notice of motion: the district, the parties and the civil action number, all from the case file.",
-        "max": 760,
+        "title": "The caption, the signatures, the certificate of service and more.",
+        "text": "State or federal, every part of a filing that is not the argument is filled in from the case: the caption with the court, the parties and the case number; the signature block of the signing attorney; the certificate of service; the word count certification; the court address and the return date. Below, a federal notice of motion caption and a signed word count certification.",
+        "max": 1300,
         "shots": [
           {
             "src": "s-fed-caption.jpg",
             "w": 720,
             "h": 420,
-            "display": 720,
+            "display": 620,
             "full": true,
             "alt": "The caption of a federal notice of motion for a sample case in the Southern District of New York"
+          },
+          {
+            "src": "s-signature.jpg",
+            "w": 650,
+            "h": 480,
+            "display": 600,
+            "full": true,
+            "alt": "A word count certification with the signature block of the signing attorney, from a sample memorandum of law"
           }
         ]
       }
@@ -358,23 +366,31 @@ module.exports = [
       {
         "side": true,
         "title": "Every argument, laid out point by point.",
-        "text": "See the structure of the whole memorandum before you polish a sentence.",
+        "text": "See the structure of the whole memorandum before you polish a sentence. The review reads the brief the way a judge or a law clerk would, and lays out each point so you can see whether it holds together.",
         "notes": [
           [
             "Each point with its heading.",
-            "The point as the court will read it, and the causes of action it rests on."
+            "Every point of the memorandum as the court will read it, together with the causes of action it rests on and whether it is pressed outright or only in the alternative."
           ],
           [
             "Sub-arguments in order.",
-            "Every step of the reasoning in sequence, so a gap in the logic shows at once."
+            "Every step of the reasoning set out in sequence, from the admitted facts to the rule that applies, so a missing step or a leap in the logic shows at once."
           ],
           [
             "Facts and authorities behind each step.",
-            "The record and the law each step relies on, named where they are used."
+            "The record and the law each step relies on, named where they are used: the affidavit paragraph, the exhibit, the deposition page, the statute or the decision."
           ],
           [
             "The conclusion it reaches.",
-            "What the court should do on that point, stated plainly at the end."
+            "What the court should do on that point, stated plainly at the end, so you can check that the relief requested follows from the argument made."
+          ],
+          [
+            "How the drafting choices were made.",
+            "Where a point is written as paragraphs rather than lettered headings, or an argument is held back, the review says why, so the structure is a choice and not an accident."
+          ],
+          [
+            "Ready for the opposition.",
+            "Read alongside the flags and the analysis, the outline shows where the other side will push and which points need the most support before filing."
           ]
         ],
         "shots": [
