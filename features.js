@@ -152,6 +152,18 @@ module.exports = [
       [
         "Court-ready from the start.",
         "The firm’s templates carry the caption, the format and the signature block, so the document is ready to file when the writing is done."
+      ],
+      [
+        "Styles in a click.",
+        "Headings, emphasis and paragraph styles change across the paper with the toolbar, in your firm’s format."
+      ],
+      [
+        "Table of authorities, built for you.",
+        "Every case, statute and rule the paper cites is gathered into the table of authorities with its pages, and it updates as the paper changes."
+      ],
+      [
+        "Short-form citations handled.",
+        "After the first full cite, later references to the same authority can use the short form, including Id., the way the courts expect."
       ]
     ],
     "shots": [
@@ -235,6 +247,10 @@ module.exports = [
       [
         "Weak spots flagged before filing.",
         "Gaps in the record, risky characterizations and unverified authorities are flagged for you to resolve, not discovered in the opposition papers."
+      ],
+      [
+        "Apply suggestions in one click.",
+        "Where the review proposes better wording, it shows the change marked up against your text. Click Apply and the paper is changed in place; undo puts it back."
       ]
     ],
     "shots": [
@@ -251,6 +267,14 @@ module.exports = [
         "h": 660,
         "display": 1000,
         "alt": "Part of a review of a sample memorandum: unanswered counterarguments and how each authority checks out"
+      },
+      {
+        "src": "s-analysis-apply.jpg",
+        "w": 1320,
+        "h": 1290,
+        "display": 620,
+        "full": true,
+        "alt": "Suggestions from a review of a sample memorandum, each change marked up with an Apply button"
       }
     ]
   },
