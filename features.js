@@ -568,6 +568,91 @@ module.exports = [
     ]
   },
   {
+    "slug": "brief-validator",
+    "side": false,
+    "menu": "Brief Validator",
+    "blurb": "Dissect any filing, yours or the other side's.",
+    "eyebrow": "Brief validator",
+    "title": "Dissect any filing, whoever wrote it.",
+    "lead": "Drop in the other side's motion, a brief from co-counsel or a paper drafted years ago. Opus Juris checks every citation and analyzes the filing, whether or not it was built with Opus Juris.",
+    "description": "Brief Validator in Opus Juris: check every citation and analyze any filing, including the opposing side's papers, whether or not it was drafted in Opus Juris.",
+    "notes": [
+      [
+        "Any filing, any source.",
+        "PDF or Word, drafted in Opus Juris or anywhere else: the other side's papers, a co-counsel draft or an old brief from the file."
+      ],
+      [
+        "Every citation checked.",
+        "Each case, statute and rule is found in the library, confirmed to exist and checked for style, with the decision one click away."
+      ],
+      [
+        "The filing understood.",
+        "A short summary of the case as the filing presents it: who the parties are, what is claimed and what is in dispute."
+      ],
+      [
+        "Weak spots in the other side's papers.",
+        "Legal errors, missing elements, conclusory defenses and the gaps you can press in your reply, set out point by point."
+      ],
+      [
+        "Several files at once.",
+        "Validate a whole set of papers together and download the results as one report."
+      ]
+    ],
+    "shots": [
+      {
+        "src": "s-bv-full.jpg",
+        "w": 1488,
+        "h": 1050,
+        "display": 1100,
+        "full": true,
+        "alt": "The Brief Validator analyzing the opposing side's verified answer in a sample case"
+      },
+      {
+        "src": "s-bv-analysis.jpg",
+        "w": 1410,
+        "h": 890,
+        "display": 1000,
+        "full": true,
+        "alt": "The analysis of an opposing verified answer: legal accuracy, form problems, and gaps and risks"
+      }
+    ]
+  },
+  {
+    "slug": "word-add-in",
+    "menu": "Word Add-in",
+    "blurb": "Fine-tune your drafts in Word, with the same tools.",
+    "eyebrow": "Word add-in",
+    "title": "Prefer Word? Opus Juris works there too.",
+    "lead": "If you like to fine-tune a draft in Word, Opus Juris goes with you. A Word add-in brings citation validation, legal analysis and the table of authorities into the document you already have open.",
+    "description": "The Opus Juris Word add-in: citation validation, legal analysis, table of authorities generation and update, and an assistant inside Word.",
+    "notes": [
+      [
+        "Seamless with your drafts.",
+        "Papers drafted in Opus Juris open in Word ready to polish, and the add-in keeps working on them there."
+      ],
+      [
+        "Citation validation in Word.",
+        "Check every case, statute and rule in the open document without leaving it, with flags for anything that needs a second look."
+      ],
+      [
+        "Legal analysis in Word.",
+        "The same review of the whole brief: the bottom line, legal accuracy, gaps and risks, with suggested rewrites you can apply."
+      ],
+      [
+        "Table of authorities, built and updated.",
+        "Generate the table of authorities with page numbers inside Word, and refresh it after every edit."
+      ],
+      [
+        "Short-form citations.",
+        "Later references to the same authority switch to the short form the courts expect."
+      ],
+      [
+        "An assistant on the selection.",
+        "Highlight a passage and ask to tighten, formalize or strengthen it; the rewrite drops back into the document in one click."
+      ]
+    ]
+  },
+  {
     "slug": "trial-toolkit",
     "menu": "Trial Toolkit",
     "blurb": "Walk into trial organized.",
