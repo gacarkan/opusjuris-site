@@ -28,6 +28,10 @@ __SHARED_CSS__
 .feat-sec h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); margin: 0 0 12px; }
 .feat-sec p { max-width: 62ch; margin: 0 auto; color: var(--ink-2); font-size: 1.12rem; line-height: 1.55; }
 .feat-sec .shot-row { margin-top: 40px; }
+/* Side by side the other way round: the explanation on the left, the picture on the right. */
+.side.rev { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); margin-top: 40px; text-align: left; }
+.side.rev .shot { justify-self: start; }
+.side.rev .band-notes { justify-self: end; }
 /* The rest of the app, as a grid of short cards. */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px 40px; max-width: 1200px; margin-inline: auto; }
 .cards div { display: grid; gap: 6px; padding-top: 18px; border-top: 1px solid var(--rule); }

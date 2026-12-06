@@ -57,6 +57,23 @@ module.exports = [
         "display": 560,
         "alt": "Details of a sample motion filled in from the case: index number, client, court address, return date and the relief requested, each with its source"
       }
+    ],
+    "sections": [
+      {
+        "title": "The caption, filled in for any court.",
+        "text": "State or federal, the court, the parties and the case number go where they belong. Here, a federal notice of motion: the district, the parties and the civil action number, all from the case file.",
+        "max": 760,
+        "shots": [
+          {
+            "src": "s-fed-caption.jpg",
+            "w": 720,
+            "h": 420,
+            "display": 720,
+            "full": true,
+            "alt": "The caption of a federal notice of motion for a sample case in the Southern District of New York"
+          }
+        ]
+      }
     ]
   },
   {
@@ -191,6 +208,28 @@ module.exports = [
     ],
     "sections": [
       {
+        "title": "Write right on the page.",
+        "text": "Click into the paper and type, just as in any word processor. Select a passage, say what should change, and AI rewrites only that text for you to keep or discard.",
+        "shots": [
+          {
+            "src": "s-pd-type.jpg",
+            "w": 850,
+            "h": 590,
+            "display": 600,
+            "full": true,
+            "alt": "Typing into the argument of a sample memorandum of law, right on the page"
+          },
+          {
+            "src": "s-pd-select.jpg",
+            "w": 850,
+            "h": 605,
+            "display": 600,
+            "full": true,
+            "alt": "A sentence selected in a sample memorandum, with the box to ask AI to change it"
+          }
+        ]
+      },
+      {
         "title": "Tables built for you, always up to date.",
         "text": "The table of contents and the table of authorities are generated from the paper itself: every heading and point with its page, every case, statute and rule with each page that cites it. Change the paper and both tables follow.",
         "max": 1100,
@@ -210,28 +249,6 @@ module.exports = [
             "display": 520,
             "full": true,
             "alt": "A table of authorities generated for a sample memorandum of law, with cases and statutes and their pages"
-          }
-        ]
-      },
-      {
-        "title": "Write right on the page.",
-        "text": "Click into the paper and type, just as in any word processor. Select a passage, say what should change, and AI rewrites only that text for you to keep or discard.",
-        "shots": [
-          {
-            "src": "s-pd-type.jpg",
-            "w": 850,
-            "h": 590,
-            "display": 600,
-            "full": true,
-            "alt": "Typing into the argument of a sample memorandum of law, right on the page"
-          },
-          {
-            "src": "s-pd-select.jpg",
-            "w": 850,
-            "h": 605,
-            "display": 600,
-            "full": true,
-            "alt": "A sentence selected in a sample memorandum, with the box to ask AI to change it"
           }
         ]
       }
@@ -275,11 +292,12 @@ module.exports = [
     ],
     "shots": [
       {
-        "src": "s-research.jpg",
-        "w": 1118,
+        "src": "s-research-tall.jpg",
+        "w": 1130,
+        "h": 815,
         "display": 820,
-        "h": 590,
-        "alt": "Cases and statutes from a sample brief, each checked"
+        "full": true,
+        "alt": "Every citation in a sample memorandum checked: cases and statutes, each valid, in style, with its opinion one click away"
       },
       {
         "src": "s-research-pdf2.jpg",
@@ -310,10 +328,6 @@ module.exports = [
         "Each point names the passage it concerns and the authority behind it, so the fix is quick to make."
       ],
       [
-        "Arguments laid out point by point.",
-        "Each point of the memorandum with its sub-arguments, the facts and authorities it rests on, and the conclusion it reaches, so the structure is clear before you polish the prose."
-      ],
-      [
         "Weak spots flagged before filing.",
         "Gaps in the record, risky characterizations and unverified authorities are flagged for you to resolve, not discovered in the opposition papers."
       ],
@@ -332,19 +346,47 @@ module.exports = [
     ],
     "shots": [
       {
-        "src": "s-analysis.jpg",
-        "w": 1090,
-        "display": 820,
-        "h": 540,
-        "alt": "Part of the analysis of a sample memorandum of law"
-      },
-      {
         "src": "s-analysis-apply.jpg",
         "w": 1320,
         "h": 1290,
         "display": 620,
         "full": true,
         "alt": "Suggestions from a review of a sample memorandum, each change marked up with an Apply button"
+      }
+    ],
+    "sections": [
+      {
+        "side": true,
+        "title": "Every argument, laid out point by point.",
+        "text": "See the structure of the whole memorandum before you polish a sentence.",
+        "notes": [
+          [
+            "Each point with its heading.",
+            "The point as the court will read it, and the causes of action it rests on."
+          ],
+          [
+            "Sub-arguments in order.",
+            "Every step of the reasoning in sequence, so a gap in the logic shows at once."
+          ],
+          [
+            "Facts and authorities behind each step.",
+            "The record and the law each step relies on, named where they are used."
+          ],
+          [
+            "The conclusion it reaches.",
+            "What the court should do on that point, stated plainly at the end."
+          ]
+        ],
+        "shots": [
+          {
+            "src": "s-analysis-args.jpg",
+            "w": 616,
+            "h": 930,
+            "display": 560,
+            "full": true,
+            "alt": "The arguments of a sample memorandum of law, point by point, with sub-arguments and the conclusion"
+          }
+        ]
       }
     ]
   },

@@ -57,7 +57,17 @@ ${notes}
   const rest = shots.slice(1), plain = rest.filter((i) => !i.row), row = rest.filter((i) => i.row);
   const rowHtml = row.length ? `      <div class="shot-row" style="--n:${row.length}">\n${row.map((i) => shot(i, 1)).join("\n")}\n      </div>` : "";
   // sections: a heading, a line of text and their own screenshots side by side, after the main pictures.
-  const secs = (f.sections || []).map((s) => `      <section class="feat-sec">
+  const sideSec = (s) => `      <section class="feat-sec">
+        <h2>${esc(s.title)}</h2>
+        <p>${esc(s.text)}</p>
+        <div class="side rev">
+      <div class="band-notes">
+${s.notes.map((n) => `        <div><strong>${esc(n[0])}</strong> ${esc(n[1])}</div>`).join("\n")}
+      </div>
+${shot(s.shots[0], 1)}
+        </div>
+      </section>`;
+  const secs = (f.sections || []).map((s) => s.side ? sideSec(s) : `      <section class="feat-sec">
         <h2>${esc(s.title)}</h2>
         <p>${esc(s.text)}</p>
         <div class="shot-row" style="--n:${s.shots.length};max-width:${s.max || 1200}px">
