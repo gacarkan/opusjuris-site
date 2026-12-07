@@ -722,12 +722,29 @@ module.exports = [
     "side": true,
     "shots": [
       {
-        "src": "s-bv-full.jpg",
-        "w": 1488,
-        "h": 1050,
-        "display": 720,
+        "src": "s-word-citations.jpg",
+        "w": 418,
+        "h": 862,
+        "display": 380,
         "full": true,
-        "alt": "Every citation checked and the filing analyzed, from a sample case"
+        "alt": "The Opus Juris pane in Word checking every citation in a sample memorandum of law: cases verified or flagged for review, statutes listed"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Every tool one click away, beside your document.",
+        "text": "Legal analysis, citation review, short form citations and the table of authorities sit in one pane next to the page you are editing, with your snippets a search away.",
+        "max": 520,
+        "shots": [
+          {
+            "src": "s-word-buttons.jpg",
+            "w": 435,
+            "h": 250,
+            "display": 480,
+            "full": true,
+            "alt": "The Opus Juris pane in Word: Legal Analysis, Citation Review, Short form citation, Table of Authorities, and a snippet search"
+          }
+        ]
       }
     ]
   },
