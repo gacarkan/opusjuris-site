@@ -687,12 +687,12 @@ module.exports = [
     "description": "Case Explorer in Opus Juris: every document of the matter in one place, and answers about the case drawn from its files.",
     "shots": [
       {
-        "src": "s-explorer-motions.jpg",
-        "w": 1920,
-        "h": 1050,
+        "src": "s-explorer-preview.jpg",
+        "w": 1912,
+        "h": 1115,
         "full": true,
         "display": 1100,
-        "alt": "Case Explorer on a sample matter: each file with its motion or category badge, the file list above and the AI chat box below"
+        "alt": "Case Explorer on a sample matter: the file list with motion and category badges, the AI chat box below, and the selected document open in the preview panel"
       }
     ],
     "notes": [
