@@ -564,12 +564,12 @@ module.exports = [
     ],
     "shots": [
       {
-        "src": "s-discovery-full.jpg",
-        "w": 1910,
-        "h": 1050,
+        "src": "s-discovery-response.jpg",
+        "w": 1892,
+        "h": 1008,
         "full": true,
         "display": 1100,
-        "alt": "Interrogatories drafted for a sample matter, each with the reason for the request"
+        "alt": "Answering interrogatories in a sample matter: objections on the left, the response under each interrogatory"
       },
       {
         "src": "s-discovery-steps.jpg",
