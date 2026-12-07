@@ -467,6 +467,11 @@ module.exports = [
             "precision-drafting"
           ]
         ]
+      },
+      {
+        "title": "Ask a legal research question.",
+        "text": "In Custom Chat, ask in plain words and get a state of the art AI answer, written the way a lawyer writes: the standard, the leading cases and the rules, each cited and linked to the opinion itself, so you can open any authority and read it. The right assistant is chosen for each question.",
+        "max": 1100
       }
     ]
   },
