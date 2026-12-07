@@ -648,12 +648,12 @@ module.exports = [
     "description": "Case Explorer in Opus Juris: every document of the matter in one place, and answers about the case drawn from its files.",
     "shots": [
       {
-        "src": "s-explorer-chat.jpg",
+        "src": "s-explorer-motions.jpg",
         "w": 1920,
         "h": 1050,
         "full": true,
         "display": 1100,
-        "alt": "Case Explorer on a sample matter: the file list above, the AI chat box below for questions about the case"
+        "alt": "Case Explorer on a sample matter: each file with its motion or category badge, the file list above and the AI chat box below"
       }
     ],
     "notes": [
@@ -672,7 +672,25 @@ module.exports = [
       [
         "Nothing gets lost.",
         "Everyone on the matter works from the same files."
+      ],
+      [
+        "Sorted into motions.",
+        "AI reads each document and files it under its motion, application or appeal, with a numbered, color-coded badge beside the file name."
+      ],
+      [
+        "Case number and date on every file.",
+        "Each file name starts with the firm's case reference number and the date, so the files read in order and none strays into another matter."
       ]
+    ],
+    "sections": [
+      {
+        "title": "Which papers belong to which motion.",
+        "text": "A motion or application starts with its notice of motion or order to show cause. The affirmations in support, the other side's opposition and the reply filed after it belong to that motion, even when they come in weeks apart, and each motion is numbered in the order it was made. The complaint, the answer, service, discovery, letters, court notices, transcripts, the trial, the judgment and the appeal each have their own letter. Pick a motion in the filter to see only its papers. Anything the AI is unsure of is marked for a lawyer to check, and a double-click changes it."
+      },
+      {
+        "title": "Named by case and date.",
+        "text": "Every file name starts with the case reference number and the date, as in 00998 - 2025-06-09 Verified Complaint. Uploads are prefixed the same way, so the papers of a case sort by date and each document shows the matter it belongs to."
+      }
     ]
   },
   {
