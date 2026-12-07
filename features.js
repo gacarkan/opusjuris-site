@@ -15,8 +15,8 @@ module.exports = [
     "menu": "Data Privacy",
     "blurb": "Client data kept private and secure, never used to train AI.",
     "eyebrow": "Data Privacy",
-    "title": "Your clients’ data stays private.",
-    "lead": "A law firm’s files are the firm’s. Client data is never used to train AI models, is kept secure, and is never released to anyone not authorized to see it.",
+    "title": "No training. No outside access. Your data stays yours.",
+    "lead": "Client data is never used to train AI models, is kept in your firm’s own secure storage, and is never released to anyone not authorized to see it.",
     "description": "Data privacy in Opus Juris: client data is never used to train AI models, stays in the firm's own storage, is reached only by the users the firm allows, and travels over encrypted connections.",
     "notes": [
       [
