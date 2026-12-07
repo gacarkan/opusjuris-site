@@ -216,12 +216,12 @@ module.exports = [
     ],
     "shots": [
       {
-        "src": "s-precision-sections.jpg",
-        "w": 1908,
+        "src": "s-precision-argument.jpg",
+        "w": 1902,
         "h": 1017,
         "full": true,
         "display": 1100,
-        "alt": "Precision Drafting on a sample matter: the memorandum on the page, the toolbar, and the citations of the whole memo validated beside it"
+        "alt": "Precision Drafting on a sample matter: the argument of the memorandum on the page, the toolbar, and every citation of the whole memo validated beside it"
       }
     ],
     "sections": [
