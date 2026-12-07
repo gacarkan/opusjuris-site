@@ -81,6 +81,21 @@ module.exports = [
             "alt": "A word count certification with the signature block of the signing attorney, from a sample memorandum of law"
           }
         ]
+      },
+      {
+        "title": "Draft or dictate by voice.",
+        "text": "Tap the microphone in the chat box and say what you need, the way you would dictate to an assistant: “Draft an affirmation in support of the motion to compel, and attach the deficiency letter as Exhibit A.” Stop, review the words, and send.",
+        "max": 900,
+        "shots": [
+          {
+            "src": "s-dictation.png",
+            "w": 636,
+            "h": 76,
+            "display": 636,
+            "bare": true,
+            "alt": "The chat box while dictating: the recording wave, a stop button and a send button"
+          }
+        ]
       }
     ]
   },

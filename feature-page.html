@@ -43,6 +43,8 @@ __SHARED_CSS__
 .side.rev.pic-left { flex-direction: row-reverse; }
 .band-notes.ink { color: var(--ink); }
 @media (max-width: 820px) { .side.rev { flex-direction: column; } .side.rev.pic-left { flex-direction: column-reverse; } .side.rev .band-notes, .side.rev .shot { flex: none; max-width: none; } }
+/* bare: a small control shown as it is, no fade and no frame, its corners rounded off. */
+.shot.bare .pic { -webkit-mask-image: none; mask-image: none; box-shadow: none; border-radius: 40px; }
 /* The rest of the app, as a grid of short cards. */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px 40px; max-width: 1200px; margin-inline: auto; }
 .cards div { display: grid; gap: 6px; padding-top: 18px; border-top: 1px solid var(--rule); }
