@@ -418,7 +418,7 @@ module.exports = [
       },
       {
         "title": "Ask a legal research question.",
-        "text": "In Custom Chat, ask in plain words and get a state of the art AI answer, written the way a lawyer writes: the standard, the leading cases and the rules, each cited and linked to the opinion itself, so you can open any authority and read it. The right assistant is chosen for each question. And not only here: throughout the application, any case, statute or court rule you see opens with one click.",
+        "text": "In research chat, ask in plain words and get a state of the art AI answer, written the way a lawyer writes: the standard, the leading cases and the rules, each cited and linked to the opinion itself, so you can open any authority and read it. The right assistant is chosen for each question. And not only here: throughout the application, any case, statute or court rule you see opens with one click.",
         "max": 820,
         "shots": [
           {
@@ -427,7 +427,7 @@ module.exports = [
             "h": 733,
             "display": 716,
             "full": true,
-            "alt": "Custom Chat answering a question about a New York estate administrator: surcharge, a restraining order and removal, with the statutes and the cases cited and linked"
+            "alt": "Research chat answering a question about a New York estate administrator: surcharge, a restraining order and removal, with the statutes and the cases cited and linked"
           }
         ]
       },
