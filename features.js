@@ -21,6 +21,11 @@ module.exports = [
     "side": true,
     "notes": [
       [
+        "Your data stays private.",
+        "Client data is never used to train AI models. It is kept secure and is never released to anyone not authorized to see it.",
+        1
+      ],
+      [
         "Learns the case from its documents.",
         "Pleadings, orders and correspondence teach the AI who the parties are, which court hears the matter and where the case stands."
       ],
