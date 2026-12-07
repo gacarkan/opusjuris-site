@@ -83,6 +83,11 @@ module.exports = [
         ]
       },
       {
+        "title": "Styling errors, corrected.",
+        "text": "Every citation is checked against the style of the court. A “v” without its period, a party name not abbreviated the way the rules require or a year in the wrong brackets is flagged with the corrected form beside it, and one click puts it in. Pick Bluebook, New York or New Jersey style and the whole paper follows: the year in brackets or in parentheses, case names in italics or underlined. Undo puts it all back.",
+        "max": 900
+      },
+      {
         "title": "Draft or dictate by voice.",
         "text": "Tap the microphone in the chat box and say what you need, the way you would dictate to an assistant: “Draft an affirmation in support of the motion to compel, and attach the deficiency letter as Exhibit A.” Stop, review the words, and send.",
         "max": 900,
