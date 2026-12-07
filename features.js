@@ -385,7 +385,7 @@ module.exports = [
         "side": true,
         "picLeft": true,
         "ink": true,
-        "title": "How later courts treated it.",
+        "title": "Treatment analysis.",
         "text": "The decisions citing an opinion come from Opus Juris’s own case law database, and each one is read to see how it treated the opinion.",
         "notes": [
           [
@@ -407,12 +407,12 @@ module.exports = [
         ],
         "shots": [
           {
-            "src": "s-citing-decisions.png",
-            "w": 382,
-            "h": 911,
-            "display": 360,
+            "src": "s-citing-decisions2.png",
+            "w": 371,
+            "h": 673,
+            "display": 371,
             "full": true,
-            "alt": "The Citing Decisions panel for an opinion while its treatment is analyzed: the bar with the positive and cited counts, and each later decision marked positive or cited with a Why link"
+            "alt": "The Citing Decisions panel for an opinion: the treatment bar with caution, positive, analysis and cited counts, and a positive decision with the reason for its treatment opened"
           }
         ]
       },
