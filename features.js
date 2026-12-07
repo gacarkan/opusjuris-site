@@ -5,7 +5,7 @@
 // Screenshots are tight crops of a made-up sample matter (Harbor Point Supply
 // LLC v. Meridian Fabrication Corp.), faded at the edges so they give a feel
 // without showing the workflow; never a real client's case. A shot marked full
-// is a whole window, slightly blurred. display caps the width it is shown at.
+// is a whole window. display caps the width it is shown at.
 // The copy says what each tool solves, not how it works. Copy rules: no em or
 // en dashes, no vendor names, no invented statistics. A page with cards (more)
 // lists the rest of the app instead of showing screenshots.
@@ -128,12 +128,12 @@ module.exports = [
     ],
     "shots": [
       {
-        "src": "s-drafting-full.jpg",
-        "w": 1910,
+        "src": "s-smart-draft.jpg",
+        "w": 1897,
+        "h": 1022,
+        "full": true,
         "display": 1100,
-        "h": 1070,
-        "alt": "Smart Drafting on a sample motion for summary judgment",
-        "full": true
+        "alt": "Smart Drafting on a sample matter: the chat, the legal review of the memorandum point by point, and the paper beside it"
       }
     ],
     "sections": [
@@ -158,6 +158,16 @@ module.exports = [
             "full": true,
             "alt": "The arguments of a sample memorandum of law, point by point"
           }
+        ]
+      },
+      {
+        "title": "From first draft to Precision Drafting.",
+        "text": "Once you confirm the first draft, Smart Drafting converts it into Precision Drafting. There you keep writing right on the page, section by section, with every citation checked before the papers are filed.",
+        "links": [
+          [
+            "Precision Drafting",
+            "precision-drafting"
+          ]
         ]
       }
     ]
@@ -315,6 +325,22 @@ module.exports = [
         "display": 1100,
         "alt": "A decision as a PDF, two pages across, with the assistant and the list of citing decisions open beside it"
       }
+    ],
+    "sections": [
+      {
+        "title": "Research inside your drafts.",
+        "text": "The same library works inside Smart Drafting and Precision Drafting. The cases and statutes in a draft are checked against the law as the papers are written, citations are put in the court's style, and any decision opens at its cited page without leaving the paper.",
+        "links": [
+          [
+            "Smart Drafting",
+            "smart-drafting"
+          ],
+          [
+            "Precision Drafting",
+            "precision-drafting"
+          ]
+        ]
+      }
     ]
   },
   {
@@ -402,6 +428,20 @@ module.exports = [
             "full": true,
             "alt": "The arguments of a sample memorandum of law, point by point, with sub-arguments and the conclusion"
           }
+        ]
+      },
+      {
+        "title": "Analysis inside your drafts.",
+        "text": "The same review works where the papers are written. In Smart Drafting it is part of the legal review of the first draft, beside the facts, the arguments and the flags. In Precision Drafting it opens next to the page as you write, and its suggestions apply to the paper in one click.",
+        "links": [
+          [
+            "Smart Drafting",
+            "smart-drafting"
+          ],
+          [
+            "Precision Drafting",
+            "precision-drafting"
+          ]
         ]
       }
     ]
