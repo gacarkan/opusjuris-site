@@ -11,6 +11,58 @@
 // lists the rest of the app instead of showing screenshots.
 module.exports = [
   {
+    "slug": "data-privacy",
+    "menu": "Data Privacy",
+    "blurb": "Client data kept private and secure, never used to train AI.",
+    "eyebrow": "Data Privacy",
+    "title": "Your clients’ data stays private.",
+    "lead": "A law firm’s files are the firm’s. Client data is never used to train AI models, is kept secure, and is never released to anyone not authorized to see it.",
+    "description": "Data privacy in Opus Juris: client data is never used to train AI models, stays in the firm's own storage, is reached only by the users the firm allows, and travels over encrypted connections.",
+    "notes": [
+      [
+        "Never used to train AI.",
+        "When a draft or a document goes to an AI model, it is used to produce your result and for nothing else.",
+        1
+      ],
+      [
+        "Your firm’s own storage.",
+        "Each firm’s documents live in storage set up for that firm alone. No other firm’s users can reach them, and no one at Opus Juris works inside your documents."
+      ],
+      [
+        "Only the people you allow.",
+        "Users join by invitation from the firm’s administrator, who decides each user’s role and which matters each user can open. Actions in the app are logged for the firm."
+      ],
+      [
+        "No keys on the laptop.",
+        "The desktop app carries no keys to the services behind it. Every request goes through servers set up for your firm, which check who is asking before anything is read or written, so a stolen laptop does not open your files."
+      ],
+      [
+        "Encrypted connections.",
+        "Everything between the app and the services behind it travels encrypted, and the app trusts only the certificates it expects."
+      ],
+      [
+        "Yours when you leave.",
+        "Your data belongs to your firm. If you stop using Opus Juris, your documents remain in your firm’s storage, and the account data held for your firm is removed on request."
+      ]
+    ],
+    "sections": [
+      {
+        "title": "The details.",
+        "text": "How client files are kept, and what the website collects, in full.",
+        "links": [
+          [
+            "Security",
+            "security"
+          ],
+          [
+            "Privacy policy",
+            "privacy"
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "slug": "ai-assisted-drafting",
     "menu": "AI Assisted Drafting",
     "blurb": "The boilerplate filled in from the case itself.",
@@ -20,11 +72,6 @@ module.exports = [
     "description": "AI Assisted Drafting in Opus Juris: the AI learns the case from its documents and fills in the court name, index or docket number, parties and dates in every paper, and keeps learning as you draft.",
     "side": true,
     "notes": [
-      [
-        "Your data stays private.",
-        "Client data is never used to train AI models. It is kept secure and is never released to anyone not authorized to see it.",
-        1
-      ],
       [
         "Learns the case from its documents.",
         "Pleadings, orders and correspondence teach the AI who the parties are, which court hears the matter and where the case stands."
