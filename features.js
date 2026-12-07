@@ -85,7 +85,17 @@ module.exports = [
       {
         "title": "Styling errors, corrected.",
         "text": "Every citation is checked against the style of the court. A “v” without its period, a party name not abbreviated the way the rules require or a year in the wrong brackets is flagged with the corrected form beside it, and one click puts it in. Pick Bluebook, New York or New Jersey style and the whole paper follows: the year in brackets or in parentheses, case names in italics or underlined. Undo puts it all back.",
-        "max": 900
+        "max": 900,
+        "shots": [
+          {
+            "src": "s-style-flag.png",
+            "w": 1520,
+            "h": 880,
+            "display": 760,
+            "full": true,
+            "alt": "Citations of a sample brief checked for style: a statute written CPLR 306-B is flagged, and its tooltip shows the change to C.P.L.R. § 306-B in Bluebook style"
+          }
+        ]
       },
       {
         "title": "Draft or dictate by voice.",
