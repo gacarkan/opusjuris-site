@@ -216,12 +216,12 @@ module.exports = [
     ],
     "shots": [
       {
-        "src": "s-sections-soft.jpg",
-        "w": 1920,
-        "h": 885,
+        "src": "s-precision-sections.jpg",
+        "w": 1908,
+        "h": 1017,
         "full": true,
         "display": 1100,
-        "alt": "The Precision Drafting workspace on a sample memorandum of law, shown slightly blurred"
+        "alt": "Precision Drafting on a sample matter: the memorandum on the page, the toolbar, and the citations of the whole memo validated beside it"
       }
     ],
     "sections": [
@@ -244,6 +244,45 @@ module.exports = [
             "display": 600,
             "full": true,
             "alt": "A sentence selected in a sample memorandum, with the box to ask AI to change it"
+          }
+        ]
+      },
+      {
+        "side": true,
+        "title": "Analysis beside the paper.",
+        "text": "Open the analysis next to the paper as you write, and see how the memorandum holds up while there is still time to change it.",
+        "notes": [
+          [
+            "The bottom line first.",
+            "A short verdict on the memorandum and the issues that will decide the motion."
+          ],
+          [
+            "Legal accuracy checked.",
+            "Each rule and case is compared with what the paper says it holds, and anything stated too strongly is called out."
+          ],
+          [
+            "Nothing taken on trust.",
+            "Anything the review could not confirm is marked VERIFY, to be checked before you rely on it."
+          ],
+          [
+            "Ask, revise, re-run.",
+            "Chat with the analysis about any point and re-analyze after you revise. It tells you when the text has changed since it ran."
+          ]
+        ],
+        "links": [
+          [
+            "Legal Analysis",
+            "legal-analysis"
+          ]
+        ],
+        "shots": [
+          {
+            "src": "s-precision-analysis.jpg",
+            "w": 800,
+            "h": 816,
+            "display": 560,
+            "full": true,
+            "alt": "The analysis of a sample memorandum of law: the bottom line, then legal accuracy point by point"
           }
         ]
       },
@@ -684,8 +723,43 @@ module.exports = [
     ],
     "sections": [
       {
+        "side": true,
+        "picLeft": true,
+        "ink": true,
         "title": "Which papers belong to which motion.",
-        "text": "A motion or application starts with its notice of motion or order to show cause. The affirmations in support, the other side's opposition and the reply filed after it belong to that motion, even when they come in weeks apart, and each motion is numbered in the order it was made. The complaint, the answer, service, discovery, letters, court notices, transcripts, the trial, the judgment and the appeal each have their own letter. Pick a motion in the filter to see only its papers. Anything the AI is unsure of is marked for a lawyer to check, and a double-click changes it."
+        "text": "AI reads every document of the case and decides which motion, application or appeal it belongs to, so the lawyers see at a glance which papers go together.",
+        "notes": [
+          [
+            "A number for each motion.",
+            "Motions and applications are numbered in the order they were made. An m after the number marks a motion we made, an n one made against us."
+          ],
+          [
+            "The papers that go with it.",
+            "The notice of motion or order to show cause opens a motion. The affirmations in support, the opposition and the reply filed after it carry the same number, even when they come in weeks apart."
+          ],
+          [
+            "A letter for everything else.",
+            "C complaint, A answer, S service, D discovery, L letters, N court notices, R transcripts, T trial, J judgment or order, P appeal, $ collection."
+          ],
+          [
+            "Colors you can scan.",
+            "Each category has its own color, and motions run from pink to purple, so the papers of one motion stand out in a long list."
+          ],
+          [
+            "Filter and correct.",
+            "Pick a motion in the filter to see only its papers. Anything the AI is unsure of is ringed for a lawyer to check, and a double-click changes it."
+          ]
+        ],
+        "shots": [
+          {
+            "src": "s-explorer-badges.jpg",
+            "w": 652,
+            "h": 469,
+            "display": 560,
+            "full": true,
+            "alt": "A close-up of the Case Explorer file list of a sample matter, each file with its colored motion or category badge"
+          }
+        ]
       },
       {
         "title": "Named by case and date.",

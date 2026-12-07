@@ -66,8 +66,8 @@ ${notes}
   const sideSec = (s) => `      <section class="feat-sec">
         <h2>${esc(s.title)}</h2>
         <p>${esc(s.text)}</p>
-        <div class="side rev">
-      <div class="band-notes">
+        <div class="side rev${s.picLeft ? " pic-left" : ""}">
+      <div class="band-notes${s.ink ? " ink" : ""}">
 ${s.notes.map((n) => `        <div><strong>${esc(n[0])}</strong> ${esc(n[1])}</div>`).join("\n")}
 ${links(s)}      </div>
 ${shot(s.shots[0], 1)}
