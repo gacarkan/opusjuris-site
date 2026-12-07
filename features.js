@@ -419,8 +419,8 @@ module.exports = [
       {
         "side": true,
         "ink": true,
-        "title": "Statutes and court rules, a click away.",
-        "text": "Search in plain words, open a case, and read the statute or court rule it relies on in the same viewer.",
+        "title": "Statutes and Court Rules, a click away.",
+        "text": "Search in plain words, open a case, and read the statute or Court Rule it relies on in the same viewer.",
         "notes": [
           [
             "Ask in natural language.",
@@ -428,11 +428,11 @@ module.exports = [
           ],
           [
             "From the case to the rule.",
-            "Open a decision and go straight to the statute or court rule it cites, then back to the case."
+            "Open a decision and go straight to the statute or Court Rule it cites, then back to the case."
           ],
           [
             "Every rule in its place.",
-            "Codes and court rules follow their own outline, part by part, so each section is read with the ones around it."
+            "Codes and Court Rules follow their own outline, part by part, so each section is read with the ones around it."
           ],
           [
             "Federal and state.",
@@ -450,7 +450,7 @@ module.exports = [
             "h": 877,
             "display": 760,
             "full": true,
-            "alt": "The court rule viewer: the rules in their outline on the left and a rule open on the right, with its citation ready to copy"
+            "alt": "The Court Rule viewer: the rules in their outline on the left and a rule open on the right, with its citation ready to copy"
           }
         ]
       },
