@@ -382,6 +382,41 @@ module.exports = [
     ],
     "sections": [
       {
+        "side": true,
+        "picLeft": true,
+        "ink": true,
+        "title": "How later courts treated it.",
+        "text": "The decisions citing an opinion come from Opus Juris’s own case law database, and each one is read to see how it treated the opinion.",
+        "notes": [
+          [
+            "Negative treatment, flagged.",
+            "When a later decision overruled, reversed, questioned, criticized or limited the opinion, it is marked Caution and the system warns you, before the case goes into a brief."
+          ],
+          [
+            "Positive treatment, explained.",
+            "Decisions that followed or relied on the opinion are marked Positive, and Why tells you in plain words what the later court took from it and how."
+          ],
+          [
+            "The whole picture in one bar.",
+            "A bar at the top counts the citing decisions by treatment: caution, positive, analysis and cited only, so you see at a glance whether the case is still good law."
+          ],
+          [
+            "Every citing decision in one list.",
+            "Each entry shows its court, year, whether it was published and how often it has been cited itself. Filter by name, sort by date, and open any decision in full."
+          ]
+        ],
+        "shots": [
+          {
+            "src": "s-citing-decisions.png",
+            "w": 382,
+            "h": 911,
+            "display": 360,
+            "full": true,
+            "alt": "The Citing Decisions panel for an opinion while its treatment is analyzed: the bar with the positive and cited counts, and each later decision marked positive or cited with a Why link"
+          }
+        ]
+      },
+      {
         "title": "Research inside your drafts.",
         "text": "The same library works inside Smart Drafting and Precision Drafting. The cases and statutes in a draft are checked against the law as the papers are written, citations are put in the court's style, and any decision opens at its cited page without leaving the paper.",
         "links": [
