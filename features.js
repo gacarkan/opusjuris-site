@@ -417,6 +417,44 @@ module.exports = [
         ]
       },
       {
+        "side": true,
+        "ink": true,
+        "title": "Statutes and court rules, a click away.",
+        "text": "Search in plain words, open a case, and read the statute or court rule it relies on in the same viewer.",
+        "notes": [
+          [
+            "Ask in natural language.",
+            "Describe the point you need the way you would say it, and find the cases that decide it, with no search syntax to learn."
+          ],
+          [
+            "From the case to the rule.",
+            "Open a decision and go straight to the statute or court rule it cites, then back to the case."
+          ],
+          [
+            "Every rule in its place.",
+            "Codes and court rules follow their own outline, part by part, so each section is read with the ones around it."
+          ],
+          [
+            "Federal and state.",
+            "Narrow by type, federal or state, and court or circuit."
+          ],
+          [
+            "Cite it as you read.",
+            "Copy citation puts the section in citation form, ready for the brief, and statutes cited inside a rule are links too."
+          ]
+        ],
+        "shots": [
+          {
+            "src": "s-rule-viewer.jpg",
+            "w": 1212,
+            "h": 877,
+            "display": 760,
+            "full": true,
+            "alt": "The court rule viewer: the rules in their outline on the left and a rule open on the right, with its citation ready to copy"
+          }
+        ]
+      },
+      {
         "title": "Research inside your drafts.",
         "text": "The same library works inside Smart Drafting and Precision Drafting. The cases and statutes in a draft are checked against the law as the papers are written, citations are put in the court's style, and any decision opens at its cited page without leaving the paper.",
         "links": [
