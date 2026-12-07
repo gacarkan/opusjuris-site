@@ -407,6 +407,74 @@ module.exports = [
     ]
   },
   {
+    "slug": "collaborative-drafting",
+    "menu": "Collaborative Drafting",
+    "blurb": "The whole team on the same court paper.",
+    "eyebrow": "Collaborative Drafting",
+    "title": "The whole team on the same court paper.",
+    "lead": "Attorneys and paralegals draft the same paper together. Highlight a passage, leave a note on it, and the team answers right beside the words, while each person's role decides what they may do.",
+    "description": "Collaborative Drafting in Opus Juris: highlight a passage and leave a note for the team, reply in place, user roles for attorneys and paralegals, signatures applied only by permission, and each office address applied for its state and court.",
+    "notes": [
+      [
+        "Highlight and note.",
+        "Mark any passage on the page and leave a note on it in a color, so the next reader sees what needs attention."
+      ],
+      [
+        "Reply as a team.",
+        "A note opens when you point at it, and colleagues answer in the same thread until the passage is settled."
+      ],
+      [
+        "Shown or hidden in a click.",
+        "Turn the notes off to read the paper clean, and back on to keep working."
+      ],
+      [
+        "Roles for every user.",
+        "Attorneys, paralegals and staff each have a role, and the role decides what they can see and do."
+      ],
+      [
+        "Signatures by permission.",
+        "Another user can apply an attorney's signature only when that attorney's permissions allow it."
+      ],
+      [
+        "The right office address, applied for you.",
+        "Office addresses in different states and jurisdictions go on each paper as they should, without anyone choosing them by hand."
+      ],
+      [
+        "More than one office per lawyer.",
+        "A lawyer who practices from several offices has each address on file, and each paper carries the right one."
+      ],
+      [
+        "Ready for firms of any size.",
+        "Built for large law firms as well as small ones, from a single office to many teams across states."
+      ]
+    ],
+    "shots": [
+      {
+        "src": "s-collab-page.jpg",
+        "w": 1800,
+        "h": 1200,
+        "display": 1000,
+        "alt": "A sample memorandum of law with highlighted passages and the notes the team left on them"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Every note in one place.",
+        "text": "Each note shows who wrote it and when, in the color of its highlight, with the team's replies under it.",
+        "max": 700,
+        "shots": [
+          {
+            "src": "s-collab-notes.jpg",
+            "w": 784,
+            "h": 960,
+            "display": 420,
+            "alt": "The notes on a sample memorandum of law, with their replies"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "transcript-analyzer",
     "menu": "Transcript Analyzer",
     "blurb": "Extract testimony insights with speed and clarity.",
@@ -707,16 +775,8 @@ module.exports = [
     "eyebrow": "And more",
     "title": "Built for the whole practice.",
     "lead": "Beyond drafting and research, Opus Juris takes care of the work around every matter, so the firm runs on one system instead of a dozen.",
-    "description": "More from Opus Juris: court papers from the firm's templates, tables of authorities, contracts, letters to the court, team notes, permissions and client billing.",
+    "description": "More from Opus Juris: court word limits, contracts, letters to the court, team notes, permissions and client billing.",
     "cards": [
-      [
-        "Precision drafting",
-        "Court papers from the firm's own templates, with captions, numbering and signatures in place."
-      ],
-      [
-        "Tables of authorities",
-        "Tables of authorities and contents that are right the first time."
-      ],
       [
         "Court word limits",
         "Word counts that follow the court's rules, before the clerk counts them."
@@ -738,8 +798,8 @@ module.exports = [
         "The firm's best language, kept in one library and ready to use."
       ],
       [
-        "An assistant for anything",
-        "A private assistant for questions outside a single matter."
+        "An AI assistant for everything",
+        "A private AI assistant for questions outside a single matter."
       ],
       [
         "Bring your cases in",
