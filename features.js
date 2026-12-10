@@ -163,6 +163,31 @@ module.exports = [
             "alt": "The chat box while dictating: the recording wave, a stop button and a send button"
           }
         ]
+      },
+      {
+        "title": "Connectors for Claude and ChatGPT.",
+        "text": "Opus Juris also works inside Claude and ChatGPT. With the firm's connector, attorneys open their Smart Drafts, Precision Drafts, exhibit sets and case files right in the chat, read the papers and download them, with the same access the firm gives them in the app.",
+        "max": 900,
+        "shots": [
+          {
+            "src": "s-connector-claude.jpg",
+            "w": 840,
+            "h": 634,
+            "display": 420,
+            "full": true,
+            "label": "In Claude",
+            "alt": "The Smart Draft panel in a Claude chat, with the papers of a sample motion for summary judgment"
+          },
+          {
+            "src": "s-connector-chatgpt.jpg",
+            "w": 840,
+            "h": 634,
+            "display": 420,
+            "full": true,
+            "label": "In ChatGPT",
+            "alt": "The exhibit sets panel in a ChatGPT chat, with the exhibits of a sample case"
+          }
+        ]
       }
     ]
   },
@@ -211,6 +236,7 @@ module.exports = [
     "shots": [
       {
         "src": "s-smart-draft.jpg",
+        "soft": true,
         "w": 1897,
         "h": 1022,
         "full": true,
@@ -226,6 +252,7 @@ module.exports = [
         "shots": [
           {
             "src": "s-sd-facts2.jpg",
+            "soft": true,
             "w": 616,
             "h": 810,
             "display": 560,
@@ -234,6 +261,7 @@ module.exports = [
           },
           {
             "src": "s-sd-args2.jpg",
+            "soft": true,
             "w": 616,
             "h": 810,
             "display": 560,
@@ -299,6 +327,7 @@ module.exports = [
     "shots": [
       {
         "src": "s-precision-argument.jpg",
+        "soft": true,
         "w": 1902,
         "h": 1017,
         "full": true,
@@ -313,6 +342,7 @@ module.exports = [
         "shots": [
           {
             "src": "s-pd-type.jpg",
+            "soft": true,
             "w": 850,
             "h": 590,
             "display": 600,
@@ -321,6 +351,7 @@ module.exports = [
           },
           {
             "src": "s-pd-select.jpg",
+            "soft": true,
             "w": 850,
             "h": 605,
             "display": 600,
@@ -360,6 +391,7 @@ module.exports = [
         "shots": [
           {
             "src": "s-precision-analysis.jpg",
+            "soft": true,
             "w": 800,
             "h": 816,
             "display": 560,
@@ -375,6 +407,7 @@ module.exports = [
         "shots": [
           {
             "src": "s-pd-toc.jpg",
+            "soft": true,
             "w": 670,
             "h": 420,
             "display": 520,
@@ -383,6 +416,7 @@ module.exports = [
           },
           {
             "src": "s-pd-toa.jpg",
+            "soft": true,
             "w": 670,
             "h": 475,
             "display": 520,

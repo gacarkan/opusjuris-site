@@ -14,6 +14,10 @@ __SHARED_CSS__
 /* A whole window: framed like the home page images instead of faded. */
 .shot.full .pic { -webkit-mask-image: none; mask-image: none; border-radius: 14px; box-shadow: 0 2px 6px rgba(15,23,42,0.05), 0 30px 70px rgba(15,23,42,0.12); }
 .shot.full + .band-notes { margin-top: 36px; }
+/* A very light blur: enough to soften the text, not to hide the screen. */
+.shot.soft .pic { filter: blur(0.5px); }
+/* The line under a picture: where it is shown. */
+.shot-label { margin: 14px 0 0; text-align: center; color: var(--ink-2); font-size: 1rem; font-weight: 600; }
 /* Side by side: the screenshot on the left, the notes stacked on the right. */
 .side { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(32px, 4vw, 72px); align-items: center; max-width: 1400px; margin-inline: auto; }
 .side .shot { margin: 0; justify-self: end; width: 100%; }

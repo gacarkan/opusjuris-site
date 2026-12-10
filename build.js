@@ -44,7 +44,8 @@ const img = (i, cls) => `<img class="pic${cls ? " " + cls : ""}" src="img/${i.sr
 const featurePages = FEATURES.map((f) => {
   const others = FEATURES.filter((o) => o.slug !== f.slug).map((o) => `<a href="${o.slug}.html"><strong>${esc(o.menu)}</strong><span>${esc(o.blurb)}</span></a>`).join("");
   // The screenshots: the first above the notes, the rest after them. A full shot is a framed window, the others fade into the page.
-  const shot = (i, n) => `      <div class="shot${i.full ? " full" : ""}${i.bare ? " bare" : ""}" style="max-width:${i.display || i.w}px">${n ? img(i) : img(i).replace(' loading="lazy"', "")}</div>`;
+  // soft: a very light blur in the page (the picture itself stays sharp); label: a short line under the picture
+  const shot = (i, n) => `      <div class="shot${i.full ? " full" : ""}${i.bare ? " bare" : ""}${i.soft ? " soft" : ""}" style="max-width:${i.display || i.w}px">${n ? img(i) : img(i).replace(' loading="lazy"', "")}${i.label ? `<p class="shot-label">${esc(i.label)}</p>` : ""}</div>`;
   const shots = f.shots || [];
   const notes = f.notes ? `      <div class="band-notes">\n${f.notes.map((n) => `        <div${n[2] ? ' class="key"' : ""}><strong>${esc(n[0])}</strong> ${esc(n[1])}</div>`).join("\n")}\n      </div>` : "";
   const cards = f.cards ? `      <div class="cards">${f.cards.map((c) => `<div><strong>${esc(c[0])}</strong><span>${esc(c[1])}</span></div>`).join("")}</div>` : "";
