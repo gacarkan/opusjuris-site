@@ -27,10 +27,30 @@ const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const CHEVRON = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
 // The menu opens on hover (a mouse), on click (touch) and on focus (the keyboard); Escape and a click outside close it.
 const MENU_SCRIPT = `<script>(function(){var m=document.currentScript.parentNode,b=m.querySelector(".menu-btn");function set(o){m.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");}b.addEventListener("click",function(e){e.stopPropagation();set(!m.classList.contains("open"));});m.addEventListener("focusin",function(e){var k=e.target!==b;if(!k){try{k=b.matches(":focus-visible");}catch(_){}}if(k)set(true);});m.addEventListener("focusout",function(e){if(!m.contains(e.relatedTarget))set(false);});document.addEventListener("click",function(e){if(!m.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open")){set(false);b.focus();}});})();</script>`;
-const menu = (current) => `<div class="menu"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="features-menu">Product features ${CHEVRON}</button><div class="menu-list" id="features-menu"><nav class="menu-card" aria-label="Product features">${FEATURES.map((f) => `<a href="${f.slug}.html"${f.slug === current ? ' aria-current="page"' : ""}><strong>${esc(f.menu)}</strong></a>`).join("")}</nav></div>${MENU_SCRIPT}</div>`;
+const features = (current) => `<div class="menu"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="features-menu">Opus Juris Full Suite ${CHEVRON}</button><div class="menu-list" id="features-menu"><nav class="menu-card" aria-label="Opus Juris Full Suite">${FEATURES.map((f) => `<a href="${f.slug}.html"${f.slug === current ? ' aria-current="page"' : ""}><strong>${esc(f.menu)}</strong></a>`).join("")}</nav></div>${MENU_SCRIPT}</div>`;
+// The Opus Juris MCP menu (the owner, 2026-12-11): the MCP membership page and its parts, beside the Opus Juris Full Suite menu (the owner renamed Product features, 2026-12-11).
+const MCP_MENU = [
+  ["mcp.html", "Overview", "Legal research and authority validation inside Claude and ChatGPT"],
+  ["mcp.html#validate", "No more hallucinated cases", "How every citation is checked"],
+  ["mcp.html#engine", "The research engine", "How Opus Juris finds the cases that fit"],
+  ["mcp.html#harness", "AI harnessing", "How Opus Juris feeds your AI assistant the law"],
+  ["mcp.html#library", "The library", "Every published U.S. court opinion, with codes and rules"],
+  ["mcp.html#read", "Read the full text", "Opinions, statutes and rules, opened inside the chat"],
+  ["mcp.html#how", "Connect to Claude or ChatGPT", "Find Opus Juris in the app directory and sign in"],
+  ["mcp-tutorial.html", "Tutorial", "Research, validation, and opening authorities in the chat"],
+  ["mcp.html#price", "Pricing", "$95 a month after a 7-day free trial"],
+  ["https://app.opusjuris.com/join/", "Start free trial", ""],
+  ["https://app.opusjuris.com/member/", "Member sign in", ""],
+];
+const mcpMenu = (current) => `<div class="menu"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="mcp-menu">Opus Juris MCP ${CHEVRON}</button><div class="menu-list" id="mcp-menu"><nav class="menu-card" aria-label="Opus Juris MCP">${MCP_MENU.map(([href, label, blurb]) => `<a href="${href}"${(current === "mcp" && href === "mcp.html") || (current === "mcp-tutorial" && href === "mcp-tutorial.html") ? ' aria-current="page"' : ""}><strong>${esc(label)}</strong>${blurb ? `<span>${esc(blurb)}</span>` : ""}</a>`).join("")}</nav></div>${MENU_SCRIPT}</div>`;
+const menu = (current) => features(current) + mcpMenu(current);
 const page = fill(fs.readFileSync(path.join(here, "page.html"), "utf8")).replace("__FOOTER__", FOOTER).replace("__FEATURES_MENU__", menu(""));
 const sharedCss = (page.match(/<style>[\s\S]*?<\/style>/) || [""])[0];
 const demo = fill(fs.readFileSync(path.join(here, "demo-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER).replace("__FEATURES_MENU__", menu(""));
+// The MCP membership page (mcp-page.html), served at /mcp.
+const mcp = fill(fs.readFileSync(path.join(here, "mcp-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER).replace("__FEATURES_MENU__", menu("mcp"));
+// The MCP tutorial (mcp-tutorial-page.html), served at /mcp-tutorial (the owner, 2026-12-12: the How to moved off the MCP page).
+const mcpTutorial = fill(fs.readFileSync(path.join(here, "mcp-tutorial-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER).replace("__FEATURES_MENU__", menu("mcp-tutorial"));
 // The text pages: each file in legal/ is the content of one page built through doc-page.html.
 const docTemplate = fill(fs.readFileSync(path.join(here, "doc-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER).replace("__FEATURES_MENU__", menu(""));
 const docs = fs.readdirSync(path.join(here, "legal")).filter((f) => f.endsWith(".html")).map((f) => {
@@ -110,9 +130,9 @@ fs.writeFileSync(path.join(here, "dist", "page.embedded.html"), page);
 // Hosted pages link to clean addresses: GitHub Pages serves demo.html at /demo,
 // so the links say /demo, and the home page is /. The sources keep the file
 // names so the embedded preview copy, which has no server, still works.
-const CLEAN = { "index.html": "/", "demo.html": "/demo", "privacy.html": "/privacy", "terms.html": "/terms", "security.html": "/security", "accessibility.html": "/accessibility" };
+const CLEAN = { "index.html": "/", "demo.html": "/demo", "mcp.html": "/mcp", "mcp-tutorial.html": "/mcp-tutorial", "privacy.html": "/privacy", "terms.html": "/terms", "security.html": "/security", "accessibility.html": "/accessibility" };
 for (const f of FEATURES) CLEAN[f.slug + ".html"] = "/" + f.slug;
-const cleanLinks = (html) => html.replace(/href="([a-z-]+\.html)"/g, (m, f) => (CLEAN[f] ? 'href="' + CLEAN[f] + '"' : m));
+const cleanLinks = (html) => html.replace(/href="([a-z-]+\.html)(#[a-z-]+)?"/g, (m, f, h) => (CLEAN[f] ? 'href="' + CLEAN[f] + (h || "") + '"' : m));
 // A full document for hosting: head parts first, then the rest in the body.
 const wrap = (src, description) => {
   src = cleanLinks(src);
@@ -141,6 +161,8 @@ fs.writeFileSync(path.join(here, "dist", "index.html"), indexDoc);
 fs.writeFileSync(path.join(here, "dist", "CNAME"), "opusjuris.com\n");
 fs.writeFileSync(path.join(here, "dist", ".nojekyll"), "");
 fs.writeFileSync(path.join(here, "dist", "demo.html"), demoDoc);
+fs.writeFileSync(path.join(here, "dist", "mcp.html"), wrap(mcp, "Opus Juris MCP: legal research with checked citations, citation and quotation validation, and the law library, inside Claude and ChatGPT. $95 a month after a 7-day free trial."));
+fs.writeFileSync(path.join(here, "dist", "mcp-tutorial.html"), wrap(mcpTutorial, "How to use Opus Juris MCP in Claude and ChatGPT: research with checked citations, citation validation, reading authorities, and putting an authority in the chat."));
 for (const doc of docs) fs.writeFileSync(path.join(here, "dist", doc.name), wrap(doc.html, doc.title + " for opusjuris.com, the website of " + ENTITY + "."));
 for (const p of featurePages) fs.writeFileSync(path.join(here, "dist", p.name), wrap(p.html, p.description));
 console.log("built " + featurePages.map((p) => "dist/" + p.name).join(", "));

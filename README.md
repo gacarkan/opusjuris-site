@@ -38,3 +38,13 @@ invented as a statistic.
 
 - features.js lists the feature pages (slug, menu label, copy, screenshots). A section can carry links to other feature pages (links: [[label, slug]]). build.js renders each through feature-page.html to dist/<slug>.html, served at /<slug>, and builds the header's Product features menu (on every page) from the same list.
 - Screenshots are img/s-*.jpg: tight crops faded at the edges (or a full window), so they give a feel without showing the workflow. They are taken from a made-up sample matter (Harbor Point Supply LLC v. Meridian Fabrication Corp.). Never a real client's case, and no firm names or addresses in the frame.
+
+## MCP membership page
+
+- Source: mcp-page.html (shares the landing page stylesheet at build time). Built to dist/mcp.html by node build.js and served at /mcp.
+- It sells the MCP-only membership: research, validation and reading the library inside Claude and ChatGPT, $95 a month after a 7-day free trial. Its buttons go to the accounts site (app.opusjuris.com/join/, /member/ and /agreement/), which must be live before this page is.
+- img/mcp-account.jpg is the member account page with a made-up member (Jordan Sample) on Stripe test data.
+- Not yet linked from the home page or the header menu.
+
+The Opus Juris MCP menu: build.js MCP_MENU, beside the Opus Juris Full Suite menu on every page. It links to the
+MCP page (/mcp) and its parts (#harness, #how, #howto, #price), the Join page and member sign-in.

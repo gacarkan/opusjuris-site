@@ -1,0 +1,142 @@
+<title>Opus Juris MCP tutorial | Research, validation and reading authorities in Claude and ChatGPT</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+__SHARED_CSS__
+<style>
+/* The MCP tutorial (the owner, 2026-12-12): the How to moved from the MCP page, and working with the authorities you open. */
+.hero .ctas { display: flex; gap: 14px 22px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.hero .ctas .btn { margin-top: 0; }
+.hero .ctas a.quiet { font-weight: 600; text-decoration: none; color: var(--accent); }
+.hero .ctas a.quiet:hover { text-decoration: underline; }
+.mcp-sec { padding-block: 56px; }
+.mcp-sec h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); margin-bottom: 12px; }
+.mcp-sec > p { color: var(--ink-2); font-size: 1.1rem; max-width: 62ch; }
+.mcp-head { text-align: center; }
+.mcp-head > p { margin-inline: auto; }
+/* Where to jump: the parts of the tutorial. */
+.toc { display: flex; flex-wrap: wrap; gap: 10px 12px; justify-content: center; margin-top: 22px; }
+.toc a { padding: 9px 16px; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--ink); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.toc a:hover { border-color: var(--accent); color: var(--accent); }
+/* How to: what you ask, then what you see. */
+.howto { display: grid; gap: clamp(48px, 6vw, 80px); margin-top: 44px; text-align: left; }
+.howto article { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: center; scroll-margin-top: 90px; }
+.howto article:nth-child(even) .txt { order: 2; }
+.howto .k { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.howto h3 { font-size: 1.45rem; font-weight: 600; margin: 8px 0 10px; }
+.howto p { color: var(--ink-2); line-height: 1.6; }
+.howto .ask, .reader .ask { margin: 16px 0; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--panel); border-radius: 0 12px 12px 0; color: var(--ink); font-style: italic; }
+.howto .ask b, .reader .ask b { display: block; font-style: normal; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.howto ul { padding-left: 20px; margin: 10px 0 0; color: var(--ink-2); display: grid; gap: 6px; }
+.howto figure, .reader figure { margin: 0; display: grid; gap: 10px; }
+.howto figure img, .reader figure img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); box-shadow: 0 2px 6px rgba(15,23,42,0.05), 0 24px 60px rgba(15,23,42,0.12); }
+.howto figcaption, .reader figcaption { font-size: 0.85rem; color: var(--ink-2); text-align: center; }
+.howto code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 2px 6px; color: var(--ink); white-space: nowrap; }
+.howto .pair { display: grid; gap: 14px; }
+@media (max-width: 900px) { .howto article { grid-template-columns: 1fr; } .howto article:nth-child(even) .txt { order: 0; } }
+/* Working in the reader: the tabs close up, then the three things to know, numbered. */
+.reader { margin-top: 40px; text-align: left; display: grid; gap: 34px; }
+.reader .wide { max-width: 980px; margin: 0 auto; width: 100%; }
+.reader ol { list-style: none; counter-reset: r; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.reader li { counter-increment: r; background: var(--bg); border: 1px solid var(--rule); border-radius: 16px; padding: 24px; display: grid; gap: 10px; align-content: start; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
+.reader li::before { content: counter(r); width: 34px; height: 34px; border-radius: 10px; background: var(--tint); color: var(--accent); display: grid; place-items: center; font-weight: 700; }
+.reader li strong { font-size: 1.12rem; font-weight: 600; }
+.reader li p { color: var(--ink-2); line-height: 1.55; }
+.reader li .ask { margin: 4px 0 0; }
+.reader .btnname { font-style: normal; font-weight: 700; color: var(--ink); white-space: nowrap; border: 1px solid var(--rule); border-radius: 8px; padding: 1px 8px; background: var(--panel); }
+.reader .tip { max-width: 820px; margin: 0 auto; padding: 20px 24px; border-radius: 14px; background: linear-gradient(180deg, var(--tint), var(--bg)); border: 1px solid var(--rule); color: var(--ink-2); line-height: 1.6; }
+.reader .tip b { color: var(--ink); }
+@media (max-width: 900px) { .reader ol { grid-template-columns: 1fr; } }
+.closing { text-align: center; padding-block: 40px 96px; display: grid; gap: 14px; justify-items: center; }
+.closing h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); }
+.closing p { color: var(--ink-2); }
+.closing a.quiet { color: var(--accent); font-weight: 600; text-decoration: none; }
+</style>
+
+<header>
+  <div class="nav">
+    <a href="index.html" aria-label="Opus Juris home"><img src="data:image/png;base64,__LOGO__" alt="Opus Juris"></a>
+    <span class="nav-links">__FEATURES_MENU__<a class="signin" href="https://app.opusjuris.com/member/">Member sign in</a></span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Opus Juris MCP tutorial</p>
+      <h1>How to use Opus Juris in Claude and ChatGPT</h1>
+      <p>Ask in your own words. Your assistant picks the Opus Juris tool that fits and shows the result in the chat. Here is what you will do most, and how to work with the authorities you open.</p>
+      <div class="ctas"><a class="quiet" href="mcp.html#how">Not connected yet? Connect it first</a></div>
+      <nav class="toc" aria-label="In this tutorial"><a href="#research">Ask a question of law</a><a href="#validation">Check your draft</a><a href="#authorities">Read an authority</a><a href="#reader">Open authorities and put them in the chat</a></nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="mcp-sec mcp-head" id="howto" aria-labelledby="howto-title">
+      <h2 id="howto-title">The three things you will do most</h2>
+      <div class="howto">
+        <article id="research">
+          <div class="txt">
+            <p class="k">Research</p>
+            <h3>Ask a question of law</h3>
+            <p>Name the jurisdiction and the court. Opus Juris answers in paragraphs with citations, then checks every authority the answer cites against the library.</p>
+            <p class="ask"><b>Ask like this</b>In D.N.J., what is the pleading standard on a 12(b)(6) motion, and what can the court look at beyond the complaint?</p>
+            <ul><li>Opus Juris answers from its research assistants, by practice area and jurisdiction, and your AI assistant can build on the answer in the same chat.</li><li>The answer and its citation check open in the research page in the chat; your assistant keeps its own reply short.</li><li>Each citation in the answer is a link that opens the authority.</li><li>The <b>Validation</b> tab lists every authority cited and whether it was found.</li><li>Ask a follow-up and it is read with the earlier question.</li></ul>
+          </div>
+          <div class="pair">
+            <figure><img src="img/mcp-howto-research.jpg" alt="A research answer with linked citations" width="800" height="524" loading="lazy"><figcaption>The answer, with every citation linked</figcaption></figure>
+            <figure><img src="img/mcp-howto-research-checks.jpg" alt="The Validation tab of a research answer: six authorities, all found" width="800" height="498" loading="lazy"><figcaption>The Validation tab: each authority it cites, checked</figcaption></figure>
+          </div>
+        </article>
+        <article id="validation">
+          <div class="txt">
+            <p class="k">Validation</p>
+            <h3>Check the citations in your draft</h3>
+            <p>Paste a paragraph or an argument into the chat, or drop in the whole brief as a Word or PDF file. Your assistant reads the text and sends it to Opus Juris, which looks up every case, statute and court rule it cites. Each comes back as one row: found, wrong case name, or not found.</p>
+            <p class="ask"><b>Ask like this</b>Check the citations and quotations in this brief before I file it. <code>[attach brief.docx]</code></p>
+            <ul><li>Found means the citation exists and, for a case, that the name matches.</li><li>Not found is flagged in red so you can check it before you rely on it.</li><li>Quotations are checked against the decision they are cited to: confirmed, at another page, worded differently, or not found.</li><li>It does not tell you whether the authority supports your point or is still good law. Read it.</li></ul>
+          </div>
+          <div class="pair">
+            <figure><img src="img/mcp-validation.webp" alt="Citation validation: each authority in a brief found, and an opinion opened beside the table" width="1400" height="788" loading="lazy"><figcaption>Every authority checked; click one to read it</figcaption></figure>
+            <figure><img src="img/mcp-howto-validate.jpg" alt="A citation check: four authorities found, one not found" width="800" height="462" loading="lazy"><figcaption>One citation in the draft could not be found</figcaption></figure>
+          </div>
+        </article>
+        <article id="authorities">
+          <div class="txt">
+            <p class="k">Authorities</p>
+            <h3>Read the authority itself</h3>
+            <p>Ask to see a case, statute, court rule or regulation by its citation, or describe it and let your assistant search the library. The text opens in the chat, laid out by subsection.</p>
+            <p class="ask"><b>Ask like this</b>Show me Fed. R. Civ. P. 12.</p>
+            <ul><li>Cases, statutes, court rules and regulations, federal and state.</li><li>Click a citation in an answer or a validation table to open it the same way, each in its own tab.</li><li>Ask about what is open: the holding, the standard, how it applies to your issue.</li><li>Your AI assistant can also read an authority for itself to answer your question.</li></ul>
+          </div>
+          <figure><img src="img/mcp-howto-authority.jpg" alt="Federal Rule of Civil Procedure 12 open in the chat, by subsection" width="800" height="569" loading="lazy"><figcaption>Rule 12, opened in the chat</figcaption></figure>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="mcp-sec mcp-head" id="reader" aria-labelledby="reader-title">
+      <h2 id="reader-title">Open authorities and put them in the chat</h2>
+      <p>Every answer, validation table and authority opens in a page inside the chat. Citations in it are links, so you can follow the law from one authority to the next without leaving the conversation.</p>
+      <div class="reader">
+        <figure class="wide"><img src="img/mcp-tutorial-tabs.jpg" alt="The tabs of one research answer: Research, Validation, Ashcroft v. Iqbal, Fed. R. Civ. P. 12 and 42 U.S.C. section 1983, with the Put in chat button and the S, M and L text sizes at the right" width="1512" height="224" loading="lazy"><figcaption>Each authority you open gets its own tab. <b>Put in chat</b> is at the top right.</figcaption></figure>
+        <ol>
+          <li><strong>Click a citation to open it</strong><p>Click any citation in the answer, in the Validation tab, or inside an opinion or statute you already opened. It opens in a new tab beside the others, and an authority that is already open comes to the front. Close a tab with its <b>&times;</b>; use <b>S</b>, <b>M</b> and <b>L</b> to change the text size.</p></li>
+          <li><strong>Press <span class="btnname">Put in chat</span> to have your assistant read it</strong><p>What you open in the page is for your eyes: your assistant does not see it. With the authority you want in front, press <b>Put in chat</b> to ask your assistant to read that authority itself, so it can quote it, apply it to your facts or compare it with another.</p></li>
+          <li><strong>Say "read" in the chat</strong><p>You will probably have to say it in words too, whether or not you pressed <b>Put in chat</b>. Type a short request that names the authority open in the page, and your assistant reads it before it answers.</p><p class="ask"><b>Say like this</b>Read R. 4:6-2 in the widget and tell me what it says about motions on defense (e).</p></li>
+        </ol>
+        <p class="tip"><b>Why this matters:</b> your assistant only works from what it has read. If you ask about an authority you opened in the page without putting it in the chat or asking it to read it, the assistant may answer from memory instead of the text. Putting it in the chat makes the answer come from the authority itself.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <div class="closing">
+      <h2>Try it free for 7 days</h2>
+      <p>Then $95 a month. Cancel any time.</p>
+      <a class="btn" href="https://app.opusjuris.com/join/">Start your free trial</a>
+      <a class="quiet" href="mcp.html">Back to Opus Juris MCP</a>
+    </div>
+  </div>
+</main>
+
+__FOOTER__

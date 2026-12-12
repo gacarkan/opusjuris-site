@@ -1,0 +1,372 @@
+<title>Opus Juris MCP | Legal research and authority validation inside Claude and ChatGPT</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+__SHARED_CSS__
+<style>
+/* The MCP membership page: what it is, what it costs, how to connect, then the questions people ask. */
+.hero .ctas { display: flex; gap: 14px 22px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.hero .ctas .btn { margin-top: 0; }
+.hero .ctas a.quiet { font-weight: 600; text-decoration: none; color: var(--accent); }
+.hero .ctas a.quiet:hover { text-decoration: underline; }
+.hero .fine { font-size: 0.92rem; }
+.mcp-sec { padding-block: 56px; }
+.mcp-sec h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); margin-bottom: 12px; }
+.mcp-sec > p { color: var(--ink-2); font-size: 1.1rem; max-width: 62ch; }
+.mcp-head { text-align: center; }
+.mcp-head > p { margin-inline: auto; }
+/* The three things it does, as cards. */
+.does { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
+.does { text-align: left; }
+.does div { background: var(--panel); border: 1px solid var(--rule); border-radius: 16px; padding: 26px; display: grid; gap: 10px; align-content: start; }
+.does strong { font-size: 1.12rem; font-weight: 600; }
+.does span { color: var(--ink-2); line-height: 1.5; }
+.does .n { width: 34px; height: 34px; border-radius: 10px; background: var(--tint); color: var(--accent); display: grid; place-items: center; font-weight: 700; }
+@media (max-width: 900px) { .does { grid-template-columns: 1fr; } }
+/* Price beside the account picture. */
+.price-row { display: grid; grid-template-columns: minmax(0, 560px); justify-content: center; }
+.price { border: 1px solid var(--rule); border-radius: 18px; padding: clamp(24px, 3vw, 36px); background: var(--bg); box-shadow: 0 2px 6px rgba(15,23,42,0.04), 0 20px 50px rgba(15,23,42,0.08); }
+.price .tag { font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.price .amt { font-size: clamp(2.8rem, 2rem + 3vw, 4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin-top: 14px; }
+.price .amt small { font-size: 0.32em; font-weight: 600; color: var(--ink-2); letter-spacing: 0; margin-left: 6px; }
+.price .trial { margin-top: 10px; color: var(--ink-2); }
+.price ul { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
+.price li { padding-left: 28px; position: relative; }
+.price li::before { content: ""; position: absolute; left: 4px; top: 0.45em; width: 11px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+.price .btn { display: block; text-align: center; margin-top: 26px; }
+.price .small { margin-top: 14px; font-size: 0.85rem; color: var(--ink-2); }
+.price .small a { color: var(--accent); font-weight: 600; text-decoration: none; }
+@media (max-width: 640px) { .price-row { grid-template-columns: 1fr; } }
+/* Getting connected: three steps. */
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
+.steps div { border-top: 3px solid var(--accent); padding-top: 18px; display: grid; gap: 8px; align-content: start; }
+.steps div::before { counter-increment: s; content: "Step " counter(s); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.steps strong { font-size: 1.12rem; font-weight: 600; }
+.steps span { color: var(--ink-2); line-height: 1.5; }
+.steps code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 2px 6px; color: var(--ink); white-space: nowrap; }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
+/* Plan comparison. */
+.compare { width: 100%; max-width: 900px; margin: 32px auto 0; border-collapse: collapse; font-size: 1rem; }
+.compare th, .compare td { padding: 14px 16px; border-bottom: 1px solid var(--rule); text-align: left; }
+.compare th { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 700; }
+.compare td + td, .compare th + th { text-align: center; width: 22%; }
+.compare .y { color: var(--accent); font-weight: 700; }
+.compare .no { color: var(--ink-2); }
+/* Questions. */
+.faq { max-width: 860px; margin: 28px auto 0; }
+.faq details { border-bottom: 1px solid var(--rule); padding: 18px 4px; }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent); font-weight: 700; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--ink-2); margin-top: 10px; line-height: 1.6; }
+.faq a { color: var(--accent); font-weight: 600; text-decoration: none; }
+/* Add it to Claude: numbered steps, the two sign-in screens beside them. */
+.add { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: center; margin-top: 40px; text-align: left; }
+.add ol { list-style: none; counter-reset: a; padding: 0; margin: 0; display: grid; gap: 22px; }
+.add li { counter-increment: a; display: grid; grid-template-columns: 40px 1fr; gap: 4px 16px; }
+.add li::before { content: counter(a); grid-row: span 2; width: 34px; height: 34px; border-radius: 10px; background: var(--tint); color: var(--accent); display: grid; place-items: center; font-weight: 700; }
+.add li strong { font-size: 1.1rem; font-weight: 600; }
+.add li span { color: var(--ink-2); line-height: 1.55; }
+.add .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.add .shots figure { margin: 0; display: grid; gap: 8px; }
+.add .shots img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); box-shadow: 0 2px 6px rgba(15,23,42,0.05), 0 18px 40px rgba(15,23,42,0.10); }
+.add figcaption { font-size: 0.85rem; color: var(--ink-2); text-align: center; }
+.add .other { grid-column: 1 / -1; margin-top: 8px; color: var(--ink-2); font-size: 0.95rem; text-align: center; }
+.add code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 2px 6px; color: var(--ink); white-space: nowrap; }
+@media (max-width: 900px) { .add { grid-template-columns: 1fr; } }
+/* AI harnessing: the idea in words, the picture beside it, then the three steps. */
+.harness { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.harness .kicker { font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin: 0 0 10px; }
+.harness h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); margin-bottom: 14px; }
+.harness p { color: var(--ink-2); font-size: 1.08rem; line-height: 1.6; margin-top: 12px; }
+.harness p b { color: var(--ink); }
+.harness img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 2px 6px rgba(15,23,42,0.06), 0 30px 70px rgba(15,23,42,0.16); }
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+.flow div { background: var(--panel); border: 1px solid var(--rule); border-radius: 16px; padding: 24px; display: grid; gap: 8px; align-content: start; position: relative; }
+.flow .n { width: 34px; height: 34px; border-radius: 10px; background: var(--tint); color: var(--accent); display: grid; place-items: center; font-weight: 700; }
+.flow strong { font-size: 1.1rem; font-weight: 600; }
+.flow span { color: var(--ink-2); line-height: 1.55; }
+.flow-note { margin: 22px auto 0; max-width: none; text-align: center; color: var(--ink-2); font-size: 1.02rem; }
+.flow-note b { color: var(--ink); }
+.wide-shot { margin: 0 0 22px; }
+.wide-shot img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 2px 6px rgba(15,23,42,0.05), 0 24px 60px rgba(15,23,42,0.14); }
+@media (max-width: 900px) { .harness, .flow { grid-template-columns: 1fr; } }
+/* The library: what Opus Juris feeds the assistant. */
+.lib { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 36px; text-align: left; }
+.lib div { border: 1px solid var(--rule); border-radius: 16px; padding: 24px; background: var(--bg); display: grid; gap: 8px; align-content: start; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
+.lib .big { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; color: var(--accent); line-height: 1.15; }
+.lib strong { font-size: 1.05rem; font-weight: 600; }
+.lib span { color: var(--ink-2); line-height: 1.55; }
+.lib-note { margin: 26px auto 0; max-width: 70ch; color: var(--ink-2); }
+@media (max-width: 1000px) { .lib { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .lib { grid-template-columns: 1fr; } }
+/* No more hallucinated cases: the promise, the checks, the proof. */
+.nohal { border-radius: 22px; padding: clamp(28px, 4vw, 52px); background: linear-gradient(180deg, var(--tint), var(--bg)); border: 1px solid var(--rule); }
+.nohal-top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.nohal .kicker { font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin: 0 0 10px; }
+.nohal h2 { font-size: clamp(1.9rem, 1.3rem + 1.8vw, 2.9rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 14px; }
+.nohal-top > div > p { color: var(--ink-2); font-size: 1.08rem; line-height: 1.6; margin-top: 10px; }
+.nohal-top figure { margin: 0; display: grid; gap: 8px; }
+.nohal-top img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); box-shadow: 0 2px 6px rgba(15,23,42,0.05), 0 24px 60px rgba(15,23,42,0.14); }
+.nohal-top figcaption { font-size: 0.85rem; color: var(--ink-2); text-align: center; }
+.checks { list-style: none; counter-reset: c; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.checks li { counter-increment: c; background: var(--bg); border: 1px solid var(--rule); border-radius: 14px; padding: 20px; display: grid; gap: 6px; align-content: start; }
+.checks li::before { content: counter(c); width: 30px; height: 30px; border-radius: 9px; background: var(--tint); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 0.9rem; }
+.checks strong { font-size: 1.02rem; font-weight: 600; }
+.checks span { color: var(--ink-2); line-height: 1.5; font-size: 0.95rem; }
+.results { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; margin-top: 24px; font-size: 0.95rem; color: var(--ink-2); }
+.results b { font-weight: 700; }
+.results .ok { color: #1f7a45; } .results .warn { color: #a15c00; } .results .bad { color: #b42318; }
+.nohal .fine2 { margin-top: 16px; text-align: center; color: var(--ink-2); font-size: 0.92rem; }
+@media (max-width: 1000px) { .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nohal-top { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .checks { grid-template-columns: 1fr; } }
+/* The research engine: what happens to a question. */
+.engine { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 60px); align-items: start; }
+.engine .kicker { font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin: 0 0 10px; }
+.engine h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); margin-bottom: 12px; }
+.engine > div > p { color: var(--ink-2); font-size: 1.06rem; line-height: 1.6; margin-top: 10px; }
+.engine figure { margin: 0; display: grid; gap: 8px; }
+.engine img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); box-shadow: 0 2px 6px rgba(15,23,42,0.05), 0 24px 60px rgba(15,23,42,0.14); }
+.engine figcaption { font-size: 0.85rem; color: var(--ink-2); text-align: center; }
+.pipe { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; background: var(--bg); }
+.pipe li { padding: 22px; display: grid; gap: 6px; align-content: start; border-right: 1px solid var(--rule); position: relative; }
+.pipe li:last-child { border-right: 0; }
+.pipe .step { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.pipe strong { font-size: 1.05rem; font-weight: 600; }
+.pipe span:not(.step) { color: var(--ink-2); line-height: 1.5; font-size: 0.95rem; }
+.mcp-sec > p.find { max-width: none; font-size: 1rem; margin-top: 18px; padding: 18px 22px; border-radius: 14px; background: var(--panel); border: 1px solid var(--rule); color: var(--ink-2); line-height: 1.6; }
+.find b { color: var(--ink); }
+@media (max-width: 1000px) { .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pipe li:nth-child(2n) { border-right: 0; } .pipe li:nth-child(-n+4) { border-bottom: 1px solid var(--rule); } .pipe li:nth-child(5):last-child { grid-column: 1 / -1; } .engine { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .pipe { grid-template-columns: 1fr; } .pipe li { border-right: 0; border-bottom: 1px solid var(--rule); } .pipe li:last-child { border-bottom: 0; } }
+.lib-juris b { color: var(--ink); }
+.hero-shot { max-width: 980px; margin: 8px auto 0; }
+.hero-shot img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--rule); box-shadow: 0 2px 6px rgba(15,23,42,0.05), 0 30px 80px rgba(15,23,42,0.14); }
+.closing { text-align: center; padding-block: 40px 96px; display: grid; gap: 14px; justify-items: center; }
+.closing h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); }
+.closing p { color: var(--ink-2); }
+</style>
+
+<header>
+  <div class="nav">
+    <a href="index.html" aria-label="Opus Juris home"><img src="data:image/png;base64,__LOGO__" alt="Opus Juris"></a>
+    <span class="nav-links">__FEATURES_MENU__<a class="signin" href="https://app.opusjuris.com/member/">Member sign in</a></span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Opus Juris MCP</p>
+      <h1>Legal research and authority validation, inside Claude and ChatGPT</h1>
+      <p>Opus Juris harnesses the AI assistant you already use. It feeds the assistant the case law, statutes and rules your question needs, and checks every citation before you see it.</p>
+      <div class="ctas"><a class="btn" href="https://app.opusjuris.com/join/">Start your 7-day free trial</a><a class="quiet" href="#how">How it works</a></div>
+      <p class="fine">$95 a month after the trial. Cancel any time.</p>
+    </div>
+    <div class="hero-shot"><img src="img/mcp-hero.webp" alt="Opus Juris inside an AI assistant: a citation validation table, an opinion open in the reader, and a research answer, connected through MCP" width="1400" height="788"></div>
+  </div>
+
+  <div class="wrap">
+    <section class="mcp-sec" id="validate" aria-labelledby="validate-title">
+      <div class="nohal">
+        <div class="nohal-top">
+          <div>
+            <p class="kicker">Validation</p>
+            <h2 id="validate-title">No more hallucinated cases.</h2>
+            <p>An AI assistant working from memory can invent a case that sounds right: a real-looking name, a reporter, a page. Courts have sanctioned lawyers who filed them.</p>
+            <p>With Opus Juris, every case your assistant cites is checked against the actual library before you rely on it. A case that does not exist is flagged in red, not passed along to you as if it were real.</p>
+          </div>
+          <figure><img src="img/mcp-howto-validate.jpg" alt="A citation check in the chat: four authorities found, and Smith v. Jones, 999 F.3d 1234 flagged as not found" width="800" height="462" loading="lazy"><figcaption>A made-up case, caught: Smith v. Jones could not be found</figcaption></figure>
+        </div>
+        <ol class="checks">
+          <li><strong>Every authority is found</strong><span>Opus Juris reads the text (a research answer, a paragraph, or a whole brief) and picks out each case, statute and court rule it cites.</span></li>
+          <li><strong>Each one is looked up</strong><span>The citation is looked up in the Opus Juris library of published opinions, codes and rules. A case the library does not hold is looked up in a national citation database.</span></li>
+          <li><strong>The name must match</strong><span>For a case, the name written with the citation must be the name of the case at that citation. A real citation with the wrong name is flagged too.</span></li>
+          <li><strong>Quotations are checked</strong><span>A quotation is looked for in the decision it is cited to, at the cited page. If the words differ, you see the decision's own words.</span></li>
+        </ol>
+        <p class="results"><span><b class="ok">Found</b> the authority exists</span><span><b class="warn">Wrong case name</b> the citation is real, the name is not</span><span><b class="bad">Not found</b> check it before you rely on it</span></p>
+        <p class="fine2">Research answers are checked this way automatically. Each authority opens in the chat with one click, so you can read what it says. Validation tells you an authority is real; whether it supports your point is still yours to judge.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="mcp-sec" id="engine" aria-labelledby="engine-title">
+      <div class="engine">
+        <div>
+          <p class="kicker">The research engine</p>
+          <h2 id="engine-title">State-of-the-art research that finds the cases that fit</h2>
+          <p>A general AI assistant answers every legal question the same way, from whatever it remembers. Opus Juris treats each question like a research assignment: it sends the question to the right specialist, searches that specialist's research, and builds the answer on authority it can stand behind.</p>
+          <p>The result is an answer in plain paragraphs, with pinpoint citations to the cases, statutes and rules that govern your question in your jurisdiction, each one checked and one click away.</p>
+        </div>
+        <figure><img src="img/mcp-research-flagged.jpg" alt="A research answer's Validation tab: seven authorities checked, six found, and one, Smith v. Jones, flagged in red as not found" width="800" height="498" loading="lazy"><figcaption>Every authority checked: six found, one flagged as not found</figcaption></figure>
+      </div>
+      <ol class="pipe">
+        <li><span class="step">Step 1</span><strong>Routed to the right specialist</strong><span>Each question goes to the Opus Juris research assistant for its practice area and jurisdiction, not to one general model.</span></li>
+        <li><span class="step">Step 2</span><strong>Searched against curated research</strong><span>That assistant searches its own collection of research files for the area, so the answer starts from the authorities lawyers in the field rely on.</span></li>
+        <li><span class="step">Step 3</span><strong>Written with pinpoint citations</strong><span>The answer states the rule and cites the cases, statutes and rules for it, with pinpoint pages, and follow-up questions continue the same research.</span></li>
+        <li><span class="step">Step 4</span><strong>Every authority checked</strong><span>Each authority the answer cites is looked up in the library before you see it, and listed with its result in the Validation tab.</span></li>
+        <li><span class="step">Step 5</span><strong>Read the authority yourself</strong><span>Click any citation and the full opinion, statute or rule opens in the chat, so you can read it before you rely on it.</span></li>
+      </ol>
+      <p class="find"><b>Looking for a particular case?</b> Search the opinion library by citation or case name, and narrow it by jurisdiction, court level (supreme, appellate, district, bankruptcy, trial), circuit or court. A case reported in several reporters shows once, with all its citations, and you can ask for a short summary of each of the top results.</p>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="mcp-sec" id="harness" aria-labelledby="harness-title">
+      <div class="harness">
+        <div>
+          <p class="kicker">AI harnessing</p>
+          <h2 id="harness-title">Your AI assistant, with the law behind it</h2>
+          <p>On its own, an AI assistant answers from what it remembers. It can misstate a holding or cite a case that does not exist.</p>
+          <p><b>AI harnessing</b> connects the assistant to a source it can rely on. With Opus Juris connected, your assistant stops guessing at the law: Opus Juris hands it the decisions, statutes, court rules and regulations from our library, and checks the citations in what it writes.</p>
+          <p>The assistant still does what it does well: understanding your question, writing and summarizing. Opus Juris supplies the law. You stay in control of what you rely on and file.</p>
+        </div>
+        <img src="img/mcp-harness.webp" alt="A question asked in an AI assistant goes through MCP to Opus Juris, which returns the research answer and the opinion it cites" width="1400" height="788" loading="lazy">
+      </div>
+      <div class="flow">
+        <div><span class="n">1</span><strong>You ask in plain words</strong><span>In Claude or ChatGPT, the way you already work: a question of law, a draft to check, an authority to read.</span></div>
+        <div><span class="n">2</span><strong>Opus Juris feeds it the law</strong><span>The assistant calls Opus Juris through MCP, the open standard AI apps use to connect tools. Opus Juris returns the authorities the question needs, from its library.</span></div>
+        <div><span class="n">3</span><strong>The answer is checked and linked</strong><span>Each authority cited is looked up before you see it, and opens in the chat with one click, so you can read the text yourself.</span></div>
+      </div>
+      <p class="flow-note"><b>Lawyer controlled, AI assisted.</b> The AI drafts; Opus Juris grounds it in the law; you decide.</p>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="mcp-sec mcp-head" id="library" aria-labelledby="library-title">
+      <h2 id="library-title">A complete library of American case law behind every answer</h2>
+      <p>Opus Juris is built on its own database of court opinions: the complete body of published opinions from all 50 states, the District of Columbia and every level of the federal courts, searchable in full text. When your assistant asks Opus Juris, the answer comes from this library, not from what the AI happens to remember.</p>
+      <div class="lib">
+        <div><span class="big">All 50 states</span><strong>State jurisdictions</strong><span>Published decisions of the courts of every state and the District of Columbia.</span></div>
+        <div><span class="big">Every federal level</span><strong>Federal jurisdiction</strong><span>The Supreme Court, the courts of appeals and the district courts, in full text.</span></div>
+        <div><span class="big">Codes and regulations</span><strong>Statutes</strong><span>The U.S. Code, the Code of Federal Regulations, and the statutes of every state and the District of Columbia, by section and subsection.</span></div>
+        <div><span class="big">Court rules</span><strong>Federal, local and state</strong><span>The federal rules, the local rules of the federal district and bankruptcy courts, and the states' court rules.</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="mcp-sec" id="read" aria-labelledby="read-title">
+      <div class="engine">
+        <div>
+          <p class="kicker">Read the law</p>
+          <h2 id="read-title">The full text of opinions, statutes and rules, right in your AI assistant</h2>
+          <p>Opus Juris does not just cite the law; it opens it. Ask to see a case, a statute or a court rule, and its full text opens in the conversation, in Claude or ChatGPT, so you can read exactly what you are relying on without leaving the chat.</p>
+          <p>Your assistant reads the same text. It can quote the subsection that matters, summarize a holding or compare two provisions from the authority itself, not from memory.</p>
+        </div>
+        <figure><img src="img/mcp-read-tabs.jpg" alt="A research answer in the chat with tabs for the answer, its validation, the opinion in Ashcroft v. Iqbal, Fed. R. Civ. P. 12 and 42 U.S.C. section 1983, the opinion open in full" width="800" height="569" loading="lazy"><figcaption>One research answer, with the opinion, the rule and the statute each open in its own tab</figcaption></figure>
+      </div>
+      <div class="mcp-head">
+        <p class="lib-note lib-juris"><b>Every jurisdiction:</b> all 50 states, the District of Columbia and all federal courts. Name the jurisdiction in your question, for example "In D.N.J." or "Under New York law", and Opus Juris answers from that jurisdiction's authorities.</p>
+        <p class="lib-note">Opinions open with their page numbers, so a pinpoint cite points to the right page. A citation the library does not hold is looked up in a national citation database, so a real case is not reported as missing just because it is new or unpublished.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="mcp-sec mcp-head" aria-labelledby="does-title">
+      <h2 id="does-title">What the membership does</h2>
+      <p>Three Opus Juris tools, added to Claude or ChatGPT as a connector.</p>
+      <div class="does">
+        <div><span class="n">1</span><strong>Research answers with checked citations</strong><span>Ask a question in plain words. The answer cites cases, statutes and rules, and each citation is checked before you see it.</span></div>
+        <div><span class="n">2</span><strong>Citation and quotation validation</strong><span>Paste a brief or a passage. Opus Juris confirms that each citation exists and that each quotation appears in the source, and flags the ones that do not.</span></div>
+        <div><span class="n">3</span><strong>Read the authority itself</strong><span>Search and open cases, statutes, court rules and regulations in the library, right in the conversation, to read the text you are relying on.</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="mcp-sec" id="price" aria-labelledby="price-title">
+      <div class="price-row">
+        <div class="price">
+          <p class="tag" id="price-title">MCP membership</p>
+          <p class="amt">$95<small>a month</small></p>
+          <p class="trial">Free for the first 7 days. Your card is charged when the trial ends, then monthly.</p>
+          <ul>
+            <li>Research, validation and authority reading</li>
+            <li>Works in Claude and ChatGPT</li>
+            <li>Manage cards and invoices in your account</li>
+            <li>Cancel any time from your account page</li>
+          </ul>
+          <a class="btn" href="https://app.opusjuris.com/join/">Start your free trial</a>
+          <p class="small">Subject to the <a href="https://app.opusjuris.com/agreement/">MCP Membership Agreement</a>. One free trial per person. Plus applicable taxes.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="mcp-sec mcp-head" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">Connect it to Claude or ChatGPT</h2>
+      <p>No software to install and no password to keep. Opus Juris is listed in both Claude's and ChatGPT's directories; you connect it once and sign in with a code we email you.</p>
+      <div class="add">
+        <ol>
+          <li><strong>Join and add a card</strong><span>Enter your name and email, accept the <a href="https://app.opusjuris.com/agreement/">membership agreement</a>, and add a card. Your 7-day free trial starts at once.</span></li>
+          <li><strong>Find Opus Juris in your AI app</strong><span><b>In Claude:</b> open <b>Settings</b>, then <b>Connectors</b>, choose <b>Browse connectors</b>, search for <b>Opus Juris</b>, and click <b>Connect</b>.<br><b>In ChatGPT:</b> open <b>Settings</b>, then <b>Apps</b>, find <b>Opus Juris</b> in the app directory, and click <b>Connect</b>.<br>On a Team, Business or Enterprise plan, an admin may need to allow it first.</span></li>
+          <li><strong>Sign in with your email</strong><span>Opus Juris opens its sign-in page. Choose <b>MCP member? Sign in with your email</b> and enter the email you joined with.</span></li>
+          <li><strong>Enter the code</strong><span>Type the six-digit code we email you. You are taken back to Claude or ChatGPT, and Opus Juris is connected.</span></li>
+          <li><strong>Start asking</strong><span>In a chat, make sure Opus Juris is turned on (in Claude, from the tools menu; in ChatGPT, from the <b>+</b> menu or by mentioning Opus Juris), then ask your question. Your assistant calls Opus Juris when the question needs the law.</span></li>
+        </ol>
+        <div class="shots">
+          <figure><img src="img/mcp-howto-signin.jpg" alt="The Opus Juris sign-in page opened from Claude, with the MCP member link" width="340" height="515" loading="lazy"><figcaption>Step 3: sign in as an MCP member (the same page in Claude and ChatGPT)</figcaption></figure>
+          <figure><img src="img/mcp-howto-code.jpg" alt="The six boxes for the emailed sign-in code" width="340" height="365" loading="lazy"><figcaption>Step 4: the emailed code</figcaption></figure>
+        </div>
+        <p class="other">Using another AI app that supports MCP? Add a custom connector with the address <code>https://api.opusjuris.com/mcp</code>, then sign in the same way.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="mcp-sec mcp-head" aria-labelledby="cmp-title">
+      <h2 id="cmp-title">MCP membership or the full Opus Juris</h2>
+      <p>The MCP membership is research for one professional. Firms that draft and manage cases in Opus Juris use the full membership.</p>
+      <table class="compare">
+        <thead><tr><th scope="col">Feature</th><th scope="col">MCP membership</th><th scope="col">Full Opus Juris</th></tr></thead>
+        <tbody>
+          <tr><td>Research answers with checked citations</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><td>Citation and quotation validation</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><td>Reading cases, statutes, court rules and regulations</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><td>Case files, drafting and the Word add-in</td><td class="no">Not included</td><td class="y">Included</td></tr>
+          <tr><td>Discovery, exhibits and trial tools</td><td class="no">Not included</td><td class="y">Included</td></tr>
+          <tr><td>Firm accounts and shared work</td><td class="no">Not included</td><td class="y">Included</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:22px"><a class="quiet" style="color:var(--accent);font-weight:600;text-decoration:none" href="demo.html">Ask about the full Opus Juris</a></p>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="mcp-sec mcp-head" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq" style="text-align:left">
+        <details><summary>What do I need to use it?</summary><p>A Claude plan that lets you use connectors, or a ChatGPT plan that lets you use apps, and an email address you can receive codes at.</p></details>
+        <details><summary>What is MCP?</summary><p>The Model Context Protocol, an open standard that lets AI assistants such as Claude and ChatGPT use outside tools and data. Opus Juris is connected to your assistant through it, which is how the assistant gets the law it needs.</p></details>
+        <details><summary>Does Opus Juris replace my AI assistant?</summary><p>No. It makes the assistant you already use better at legal work. Your assistant keeps doing the writing and the conversation; Opus Juris supplies the authorities and checks the citations.</p></details>
+        <details><summary>What happens when the trial ends?</summary><p>Your default card is charged $95 and the membership renews each month until you cancel. If you cancel during the trial, you are not charged.</p></details>
+        <details><summary>How do I cancel?</summary><p>From your account page, at any time. You keep access until the end of the period you have paid for, and you are not charged again.</p></details>
+        <details><summary>Is there a usage limit?</summary><p>The membership is for the research of one professional, with fair-use limits that keep the service fast for everyone. If you reach a limit, requests slow down for a while. The details are in the <a href="https://app.opusjuris.com/agreement/">membership agreement</a>.</p></details>
+        <details><summary>Can the price change?</summary><p>Yes. We email you at least 30 days before a price change, and it applies from your next billing period. You can cancel before it takes effect.</p></details>
+        <details><summary>Can I download or copy the library?</summary><p>No. The membership is for answering your own research questions as they come up. Scraping, crawling or bulk downloading the library is prohibited, we monitor for it, and we may suspend or cancel a membership at once, without refund, when we detect it. See Section 7 of the <a href="https://app.opusjuris.com/agreement/">membership agreement</a>.</p></details>
+        <details><summary>Is this legal advice?</summary><p>No. Opus Juris is a research tool. Check every authority and quotation against the source before you rely on it.</p></details>
+        <details><summary>Can my whole firm use one membership?</summary><p>No. Each membership is for one named person. For a firm, <a href="demo.html">ask about the full Opus Juris</a>.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="mcp-sec mcp-head" id="howto" aria-labelledby="howto-title">
+      <h2 id="howto-title">How to use it</h2>
+      <p>Asking a question of law, checking the citations in your draft, reading an authority, and opening authorities and putting them in the chat, step by step.</p>
+      <p style="margin-top:22px"><a class="btn" href="mcp-tutorial.html">Open the tutorial</a></p>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <div class="closing">
+      <h2>Try it free for 7 days</h2>
+      <p>Then $95 a month. Cancel any time.</p>
+      <a class="btn" href="https://app.opusjuris.com/join/">Start your free trial</a>
+    </div>
+  </div>
+</main>
+
+__FOOTER__
