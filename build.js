@@ -8,7 +8,12 @@ const path = require("path");
 const here = __dirname;
 const mark = fs.readFileSync(path.join(here, "assets", "mark-128.png")).toString("base64");
 const logo = fs.readFileSync(path.join(here, "assets", "logo.png")).toString("base64");
-const fill = (s) => s.replace(/__MARK__/g, mark).replace(/__LOGO__/g, logo);
+// The logo's navy lettering cannot be read on the dark header, so every header carries a second, light copy
+// (assets/logo-dark.png: the same logo with the navy turned light) and the shared styles show one or the other.
+const logoDark = fs.readFileSync(path.join(here, "assets", "logo-dark.png")).toString("base64");
+const LOGO_IMG = '<img src="data:image/png;base64,__LOGO__" alt="Opus Juris">';
+const LOGO_PAIR = '<img class="logo-light" src="data:image/png;base64,__LOGO__" alt="Opus Juris"><img class="logo-dark" src="data:image/png;base64,__LOGO_DARK__" alt="Opus Juris">';
+const fill = (s) => s.split(LOGO_IMG).join(LOGO_PAIR).replace(/__MARK__/g, mark).replace(/__LOGO__/g, logo).replace(/__LOGO_DARK__/g, logoDark);
 // The footer every page shares: the entity and the year, the legal pages, the ways to reach us.
 // The legal entity, one setting: a placeholder until the company is formed.
 const ENTITY = "Opus Juris, LLC";
