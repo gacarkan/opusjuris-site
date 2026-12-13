@@ -46,4 +46,4 @@ invented as a statistic.
 - Not yet linked from the home page or the header menu.
 
 The Opus Juris MCP menu: build.js MCP_MENU, beside the Opus Juris Full Suite menu on every page. It links to the
-MCP page (/mcp) and its parts (#harness, #how, #howto, #price), the Join page and member sign-in.
+pages only: the MCP page (/mcp), the tutorial (/mcp-tutorial) and the Join page. No links to parts of a page.

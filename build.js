@@ -28,19 +28,12 @@ const CHEVRON = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stro
 // The menu opens on hover (a mouse), on click (touch) and on focus (the keyboard); Escape and a click outside close it.
 const MENU_SCRIPT = `<script>(function(){var m=document.currentScript.parentNode,b=m.querySelector(".menu-btn");function set(o){m.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");}b.addEventListener("click",function(e){e.stopPropagation();set(!m.classList.contains("open"));});m.addEventListener("focusin",function(e){var k=e.target!==b;if(!k){try{k=b.matches(":focus-visible");}catch(_){}}if(k)set(true);});m.addEventListener("focusout",function(e){if(!m.contains(e.relatedTarget))set(false);});document.addEventListener("click",function(e){if(!m.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open")){set(false);b.focus();}});})();</script>`;
 const features = (current) => `<div class="menu"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="features-menu">Opus Juris Full Suite ${CHEVRON}</button><div class="menu-list" id="features-menu"><nav class="menu-card" aria-label="Opus Juris Full Suite">${FEATURES.map((f) => `<a href="${f.slug}.html"${f.slug === current ? ' aria-current="page"' : ""}><strong>${esc(f.menu)}</strong></a>`).join("")}</nav></div>${MENU_SCRIPT}</div>`;
-// The Opus Juris MCP menu (the owner, 2026-12-11): the MCP membership page and its parts, beside the Opus Juris Full Suite menu (the owner renamed Product features, 2026-12-11).
+// The Opus Juris MCP menu, beside the Opus Juris Full Suite menu: the pages only (the owner, 2026-12-13: no links to the
+// parts of the MCP page, and no pricing entry; Member sign in is already in the header).
 const MCP_MENU = [
-  ["mcp.html", "Overview", "Legal research and authority validation inside Claude and ChatGPT"],
-  ["mcp.html#validate", "No more hallucinated cases", "How every citation is checked"],
-  ["mcp.html#engine", "The research engine", "How Opus Juris finds the cases that fit"],
-  ["mcp.html#harness", "AI harnessing", "How Opus Juris feeds your AI assistant the law"],
-  ["mcp.html#library", "The library", "Every published U.S. court opinion, with codes and rules"],
-  ["mcp.html#read", "Read the full text", "Opinions, statutes and rules, opened inside the chat"],
-  ["mcp.html#how", "Connect to Claude or ChatGPT", "Find Opus Juris in the app directory and sign in"],
-  ["mcp-tutorial.html", "Tutorial", "Research, validation, and opening authorities in the chat"],
-  ["mcp.html#price", "Pricing", "$95 a month after a 7-day free trial"],
+  ["mcp.html", "Overview", "What it does, how it works and what it costs"],
+  ["mcp-tutorial.html", "Tutorial", "How to use it in Claude and ChatGPT"],
   ["https://app.opusjuris.com/join/", "Start free trial", ""],
-  ["https://app.opusjuris.com/member/", "Member sign in", ""],
 ];
 const mcpMenu = (current) => `<div class="menu"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="mcp-menu">Opus Juris MCP ${CHEVRON}</button><div class="menu-list" id="mcp-menu"><nav class="menu-card" aria-label="Opus Juris MCP">${MCP_MENU.map(([href, label, blurb]) => `<a href="${href}"${(current === "mcp" && href === "mcp.html") || (current === "mcp-tutorial" && href === "mcp-tutorial.html") ? ' aria-current="page"' : ""}><strong>${esc(label)}</strong>${blurb ? `<span>${esc(blurb)}</span>` : ""}</a>`).join("")}</nav></div>${MENU_SCRIPT}</div>`;
 const menu = (current) => features(current) + mcpMenu(current);
