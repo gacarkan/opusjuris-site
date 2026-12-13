@@ -44,6 +44,7 @@ invented as a statistic.
 - Source: mcp-page.html (shares the landing page stylesheet at build time). Built to dist/mcp.html by node build.js and served at /mcp.
 - It sells the MCP-only membership: research, validation and reading the library inside Claude and ChatGPT, $95 a month after a 7-day free trial. Its buttons go to the accounts site (app.opusjuris.com/join/, /member/ and /agreement/), which must be live before this page is.
 - Not yet linked from the home page or the header menu.
+- Taken out on 2026-12-13 because it was not true yet (the owner): in the "Connect it to Claude or ChatGPT" section, the words "Opus Juris is listed in both Claude's and ChatGPT's directories;" before "you connect it once". Put them back once Opus Juris is listed in both directories.
 
 The Opus Juris MCP menu: build.js MCP_MENU, beside the Opus Juris Full Suite menu on every page. It links to the
 pages only: the MCP page (/mcp), the tutorial (/mcp-tutorial) and the Join page. No links to parts of a page.
