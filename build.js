@@ -131,6 +131,14 @@ fs.writeFileSync(path.join(here, "dist", "page.embedded.html"), page);
 const CLEAN = { "index.html": "/", "demo.html": "/demo", "mcp.html": "/mcp", "mcp-tutorial.html": "/mcp-tutorial", "privacy.html": "/privacy", "terms.html": "/terms", "security.html": "/security", "accessibility.html": "/accessibility" };
 for (const f of FEATURES) CLEAN[f.slug + ".html"] = "/" + f.slug;
 const cleanLinks = (html) => html.replace(/href="([a-z-]+\.html)(#[a-z-]+)?"/g, (m, f, h) => (CLEAN[f] ? 'href="' + CLEAN[f] + (h || "") + '"' : m));
+// Visit log (the owner, 2026-12-15): each hosted page reports itself to the
+// accounts server (opusjuris-backend site_visits.py) when it opens, as it is
+// read (10 s, 30 s, 60 s, then each minute in front of the visitor) and when
+// it is left: path, referrer, time zone, language, screen, seconds in front
+// of the visitor, how far it was scrolled. No cookie; the visit id lives in
+// the tab (sessionStorage) and ends with it. Pages opened anywhere but
+// opusjuris.com report nothing (window.OJ_VISIT_URL points a test at a local server).
+const VISIT_SCRIPT = `<script>(function(){try{var E=/(^|\\.)opusjuris\\.com$/.test(location.hostname)?"https://api.opusjuris.com/api/site/visit":window.OJ_VISIT_URL;if(!E||(navigator.webdriver&&!window.OJ_VISIT_URL))return;function rid(){var a=new Uint8Array(12);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return("0"+b.toString(16)).slice(-2);}).join("");}var s,n=1;try{var t=window.sessionStorage;s=t.getItem("ojv");n=(+t.getItem("ojn")||0)+1;if(!s){s=rid();t.setItem("ojv",s);}t.setItem("ojn",String(n));}catch(e){s=s||rid();}var v=rid(),q=new URLSearchParams(location.search),u={source:q.get("utm_source")||"",medium:q.get("utm_medium")||"",campaign:q.get("utm_campaign")||""},tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}var ms=0,since=document.visibilityState==="visible"?Date.now():0,sc=0,steps=[10,30,60],next=0;function secs(){return Math.round((ms+(since?Date.now()-since:0))/1000);}function scrolled(){var d=document.documentElement,h=d.scrollHeight-window.innerHeight,p=h>0?Math.round(100*window.scrollY/h):100;if(p>sc)sc=Math.min(100,p);}function send(){scrolled();var b=JSON.stringify({v:v,s:s,n:n,p:location.pathname,t:document.title,r:document.referrer,utm:u,tz:tz,l:navigator.language||"",w:screen.width,h:screen.height,sec:secs(),sc:sc});try{if(navigator.sendBeacon&&navigator.sendBeacon(E,b))return;}catch(e){}try{fetch(E,{method:"POST",body:b,mode:"no-cors",keepalive:true});}catch(e){}}window.addEventListener("scroll",scrolled,{passive:true});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(since){ms+=Date.now()-since;since=0;}send();}else if(!since){since=Date.now();}});window.addEventListener("pagehide",function(){if(since){ms+=Date.now()-since;since=0;}send();});setInterval(function(){var due=next<steps.length?steps[next]:60*(next-steps.length+2);if(since&&secs()>=due){next++;send();}},2000);send();}catch(e){}})();</script>`;
 // A full document for hosting: head parts first, then the rest in the body.
 const wrap = (src, description) => {
   src = cleanLinks(src);
@@ -148,6 +156,7 @@ ${headPart}
 </head>
 <body>
 ${bodyPart}
+${VISIT_SCRIPT}
 </body>
 </html>
 `;
