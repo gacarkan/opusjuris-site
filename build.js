@@ -99,71 +99,44 @@ const docs = fs.readdirSync(path.join(here, "legal")).filter((f) => f.endsWith("
   const title = (content.match(/<h1>([^<]+)<\/h1>/) || [, f])[1];
   return { name: f, title, html: docTemplate.replace("__TITLE__", title + " | Opus Juris").replace("__CONTENT__", content).replace(/__ENTITY__/g, ENTITY).replace(/__ADDRESS__/g, ADDRESS.join("<br>")) };
 });
-// The feature pages: the headline, one tight screenshot faded at its edges, the notes, then the other features.
+// The feature pages (features.js says what each part is).
 const featureTemplate = (current) => assemble("feature-page.html", current).replace("__SHARED_CSS__", () => sharedCss);
-const img = (i, cls) => `<img class="pic${cls ? " " + cls : ""}" src="img/${i.src || i.img}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy">`;
+const picture = (p, lazy = true) => `<figure${p.bare ? ' class="bare"' : ""} style="max-width:${p.w}px"><img src="img/${p.src}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}"${lazy ? ' loading="lazy"' : ""}>${p.label ? `<figcaption>${esc(p.label)}</figcaption>` : ""}</figure>`;
+const pairs = (list, tag = "li") => list.map((n) => `<${tag}><strong>${esc(n[0])}</strong><span>${esc(n[1])}</span></${tag}>`).join("");
+const closeUp = (name) => { if (!VIGNETTES[name]) throw new Error("No close-up named " + name); return VIGNETTES[name]; };
 const featurePages = FEATURES.map((f) => {
   // At the end, only the other pages of the same group; the Full Suite page has the rest.
   const [groupName, groupSlugs] = SUITE_GROUPS.find((g) => g[1].includes(f.slug));
   const others = groupSlugs.filter((s) => s !== f.slug).map((s) => FEATURES.find((o) => o.slug === s)).map((o) => `<a href="${o.slug}.html"><strong>${esc(o.menu)}</strong><span>${esc(o.blurb)}</span></a>`).join("");
-  // The screenshots: the first above the notes, the rest after them. A full shot is a framed window, the others fade into the page.
-  // soft: a very light blur in the page (the picture itself stays sharp); label: a short line under the picture
-  const shot = (i, n) => `      <div class="shot${i.full ? " full" : ""}${i.bare ? " bare" : ""}${i.soft ? " soft" : ""}" style="max-width:${i.display || i.w}px">${n ? img(i) : img(i).replace(' loading="lazy"', "")}${i.label ? `<p class="shot-label">${esc(i.label)}</p>` : ""}</div>`;
-  const shots = f.shots || [];
-  const notes = f.notes ? `      <div class="band-notes">\n${f.notes.map((n) => `        <div${n[2] ? ' class="key"' : ""}><strong>${esc(n[0])}</strong> ${esc(n[1])}</div>`).join("\n")}\n      </div>` : "";
-  const cards = f.cards ? `      <div class="cards">${f.cards.map((c) => `<div><strong>${esc(c[0])}</strong><span>${esc(c[1])}</span></div>`).join("")}</div>` : "";
-  // side: the first screenshot on the left, the notes beside it on the right.
-  // pair: two pictures side by side above the notes, each column sized to its picture so both stand the same height.
-  const pairHtml = (p) => `      <div class="shot-row" style="grid-template-columns:${p.map((i) => (i.w / i.h).toFixed(3) + "fr").join(" ")};max-width:${f.pairMax || 1200}px;margin-top:0">
-${p.map((i, k) => shot(i, k)).join("\n")}
-      </div>`;
-  const top = f.pair ? [pairHtml(f.pair), notes].join("\n") : f.side && shots[0] ? `      <div class="side">
-${shot(shots[0], 0)}
-${notes}
-      </div>` : [shots[0] ? shot(shots[0], 0) : "", notes].filter(Boolean).join("\n");
-  // Shots marked row sit side by side, three across.
-  const rest = shots.slice(1), plain = rest.filter((i) => !i.row), row = rest.filter((i) => i.row);
-  const rowHtml = row.length ? `      <div class="shot-row" style="--n:${row.length}">\n${row.map((i) => shot(i, 1)).join("\n")}\n      </div>` : "";
-  // sections: a heading, a line of text and their own screenshots side by side, after the main pictures.
-  // links: a line of links to other feature pages, under a section's text or its notes.
-  const links = (s) => (s.links ? `        <p class="feat-links">${s.links.map((l) => `<a href="${l[1]}.html">${esc(l[0])}</a>`).join("")}</p>\n` : "");
-  const sideSec = (s) => `      <section class="feat-sec">
-        <h2>${esc(s.title)}</h2>
-        <p>${esc(s.text)}</p>
-        <div class="side rev${s.picLeft ? " pic-left" : ""}">
-      <div class="band-notes${s.ink ? " ink" : ""}">
-${s.notes.map((n) => `        <div><strong>${esc(n[0])}</strong> ${esc(n[1])}</div>`).join("\n")}
-${links(s)}      </div>
-${shot(s.shots[0], 1)}
-        </div>
-      </section>`;
-  const secs = (f.sections || []).map((s) => s.side ? sideSec(s) : `      <section class="feat-sec">
-        <h2>${esc(s.title)}</h2>
-        <p>${esc(s.text)}</p>
-${links(s)}${(s.shots || []).length ? `        <div class="shot-row" style="--n:${s.shots.length};max-width:${s.max || 1200}px">
-${s.shots.map((i) => shot(i, 1)).join("\n")}
-        </div>
-` : ""}      </section>`);
-  const body = [top, cards, ...plain.map((i) => shot(i, 1)), rowHtml, ...secs].filter(Boolean).join("\n");
-  const content = `  <div class="wrap">
+  const stage = !f.stage ? "" : typeof f.stage === "string" ? `<div class="stage one">${closeUp(f.stage)}</div>` : `<div class="window">${picture(f.stage, false)}</div>`;
+  const links = (s) => (s.links ? `<p class="on">${s.links.map((l) => `<a class="go-on" href="${l[1]}.html">${esc(l[0])}</a>`).join("")}</p>` : "");
+  // A section with one picture and notes stands side by side; otherwise the words come first and the pictures under them.
+  const section = (s) => {
+    const say = `<h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${links(s)}`;
+    if (!s.pics) return `  <section class="chapter page"><div class="say">${say}</div></section>`;
+    if (s.notes) return `  <section class="chapter page"><div class="say">${say}</div><div class="beside"><div class="shots">${s.pics.map((p) => picture(p)).join("")}</div><ul>${pairs(s.notes)}</ul></div></section>`;
+    return `  <section class="chapter page"><div class="say">${say}</div><div class="shots${s.pics.length > 1 ? ' two" style="--cols:' + s.pics.map((p) => (p.w / p.h).toFixed(3) + "fr").join(" ") : ""}">${s.pics.map((p) => picture(p)).join("")}</div></section>`;
+  };
+  const content = [
+    `  <div class="page">
     <div class="hero">
-      <p class="eyebrow">${esc(f.eyebrow)}</p>
+      <p class="eyebrow">${esc(f.menu)}</p>
       <h1>${esc(f.title)}</h1>
       <p>${esc(f.lead)}</p>
       <a class="btn" href="demo.html">Request a demo</a>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="band">
-${body}
-    </div>
-  </div>
-  <div class="wrap">
-    <section class="more" aria-labelledby="more-title">
-      <div class="more-head"><h2 id="more-title">More in ${esc(groupName.toLowerCase())}</h2><a class="go-on" href="full-suite.html">See the Full Suite</a></div>
-      <div class="more-grid">${others}</div>
-    </section>
-  </div>`;
+    ${stage}
+    ${f.points ? `<ul class="three">${pairs(f.points)}</ul>` : ""}
+    ${f.cards ? `<ul class="cards">${pairs(f.cards)}</ul>` : ""}
+  </div>`,
+    f.window ? `  <div class="chapter page whole"><div class="window">${picture(f.window)}</div></div>` : "",
+    ...(f.sections || []).map(section),
+    f.details ? `  <section class="chapter page" aria-labelledby="details-title"><div class="details"><h2 id="details-title">And the details.</h2><ul>${pairs(f.details)}</ul></div></section>` : "",
+    `  <section class="chapter page more" aria-labelledby="more-title">
+    <div class="more-head"><h2 id="more-title">More in ${esc(groupName.toLowerCase())}</h2><a class="go-on" href="full-suite.html">See the Full Suite</a></div>
+    <div class="more-grid">${others}</div>
+  </section>`,
+  ].filter(Boolean).join("\n");
   return { name: f.slug + ".html", slug: f.slug, description: f.description, html: featureTemplate(f.slug).replace("__TITLE__", esc(f.menu) + " | Opus Juris").replace("__CONTENT__", () => content) };
 });
 // The Full Suite page (suite-page.html), served at /full-suite: every feature page has its place on it, or the build stops.
