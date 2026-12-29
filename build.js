@@ -26,15 +26,29 @@ const FOOTER = `<div class="edge">
     <nav aria-label="Site"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="security.html">Security</a><a href="accessibility.html">Accessibility</a><a href="mailto:info@opusjuris.com">info@opusjuris.com</a><a href="tel:+15513510500">+1 (551) 351-0500</a></nav>
   </footer>
 </div>`;
-// The product feature pages (features.js) and the header's Product features menu that lists them.
+// The product feature pages (features.js) and the header's Full Suite link to them.
 const FEATURES = require("./features.js");
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CHEVRON = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
-// One script runs both header menus, so only one is ever open: opening one closes the other. A mouse opens a menu by
+// One script runs every header menu, so only one is ever open: opening one closes the other. A mouse opens a menu by
 // pointing at it (a click keeps it open); touch and the keyboard toggle it. Escape, leaving it or a click outside closes it.
 const MENU_SCRIPT = `<script>(function(){var ms=[].slice.call(document.currentScript.parentNode.querySelectorAll(".menu")),t;function show(o){clearTimeout(t);ms.forEach(function(m){m.classList.toggle("open",m===o);m.querySelector(".menu-btn").setAttribute("aria-expanded",m===o?"true":"false");});}ms.forEach(function(m){var b=m.querySelector(".menu-btn"),mouse=false;m.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")show(m);});m.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){clearTimeout(t);t=setTimeout(function(){show(null);},150);}});b.addEventListener("pointerdown",function(e){mouse=e.pointerType==="mouse";});b.addEventListener("click",function(e){var keep=mouse&&e.detail>0;mouse=false;show(keep||!m.classList.contains("open")?m:null);});m.addEventListener("focusout",function(e){if(e.relatedTarget&&!m.contains(e.relatedTarget)&&m.classList.contains("open"))show(null);});});document.addEventListener("click",function(e){if(!ms.some(function(m){return m.contains(e.target);}))show(null);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ms.forEach(function(m){if(m.classList.contains("open")){var f=m.contains(document.activeElement);show(null);if(f)m.querySelector(".menu-btn").focus();}});});})();</script>`;
-const features = (current) => `<div class="menu"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="features-menu">Opus Juris Full Suite ${CHEVRON}</button><div class="menu-list" id="features-menu"><nav class="menu-card" aria-label="Opus Juris Full Suite">${FEATURES.map((f) => `<a href="${f.slug}.html"${f.slug === current ? ' aria-current="page"' : ""}><strong>${esc(f.menu)}</strong></a>`).join("")}</nav></div></div>`;
-// The Opus Juris MCP menu, beside the Opus Juris Full Suite menu: the pages only (the owner, 2026-12-13: no links to the
+// The Opus Juris Full Suite is one link in the header, to one overview page (/full-suite) that lists the feature pages in
+// groups (the owner, 2026-12-29: fifteen links in one menu is not a normal convention). The link is lit on the overview
+// and on every feature page.
+const SUITE_GROUPS = [
+  ["Drafting", ["ai-assisted-drafting", "smart-drafting", "precision-drafting", "collaborative-drafting", "word-add-in"]],
+  ["Research and analysis", ["legal-research", "legal-analysis", "brief-validator"]],
+  ["Discovery and trial", ["case-explorer", "discovery", "transcript-analyzer", "exhibit-creator", "trial-toolkit"]],
+  ["Firm and security", ["data-privacy", "more"]],
+];
+// Names that only make sense at the end of a list get their own on the overview.
+const SUITE_LABELS = { more: "Letters, billing and more" };
+// Every feature page is in exactly one group, or the build stops: the overview is the only list of them.
+const grouped = SUITE_GROUPS.flatMap((g) => g[1]);
+if (grouped.slice().sort().join() !== FEATURES.map((f) => f.slug).sort().join()) throw new Error("SUITE_GROUPS and features.js do not list the same pages");
+const features = (current) => `<a class="suite" href="full-suite.html"${current === "full-suite" ? ' aria-current="page"' : grouped.includes(current) ? ' aria-current="true"' : ""}>Opus Juris Full Suite</a>`;
+// The Opus Juris MCP menu, beside the Opus Juris Full Suite link: the pages only (the owner, 2026-12-13: no links to the
 // parts of the MCP page, and no pricing entry; Member sign in is already in the header).
 // Page names only, no descriptions, and no free trial entry: the trial is the button at the right of the MCP pages' header
 // (the owner, 2026-12-29).
@@ -123,6 +137,22 @@ ${body}
   </div>`;
   return { name: f.slug + ".html", slug: f.slug, description: f.description, html: featureTemplate.replace("__TITLE__", esc(f.menu) + " | Opus Juris").replace("__FEATURES_MENU__", menu(f.slug)).replace("__CONTENT__", content) };
 });
+// The overview: every feature page, by group.
+const bySlug = Object.fromEntries(FEATURES.map((f) => [f.slug, f]));
+const suitePage = featureTemplate.replace("__TITLE__", "Opus Juris Full Suite | Opus Juris").replace("__FEATURES_MENU__", menu("full-suite")).replace("__CONTENT__", `  <div class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Opus Juris Full Suite</p>
+      <h1>From the first draft to trial, in one place.</h1>
+      <p>Drafting, research, discovery and trial preparation, built around the case file.</p>
+      <a class="btn" href="demo.html">Request a demo</a>
+    </div>
+    <div class="suite-groups">
+${SUITE_GROUPS.map(([name, slugs], n) => `      <section aria-labelledby="suite-${n}">
+        <h2 id="suite-${n}">${esc(name)}</h2>
+        <div class="suite-list">${slugs.map((slug) => `<a href="${slug}.html"><strong>${esc(SUITE_LABELS[slug] || bySlug[slug].menu)}</strong><span>${esc(bySlug[slug].blurb)}</span></a>`).join("")}</div>
+      </section>`).join("\n")}
+    </div>
+  </div>`);
 fs.mkdirSync(path.join(here, "dist", "img"), { recursive: true });
 for (const f of fs.readdirSync(path.join(here, "img"))) fs.copyFileSync(path.join(here, "img", f), path.join(here, "dist", "img", f));
 // The embedded form (what the artifact wraps itself).
@@ -130,7 +160,7 @@ fs.writeFileSync(path.join(here, "dist", "page.embedded.html"), page);
 // Hosted pages link to clean addresses: GitHub Pages serves demo.html at /demo,
 // so the links say /demo, and the home page is /. The sources keep the file
 // names so the embedded preview copy, which has no server, still works.
-const CLEAN = { "index.html": "/", "demo.html": "/demo", "mcp.html": "/mcp", "mcp-tutorial.html": "/mcp-tutorial", "privacy.html": "/privacy", "terms.html": "/terms", "security.html": "/security", "accessibility.html": "/accessibility" };
+const CLEAN = { "index.html": "/", "demo.html": "/demo", "full-suite.html": "/full-suite", "mcp.html": "/mcp", "mcp-tutorial.html": "/mcp-tutorial", "privacy.html": "/privacy", "terms.html": "/terms", "security.html": "/security", "accessibility.html": "/accessibility" };
 for (const f of FEATURES) CLEAN[f.slug + ".html"] = "/" + f.slug;
 const cleanLinks = (html) => html.replace(/href="([a-z-]+\.html)(#[a-z-]+)?"/g, (m, f, h) => (CLEAN[f] ? 'href="' + CLEAN[f] + (h || "") + '"' : m));
 // Visit log (the owner, 2026-12-15): each hosted page reports itself to the
@@ -173,6 +203,7 @@ fs.writeFileSync(path.join(here, "dist", "demo.html"), demoDoc);
 fs.writeFileSync(path.join(here, "dist", "mcp.html"), wrap(mcp, "Opus Juris MCP: legal research with checked citations, citation and quotation validation, and the law library, inside Claude and ChatGPT. $95 a month after a 7-day free trial."));
 fs.writeFileSync(path.join(here, "dist", "mcp-tutorial.html"), wrap(mcpTutorial, "How to use Opus Juris MCP in Claude and ChatGPT: research with checked citations, citation validation, reading authorities, and putting an authority in the chat."));
 for (const doc of docs) fs.writeFileSync(path.join(here, "dist", doc.name), wrap(doc.html, doc.title + " for opusjuris.com, the website of " + ENTITY + "."));
+fs.writeFileSync(path.join(here, "dist", "full-suite.html"), wrap(suitePage, "The Opus Juris Full Suite: court drafting, legal research and citation validation, discovery and trial preparation, built around the case file."));
 for (const p of featurePages) fs.writeFileSync(path.join(here, "dist", p.name), wrap(p.html, p.description));
 console.log("built " + featurePages.map((p) => "dist/" + p.name).join(", "));
 console.log("built " + docs.map((d) => "dist/" + d.name).join(", "));

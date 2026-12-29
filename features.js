@@ -1,6 +1,6 @@
-// The product feature pages: one entry per page, in menu order. build.js
-// renders each through feature-page.html to dist/<slug>.html (served at
-// /<slug>) and lists them in the header's Product features menu.
+// The product feature pages: one entry per page. build.js renders each through
+// feature-page.html to dist/<slug>.html (served at /<slug>) and lists them by
+// group on the Full Suite overview (/full-suite; SUITE_GROUPS in build.js).
 //
 // Screenshots are tight crops of a made-up sample matter (Harbor Point Supply
 // LLC v. Meridian Fabrication Corp.), faded at the edges so they give a feel

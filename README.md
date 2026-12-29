@@ -36,7 +36,7 @@ invented as a statistic.
 
 ## Product feature pages
 
-- features.js lists the feature pages (slug, menu label, copy, screenshots). A section can carry links to other feature pages (links: [[label, slug]]). build.js renders each through feature-page.html to dist/<slug>.html, served at /<slug>, and builds the header's Product features menu (on every page) from the same list.
+- features.js lists the feature pages (slug, menu label, copy, screenshots). A section can carry links to other feature pages (links: [[label, slug]]). build.js renders each through feature-page.html to dist/<slug>.html, served at /<slug>, and lists it on the Full Suite overview (/full-suite), where the header's Opus Juris Full Suite link goes. A new page must also be added to a group in SUITE_GROUPS (build.js); the build stops if one is missing.
 - Screenshots are img/s-*.jpg: tight crops faded at the edges (or a full window), so they give a feel without showing the workflow. They are taken from a made-up sample matter (Harbor Point Supply LLC v. Meridian Fabrication Corp.). Never a real client's case, and no firm names or addresses in the frame.
 
 ## MCP membership page
@@ -46,6 +46,6 @@ invented as a statistic.
 - Not yet linked from the home page or the header menu.
 - Taken out on 2026-12-13 because it was not true yet (the owner): in the "Connect it to Claude or ChatGPT" section, the words "Opus Juris is listed in both Claude's and ChatGPT's directories;" before "you connect it once". Put them back once Opus Juris is listed in both directories.
 
-The Opus Juris MCP menu: build.js MCP_MENU, beside the Opus Juris Full Suite menu on every page. It links to the
+The Opus Juris MCP menu: build.js MCP_MENU, beside the Opus Juris Full Suite link on every page. It links to the
 pages only: the MCP page (/mcp) and the tutorial (/mcp-tutorial). Page names only, no descriptions, and no links to parts
 of a page. The free trial (the Join page) is the button at the right of the header on the two MCP pages.
