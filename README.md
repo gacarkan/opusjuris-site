@@ -47,4 +47,5 @@ invented as a statistic.
 - Taken out on 2026-12-13 because it was not true yet (the owner): in the "Connect it to Claude or ChatGPT" section, the words "Opus Juris is listed in both Claude's and ChatGPT's directories;" before "you connect it once". Put them back once Opus Juris is listed in both directories.
 
 The Opus Juris MCP menu: build.js MCP_MENU, beside the Opus Juris Full Suite menu on every page. It links to the
-pages only: the MCP page (/mcp), the tutorial (/mcp-tutorial) and the Join page. No links to parts of a page.
+pages only: the MCP page (/mcp) and the tutorial (/mcp-tutorial). Page names only, no descriptions, and no links to parts
+of a page. The free trial (the Join page) is the button at the right of the header on the two MCP pages.
