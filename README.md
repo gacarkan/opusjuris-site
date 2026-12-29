@@ -3,7 +3,7 @@
 The marketing site for Opus Juris. One static page, no framework, no build
 step beyond `node build.js`, which embeds the mark and writes `dist/`.
 
-- `page.html` is the page: styles at the top, then the content.
+- `page.html` is the home page: the styles every page shares at the top, then the content.
 - `assets/mark-128.png` is the mark (from the application's icon).
 - `build.js` writes `dist/index.html` (the file a host serves) and
   `dist/page.embedded.html` (the preview artifact form).
@@ -27,6 +27,13 @@ vendor names in the copy (the citation database, the library), nothing
 invented as a statistic.
 
 
+## Design (2026-12-29)
+
+- One idea to a screen: a very large headline, one sentence, one close-up of the product. Few words; details live on the feature pages.
+- The product is shown in readable close-ups drawn in HTML (vignettes.js), placed in a page with `__V_NAME__`. They show what the app shows, on the made-up sample matter or public law. Do not shrink a whole app window until its words cannot be read, and put no real links inside a close-up (it may stand in a tile that is a link).
+- The header (`__HEADER__`), the closing band (`__CLOSING__`) and the footer (`__FOOTER__`) come from build.js. On a phone the header's links fold behind one button.
+- `suite-page.html` is the Full Suite page (/full-suite). Every feature page must have a tile on it; the build stops if one is missing.
+
 ## Demo request page
 
 - Source: demo-page.html (shares the landing page stylesheet at build time). Built to dist/demo.html by node build.js. Every "Request a demo" link on the landing page points at demo.html.
@@ -36,16 +43,15 @@ invented as a statistic.
 
 ## Product feature pages
 
-- features.js lists the feature pages (slug, menu label, copy, screenshots). A section can carry links to other feature pages (links: [[label, slug]]). build.js renders each through feature-page.html to dist/<slug>.html, served at /<slug>, and lists it on the Full Suite overview (/full-suite), where the header's Opus Juris Full Suite link goes. A new page must also be added to a group in SUITE_GROUPS (build.js); the build stops if one is missing.
+- features.js lists the feature pages (slug, menu label, copy, screenshots). A section can carry links to other feature pages (links: [[label, slug]]). build.js renders each through feature-page.html to dist/<slug>.html, served at /<slug>, and needs a tile for it on the Full Suite page (suite-page.html) and a place in SUITE_GROUPS (build.js: the related pages offered at its end); the build stops if either is missing.
 - Screenshots are img/s-*.jpg: tight crops faded at the edges (or a full window), so they give a feel without showing the workflow. They are taken from a made-up sample matter (Harbor Point Supply LLC v. Meridian Fabrication Corp.). Never a real client's case, and no firm names or addresses in the frame.
 
 ## MCP membership page
 
 - Source: mcp-page.html (shares the landing page stylesheet at build time). Built to dist/mcp.html by node build.js and served at /mcp.
 - It sells the MCP-only membership: research, validation, reading the library and drafting court papers inside Claude and ChatGPT, $95 a month after a 7-day free trial. Its buttons go to the accounts site (app.opusjuris.com/join/, /member/ and /agreement/), which must be live before this page is.
-- Not yet linked from the home page or the header menu.
 - Taken out on 2026-12-13 because it was not true yet (the owner): in the "Connect it to Claude or ChatGPT" section, the words "Opus Juris is listed in both Claude's and ChatGPT's directories;" before "you connect it once". Put them back once Opus Juris is listed in both directories.
 
-The Opus Juris MCP menu: build.js MCP_MENU, beside the Opus Juris Full Suite link on every page. It links to the
+The Opus Juris MCP menu: build.js MCP_MENU, beside the Full Suite link on every page. It links to the
 pages only: the MCP page (/mcp) and the tutorial (/mcp-tutorial). Page names only, no descriptions, and no links to parts
 of a page. The free trial (the Join page) is the button at the right of the header on the two MCP pages.

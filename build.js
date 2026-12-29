@@ -34,7 +34,7 @@ const CHEVRON = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stro
 // pointing at it (a click keeps it open); touch and the keyboard toggle it. Escape, leaving it or a click outside closes it.
 const MENU_SCRIPT = `<script>(function(){var ms=[].slice.call(document.currentScript.parentNode.querySelectorAll(".menu")),t;function show(o){clearTimeout(t);ms.forEach(function(m){m.classList.toggle("open",m===o);m.querySelector(".menu-btn").setAttribute("aria-expanded",m===o?"true":"false");});}ms.forEach(function(m){var b=m.querySelector(".menu-btn"),mouse=false;m.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")show(m);});m.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){clearTimeout(t);t=setTimeout(function(){show(null);},150);}});b.addEventListener("pointerdown",function(e){mouse=e.pointerType==="mouse";});b.addEventListener("click",function(e){var keep=mouse&&e.detail>0;mouse=false;show(keep||!m.classList.contains("open")?m:null);});m.addEventListener("focusout",function(e){if(e.relatedTarget&&!m.contains(e.relatedTarget)&&m.classList.contains("open"))show(null);});});document.addEventListener("click",function(e){if(!ms.some(function(m){return m.contains(e.target);}))show(null);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ms.forEach(function(m){if(m.classList.contains("open")){var f=m.contains(document.activeElement);show(null);if(f)m.querySelector(".menu-btn").focus();}});});})();</script>`;
 // The Opus Juris Full Suite is one link in the header, to one overview page (/full-suite) that lists the feature pages in
-// groups (the owner, 2026-12-29: fifteen links in one menu is not a normal convention). The link is lit on the overview
+// chapters (the owner, 2026-12-29: fifteen links in one menu is not a normal convention). The link is lit on that page
 // and on every feature page.
 const SUITE_GROUPS = [
   ["Drafting", ["ai-assisted-drafting", "smart-drafting", "precision-drafting", "collaborative-drafting", "word-add-in"]],
@@ -42,12 +42,10 @@ const SUITE_GROUPS = [
   ["Discovery and trial", ["case-explorer", "discovery", "transcript-analyzer", "exhibit-creator", "trial-toolkit"]],
   ["Firm and security", ["data-privacy", "more"]],
 ];
-// Names that only make sense at the end of a list get their own on the overview.
-const SUITE_LABELS = { more: "Letters, billing and more" };
-// Every feature page is in exactly one group, or the build stops: the overview is the only list of them.
+// Every feature page is in exactly one group, or the build stops. The group is what a feature page offers at its end.
 const grouped = SUITE_GROUPS.flatMap((g) => g[1]);
 if (grouped.slice().sort().join() !== FEATURES.map((f) => f.slug).sort().join()) throw new Error("SUITE_GROUPS and features.js do not list the same pages");
-const features = (current) => `<a class="suite" href="full-suite.html"${current === "full-suite" ? ' aria-current="page"' : grouped.includes(current) ? ' aria-current="true"' : ""}>Opus Juris Full Suite</a>`;
+const features = (current) => `<a class="suite" href="full-suite.html"${current === "full-suite" ? ' aria-current="page"' : grouped.includes(current) ? ' aria-current="true"' : ""}>Full Suite</a>`;
 // The Opus Juris MCP menu, beside the Opus Juris Full Suite link: the pages only (the owner, 2026-12-13: no links to the
 // parts of the MCP page, and no pricing entry; Member sign in is already in the header).
 // Page names only, no descriptions, and no free trial entry: the trial is the button at the right of the MCP pages' header
@@ -56,27 +54,58 @@ const MCP_MENU = [
   ["mcp.html", "Overview"],
   ["mcp-tutorial.html", "Tutorial"],
 ];
-const mcpMenu = (current) => `<div class="menu"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="mcp-menu">Opus Juris MCP ${CHEVRON}</button><div class="menu-list" id="mcp-menu"><nav class="menu-card" aria-label="Opus Juris MCP">${MCP_MENU.map(([href, label]) => `<a href="${href}"${(current === "mcp" && href === "mcp.html") || (current === "mcp-tutorial" && href === "mcp-tutorial.html") ? ' aria-current="page"' : ""}><strong>${esc(label)}</strong></a>`).join("")}</nav></div></div>`;
-const menu = (current) => features(current) + mcpMenu(current) + MENU_SCRIPT;
-const page = fill(fs.readFileSync(path.join(here, "page.html"), "utf8")).replace("__FOOTER__", FOOTER).replace("__FEATURES_MENU__", menu(""));
+const mcpMenu = (current) => `<div class="menu"${current.startsWith("mcp") ? " data-here" : ""}><span class="menu-label">MCP</span><button type="button" class="menu-btn" aria-expanded="false" aria-controls="mcp-menu">MCP ${CHEVRON}</button><div class="menu-list" id="mcp-menu"><div class="menu-card">${MCP_MENU.map(([href, label]) => `<a href="${href}"${href === current + ".html" ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("")}</div></div></div>`;
+// The header every page shares: the logo, the links, one button. On a phone the links fold behind the last button.
+const NAV_SCRIPT = `<script>(function(){var h=document.currentScript.parentNode,b=h.querySelector(".nav-toggle");function set(o){h.classList.toggle("nav-open",o);b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Close menu":"Open menu");}b.addEventListener("click",function(){set(!h.classList.contains("nav-open"));});document.addEventListener("click",function(e){if(!h.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&h.classList.contains("nav-open")){set(false);b.focus();}});})();</script>`;
+const header = (current) => {
+  const isMcp = current.startsWith("mcp");
+  const signin = isMcp ? '<a class="signin" href="https://app.opusjuris.com/member/">Member sign in</a>' : '<a class="signin" href="https://app.opusjuris.com">Sign in</a>';
+  const button = isMcp ? '<a class="btn" href="https://app.opusjuris.com/join/">Start free trial</a>' : '<a class="btn" href="demo.html">Request a demo</a>';
+  return fill(`<header>
+  <div class="nav">
+    <a class="logo" href="index.html" aria-label="Opus Juris home">${LOGO_IMG}</a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">${features(current)}${mcpMenu(current)}${MENU_SCRIPT}${signin}</nav>
+    ${button}
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 8.5h16M4 15.5h16"/><path class="x" d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  ${NAV_SCRIPT}
+</header>`);
+};
+// The last word on the pages that sell the firm product.
+const CLOSING = `  <section class="contact" id="contact">
+    <div class="page plain">
+      <h2>See it on a real motion.</h2>
+      <p>Built and used daily in New York, New Jersey, Florida and federal practice. Licensed per firm, with setup and training.</p>
+      <a class="btn" href="demo.html">Request a demo</a>
+      <div class="reach"><a href="mailto:info@opusjuris.com">info@opusjuris.com</a><a href="tel:+15513510500">+1 (551) 351-0500</a></div>
+    </div>
+  </section>`;
+// The product close-ups (vignettes.js), placed by name.
+const VIGNETTES = require("./vignettes.js");
+const assemble = (file, current) => fill(fs.readFileSync(path.join(here, file), "utf8"))
+  .replace("__HEADER__", () => header(current)).replace("__CLOSING__", () => CLOSING).replace("__FOOTER__", () => FOOTER)
+  .replace(/__V_([A-Z]+)__/g, (m, n) => { if (!VIGNETTES[n]) throw new Error("No close-up named " + n); return VIGNETTES[n]; });
+const page = assemble("page.html", "");
 const sharedCss = (page.match(/<style>[\s\S]*?<\/style>/) || [""])[0];
-const demo = fill(fs.readFileSync(path.join(here, "demo-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER).replace("__FEATURES_MENU__", menu(""));
+const demo = assemble("demo-page.html", "").replace("__SHARED_CSS__", () => sharedCss);
 // The MCP membership page (mcp-page.html), served at /mcp.
-const mcp = fill(fs.readFileSync(path.join(here, "mcp-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER).replace("__FEATURES_MENU__", menu("mcp"));
+const mcp = assemble("mcp-page.html", "mcp").replace("__SHARED_CSS__", () => sharedCss);
 // The MCP tutorial (mcp-tutorial-page.html), served at /mcp-tutorial (the owner, 2026-12-12: the How to moved off the MCP page).
-const mcpTutorial = fill(fs.readFileSync(path.join(here, "mcp-tutorial-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER).replace("__FEATURES_MENU__", menu("mcp-tutorial"));
+const mcpTutorial = assemble("mcp-tutorial-page.html", "mcp-tutorial").replace("__SHARED_CSS__", () => sharedCss);
 // The text pages: each file in legal/ is the content of one page built through doc-page.html.
-const docTemplate = fill(fs.readFileSync(path.join(here, "doc-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER).replace("__FEATURES_MENU__", menu(""));
+const docTemplate = assemble("doc-page.html", "").replace("__SHARED_CSS__", () => sharedCss);
 const docs = fs.readdirSync(path.join(here, "legal")).filter((f) => f.endsWith(".html")).map((f) => {
   const content = fs.readFileSync(path.join(here, "legal", f), "utf8").trim();
   const title = (content.match(/<h1>([^<]+)<\/h1>/) || [, f])[1];
   return { name: f, title, html: docTemplate.replace("__TITLE__", title + " | Opus Juris").replace("__CONTENT__", content).replace(/__ENTITY__/g, ENTITY).replace(/__ADDRESS__/g, ADDRESS.join("<br>")) };
 });
 // The feature pages: the headline, one tight screenshot faded at its edges, the notes, then the other features.
-const featureTemplate = fill(fs.readFileSync(path.join(here, "feature-page.html"), "utf8")).replace("__SHARED_CSS__", sharedCss).replace("__FOOTER__", FOOTER);
+const featureTemplate = (current) => assemble("feature-page.html", current).replace("__SHARED_CSS__", () => sharedCss);
 const img = (i, cls) => `<img class="pic${cls ? " " + cls : ""}" src="img/${i.src || i.img}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy">`;
 const featurePages = FEATURES.map((f) => {
-  const others = FEATURES.filter((o) => o.slug !== f.slug).map((o) => `<a href="${o.slug}.html"><strong>${esc(o.menu)}</strong><span>${esc(o.blurb)}</span></a>`).join("");
+  // At the end, only the other pages of the same group; the Full Suite page has the rest.
+  const [groupName, groupSlugs] = SUITE_GROUPS.find((g) => g[1].includes(f.slug));
+  const others = groupSlugs.filter((s) => s !== f.slug).map((s) => FEATURES.find((o) => o.slug === s)).map((o) => `<a href="${o.slug}.html"><strong>${esc(o.menu)}</strong><span>${esc(o.blurb)}</span></a>`).join("");
   // The screenshots: the first above the notes, the rest after them. A full shot is a framed window, the others fade into the page.
   // soft: a very light blur in the page (the picture itself stays sharp); label: a short line under the picture
   const shot = (i, n) => `      <div class="shot${i.full ? " full" : ""}${i.bare ? " bare" : ""}${i.soft ? " soft" : ""}" style="max-width:${i.display || i.w}px">${n ? img(i) : img(i).replace(' loading="lazy"', "")}${i.label ? `<p class="shot-label">${esc(i.label)}</p>` : ""}</div>`;
@@ -131,28 +160,15 @@ ${body}
   </div>
   <div class="wrap">
     <section class="more" aria-labelledby="more-title">
-      <h2 id="more-title">More from Opus Juris</h2>
+      <div class="more-head"><h2 id="more-title">More in ${esc(groupName.toLowerCase())}</h2><a class="go-on" href="full-suite.html">See the Full Suite</a></div>
       <div class="more-grid">${others}</div>
     </section>
   </div>`;
-  return { name: f.slug + ".html", slug: f.slug, description: f.description, html: featureTemplate.replace("__TITLE__", esc(f.menu) + " | Opus Juris").replace("__FEATURES_MENU__", menu(f.slug)).replace("__CONTENT__", content) };
+  return { name: f.slug + ".html", slug: f.slug, description: f.description, html: featureTemplate(f.slug).replace("__TITLE__", esc(f.menu) + " | Opus Juris").replace("__CONTENT__", () => content) };
 });
-// The overview: every feature page, by group.
-const bySlug = Object.fromEntries(FEATURES.map((f) => [f.slug, f]));
-const suitePage = featureTemplate.replace("__TITLE__", "Opus Juris Full Suite | Opus Juris").replace("__FEATURES_MENU__", menu("full-suite")).replace("__CONTENT__", `  <div class="wrap">
-    <div class="hero">
-      <p class="eyebrow">Opus Juris Full Suite</p>
-      <h1>From the first draft to trial, in one place.</h1>
-      <p>Drafting, research, discovery and trial preparation, built around the case file.</p>
-      <a class="btn" href="demo.html">Request a demo</a>
-    </div>
-    <div class="suite-groups">
-${SUITE_GROUPS.map(([name, slugs], n) => `      <section aria-labelledby="suite-${n}">
-        <h2 id="suite-${n}">${esc(name)}</h2>
-        <div class="suite-list">${slugs.map((slug) => `<a href="${slug}.html"><strong>${esc(SUITE_LABELS[slug] || bySlug[slug].menu)}</strong><span>${esc(bySlug[slug].blurb)}</span></a>`).join("")}</div>
-      </section>`).join("\n")}
-    </div>
-  </div>`);
+// The Full Suite page (suite-page.html), served at /full-suite: every feature page has its place on it, or the build stops.
+const suitePage = assemble("suite-page.html", "full-suite").replace("__SHARED_CSS__", () => sharedCss);
+for (const f of FEATURES) if (!suitePage.includes(`href="${f.slug}.html"`)) throw new Error("suite-page.html does not lead to " + f.slug);
 fs.mkdirSync(path.join(here, "dist", "img"), { recursive: true });
 for (const f of fs.readdirSync(path.join(here, "img"))) fs.copyFileSync(path.join(here, "img", f), path.join(here, "dist", "img", f));
 // The embedded form (what the artifact wraps itself).

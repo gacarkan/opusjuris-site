@@ -3,12 +3,8 @@
 __SHARED_CSS__
 <style>
 /* The MCP tutorial (the owner, 2026-12-12): the How to moved from the MCP page, and working with the authorities you open. */
-.hero .ctas { display: flex; gap: 14px 22px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
-.hero .ctas .btn { margin-top: 0; }
-.hero .ctas a.quiet { font-weight: 600; text-decoration: none; color: var(--accent); }
-.hero .ctas a.quiet:hover { text-decoration: underline; }
 .mcp-sec { padding-block: 56px; }
-.mcp-sec h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); margin-bottom: 12px; }
+.mcp-sec h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); font-weight: 700; letter-spacing: -0.035em; margin-bottom: 12px; }
 .mcp-sec > p { color: var(--ink-2); font-size: 1.1rem; max-width: 62ch; }
 .mcp-head { text-align: center; }
 .mcp-head > p { margin-inline: auto; }
@@ -20,11 +16,11 @@ __SHARED_CSS__
 .howto { display: grid; gap: clamp(48px, 6vw, 80px); margin-top: 44px; text-align: left; }
 .howto article { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: center; scroll-margin-top: 90px; }
 .howto article:nth-child(even) .txt { order: 2; }
-.howto .k { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.howto .k { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
 .howto h3 { font-size: 1.45rem; font-weight: 600; margin: 8px 0 10px; }
 .howto p { color: var(--ink-2); line-height: 1.6; }
 .howto .ask, .reader .ask { margin: 16px 0; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--panel); border-radius: 0 12px 12px 0; color: var(--ink); font-style: italic; }
-.howto .ask b, .reader .ask b { display: block; font-style: normal; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.howto .ask b, .reader .ask b { display: block; font-style: normal; font-size: 0.88rem; color: var(--ink-2); margin-bottom: 4px; }
 .howto ul { padding-left: 20px; margin: 10px 0 0; color: var(--ink-2); display: grid; gap: 6px; }
 .howto figure, .reader figure { margin: 0; display: grid; gap: 10px; }
 .howto figure img, .reader figure img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); box-shadow: 0 2px 6px rgba(15,23,42,0.05), 0 24px 60px rgba(15,23,42,0.12); }
@@ -51,12 +47,7 @@ __SHARED_CSS__
 .closing a.quiet { color: var(--accent); font-weight: 600; text-decoration: none; }
 </style>
 
-<header>
-  <div class="nav">
-    <a href="index.html" aria-label="Opus Juris home"><img src="data:image/png;base64,__LOGO__" alt="Opus Juris"></a>
-    <span class="nav-links">__FEATURES_MENU__<a class="signin" href="https://app.opusjuris.com/member/">Member sign in</a><a class="btn" href="https://app.opusjuris.com/join/">Start free trial</a></span>
-  </div>
-</header>
+__HEADER__
 
 <main>
   <div class="wrap">
@@ -64,7 +55,7 @@ __SHARED_CSS__
       <p class="eyebrow">Opus Juris MCP tutorial</p>
       <h1>How to use Opus Juris in Claude and ChatGPT</h1>
       <p>Ask in your own words. Your assistant picks the Opus Juris tool that fits and shows the result in the chat. Here is what you will do most, and how to work with the authorities you open.</p>
-      <div class="ctas"><a class="quiet" href="mcp.html#how">Not connected yet? Connect it first</a></div>
+      <div class="ctas"><a class="go-on" href="mcp.html#how">Not connected yet? Connect it first</a></div>
       <nav class="toc" aria-label="In this tutorial"><a href="#research">Ask a question of law</a><a href="#validation">Check your draft</a><a href="#authorities">Read an authority</a><a href="#reader">Open authorities and put them in the chat</a></nav>
     </div>
   </div>
