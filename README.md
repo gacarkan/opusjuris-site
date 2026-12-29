@@ -52,6 +52,21 @@ invented as a statistic.
 - It sells the MCP-only membership: research, validation, reading the library and drafting court papers inside Claude and ChatGPT, $95 a month after a 7-day free trial. Its buttons go to the accounts site (app.opusjuris.com/join/, /member/ and /agreement/), which must be live before this page is.
 - Taken out on 2026-12-13 because it was not true yet (the owner): in the "Connect it to Claude or ChatGPT" section, the words "Opus Juris is listed in both Claude's and ChatGPT's directories;" before "you connect it once". Put them back once Opus Juris is listed in both directories.
 
+## MCP setup guide
+
+- Source: setup.js (the steps) through mcp-setup-page.html. Built to dist/mcp-setup.html, served at /mcp-setup. It is
+  where the MCP page, the tutorial and the MCP menu send a member who asks how to add Opus Juris to Claude or ChatGPT.
+- `LISTED` in build.js says whether Opus Juris is in each app's own directory today. While false, that app's guide
+  leads with adding Opus Juris by its address, which works now. Set it to true the day a listing is approved: the
+  guide then leads with the directory and keeps the address under it. The site does not say Opus Juris is listed
+  before it is.
+- Pictures: a step shows img/<its file name>.png or .jpg as soon as that file exists; nothing else to change.
+  `node build.js --gaps` draws a marked box at each step whose picture is still to be taken, and every build prints
+  how many are missing. `node build.js --listed=claude,chatgpt` shows the listed version before the day.
+- Pictures of Claude and ChatGPT are real screenshots, cropped to the part that matters, with no name, email or other
+  connector of the person who took them in view. The three sign-in pictures (setup-signin-1 to 3) are the real
+  sign-in page (opusjuris-billing/connect) with a made-up email.
+
 The Opus Juris MCP menu: build.js MCP_MENU, beside the Full Suite link on every page. It links to the
-pages only: the MCP page (/mcp) and the tutorial (/mcp-tutorial). Page names only, no descriptions, and no links to parts
+pages only: the MCP page (/mcp), the setup guide (/mcp-setup) and the tutorial (/mcp-tutorial). Page names only, no descriptions, and no links to parts
 of a page. The free trial (the Join page) is the button at the right of the header on the two MCP pages.

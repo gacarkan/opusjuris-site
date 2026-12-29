@@ -1,0 +1,128 @@
+<title>Set up Opus Juris in Claude or ChatGPT | Opus Juris MCP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+__SHARED_CSS__
+<style>
+/* The setup guide: pick the app, then every step with its picture. What each part is: setup.js. */
+.hero { padding-bottom: 24px; }
+.hero h1 { font-size: clamp(2.4rem, 1.3rem + 4.2vw, 4.7rem); max-width: 16ch; }
+.hero .need { margin-top: 2px; font-size: 1rem; max-width: none; }
+.need a { color: var(--accent); font-weight: 600; text-decoration: none; }
+/* Which app: two large buttons. Without scripts both guides show, one after the other. */
+.which { display: none; justify-content: center; gap: 8px; margin: 8px auto 0; padding: 6px; width: fit-content; max-width: 100%; border-radius: 999px; background: var(--panel); }
+.js .which { display: flex; }
+.which button { font: inherit; font-size: 1.05rem; font-weight: 600; padding: 12px clamp(22px, 4vw, 44px); border: 0; border-radius: 999px; background: none; color: var(--ink-2); cursor: pointer; }
+.which button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgba(15,23,42,0.12), 0 6px 18px rgba(15,23,42,0.08); }
+.js .app:not(.on) { display: none; }
+.app { padding-top: clamp(40px, 6vw, 72px); scroll-margin-top: 60px; }
+.app > h2 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.4rem); font-weight: 700; letter-spacing: -0.04em; margin-bottom: 14px; }
+.js .app > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.note { max-width: 68ch; color: var(--ink-2); line-height: 1.55; }
+.note b { color: var(--ink); font-weight: 600; }
+/* The steps: a number, a few words, and the picture beside them. */
+.guide { list-style: none; margin: 0; padding: 0; counter-reset: g; }
+.guide > li { counter-increment: g; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding-block: clamp(36px, 5vw, 64px); border-top: 1px solid var(--rule); }
+.guide > li:first-child { border-top: 0; }
+.guide > li.plain { grid-template-columns: minmax(0, 1fr); padding-block: clamp(28px, 4vw, 44px); }
+.guide .txt::before { content: counter(g); display: block; font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--accent); margin-bottom: 18px; }
+.guide h3 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 10px; }
+.guide p { color: var(--ink-2); font-size: 1.12rem; line-height: 1.5; max-width: 44ch; }
+.guide p b { color: var(--ink); font-weight: 600; }
+.guide .part { grid-column: 1 / -1; }
+/* The address, to copy. */
+.addr { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.addr code { font: 500 1rem/1.4 ui-monospace, Consolas, monospace; padding: 11px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--rule); color: var(--ink); overflow-wrap: anywhere; }
+.addr button { font: inherit; font-size: 0.92rem; font-weight: 600; padding: 10px 18px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+.addr button:hover { background: var(--accent-2); }
+/* What to type in the chat. */
+.say-this { margin-top: 16px; padding: 16px 20px; border-radius: 18px; background: var(--tint); color: var(--ink); line-height: 1.5; max-width: 46ch; }
+/* A picture, on a quiet ground, with a ring on the place to click. */
+.shot { margin: 0; display: grid; justify-items: center; padding: clamp(18px, 3.5vw, 44px); border-radius: 28px; background: var(--panel); }
+.shot .frame { position: relative; display: block; width: 100%; max-width: 100%; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 1px 2px rgba(15,23,42,0.08), 0 18px 48px rgba(15,23,42,0.14); }
+.spot { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid var(--accent); background: rgba(37,99,235,0.14); pointer-events: none; animation: spot 1.8s ease-out infinite; }
+.spot.wide { width: 62%; margin-left: -31%; border-radius: 999px; }
+@keyframes spot { 0% { box-shadow: 0 0 0 0 rgba(37,99,235,0.45); } 100% { box-shadow: 0 0 0 16px rgba(37,99,235,0); } }
+/* Shown only by `node build.js --gaps`: a picture still to be taken. */
+.gap { display: grid; gap: 8px; align-content: center; justify-items: center; text-align: center; min-height: 240px; padding: 28px; border: 2px dashed var(--line); border-radius: 28px; color: var(--ink-2); }
+.gap b { color: var(--accent); font-size: 0.95rem; }
+.gap span { max-width: 38ch; line-height: 1.45; color: var(--ink); }
+.gap code { font-size: 0.85rem; }
+/* The other way in, folded under the steps. */
+.other-way { margin-top: 8px; border-radius: 28px; background: var(--panel); }
+.other-way > summary { cursor: pointer; padding: 24px clamp(22px, 3vw, 40px); font-weight: 600; color: var(--accent); }
+.other-way > div { padding: 0 clamp(22px, 3vw, 40px) 12px; }
+.other-way .shot, .other-way .addr code { background: var(--bg); }
+.plan-note { margin-top: 28px; }
+/* What goes wrong, and what to do. */
+.troubles { max-width: 860px; margin-inline: auto; }
+.troubles details { border-top: 1px solid var(--rule); }
+.troubles details:last-of-type { border-bottom: 1px solid var(--rule); }
+.troubles summary { cursor: pointer; padding: 20px 4px; font-size: 1.12rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.troubles summary::-webkit-details-marker { display: none; }
+.troubles summary::after { content: "+"; color: var(--accent); font-weight: 500; font-size: 1.3rem; line-height: 1; }
+.troubles details[open] summary::after { content: "\2212"; }
+.troubles p { padding: 0 4px 22px; color: var(--ink-2); line-height: 1.55; max-width: 62ch; }
+.troubles p a, .still a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.troubles p b { color: var(--ink); font-weight: 600; }
+.still { margin-top: 28px; text-align: center; color: var(--ink-2); }
+@media (max-width: 860px) { .guide > li { grid-template-columns: minmax(0, 1fr); gap: 24px; } .shot { border-radius: 22px; } }
+</style>
+
+__HEADER__
+
+<main>
+  <div class="page">
+    <div class="hero">
+      <p class="eyebrow">Opus Juris MCP setup guide</p>
+      <h1>Set up Opus Juris in Claude or ChatGPT.</h1>
+      <p>About two minutes. Nothing to install, and no password to keep.</p>
+      <p class="need">You need an Opus Juris MCP membership. <a href="https://app.opusjuris.com/join/">Start your free trial</a></p>
+      <div class="which" role="group" aria-label="Which app do you use?">__WHICH__</div>
+    </div>
+__APPS__
+  </div>
+
+  <section class="chapter page" id="help" aria-labelledby="help-title">
+    <div class="say mid"><h2 id="help-title">If something goes wrong.</h2></div>
+    <div class="troubles">
+__TROUBLES__
+    </div>
+    <p class="still">Still stuck? Email <a href="mailto:support@opusjuris.com">support@opusjuris.com</a> and tell us which app and which plan you use.</p>
+  </section>
+
+  <section class="contact">
+    <div class="page plain">
+      <h2>Connected? Learn what to ask.</h2>
+      <p>The tutorial shows the three things you will do most.</p>
+      <a class="btn" href="mcp-tutorial.html">Open the tutorial</a>
+    </div>
+  </section>
+</main>
+
+__FOOTER__
+
+<script>
+(function () {
+  // One app's guide at a time: the one named after the # (a link from the member's page), else the first.
+  var apps = [].slice.call(document.querySelectorAll(".app")), tabs = [].slice.call(document.querySelectorAll(".which button"));
+  function show(id, move) {
+    if (!apps.some(function (a) { return a.id === id; })) return false;
+    apps.forEach(function (a) { a.classList.toggle("on", a.id === id); });
+    tabs.forEach(function (t) { t.setAttribute("aria-pressed", t.dataset.app === id ? "true" : "false"); });
+    if (move) try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    return true;
+  }
+  document.documentElement.classList.add("js");
+  show(location.hash.slice(1)) || show(apps[0].id);
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.app, true); }); });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".addr button");
+    if (!b) return;
+    var text = b.previousElementSibling.textContent, was = b.textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
+      b.textContent = "Copied"; setTimeout(function () { b.textContent = was; }, 1500);
+    }, function () { var r = document.createRange(); r.selectNodeContents(b.previousElementSibling); var s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+  });
+})();
+</script>

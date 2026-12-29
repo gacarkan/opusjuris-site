@@ -52,6 +52,7 @@ const features = (current) => `<a class="suite" href="full-suite.html"${current 
 // (the owner, 2026-12-29).
 const MCP_MENU = [
   ["mcp.html", "Overview"],
+  ["mcp-setup.html", "Setup guide"],
   ["mcp-tutorial.html", "Tutorial"],
 ];
 const mcpMenu = (current) => `<div class="menu"${current.startsWith("mcp") ? " data-here" : ""}><span class="menu-label">MCP</span><button type="button" class="menu-btn" aria-expanded="false" aria-controls="mcp-menu">MCP ${CHEVRON}</button><div class="menu-list" id="mcp-menu"><div class="menu-card">${MCP_MENU.map(([href, label]) => `<a href="${href}"${href === current + ".html" ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("")}</div></div></div>`;
@@ -90,6 +91,75 @@ const sharedCss = (page.match(/<style>[\s\S]*?<\/style>/) || [""])[0];
 const demo = assemble("demo-page.html", "").replace("__SHARED_CSS__", () => sharedCss);
 // The MCP membership page (mcp-page.html), served at /mcp.
 const mcp = assemble("mcp-page.html", "mcp").replace("__SHARED_CSS__", () => sharedCss);
+// The setup guide (setup.js through mcp-setup-page.html), served at /mcp-setup: how a member adds Opus Juris to
+// Claude or ChatGPT, step by step, with a picture at each step.
+//
+// LISTED says whether Opus Juris can be found in each app's own directory today. While it is false for an app, that
+// app's guide leads with adding Opus Juris by its address (which works now) and says nothing of the directory; set it
+// to true the day the listing is approved, and the guide leads with the directory and offers the address under it.
+// The site does not say Opus Juris is listed before it is (the owner, 2026-12-13).
+//   node build.js --listed=claude,chatgpt   builds as if listed, to see that version before the day
+//   node build.js --gaps                    draws a marked box where a step's picture is still to be taken
+const LISTED = { claude: false, chatgpt: false };
+const ARGS = process.argv.slice(2);
+const asIf = ARGS.find((a) => a.startsWith("--listed="));
+if (asIf) for (const k of Object.keys(LISTED)) LISTED[k] = asIf.slice(9).split(",").includes(k);
+const GAPS = ARGS.includes("--gaps");
+const SETUP = require("./setup.js");
+// A picture's width and height, read from the file itself (PNG or JPEG).
+const picSize = (file) => {
+  const d = fs.readFileSync(file);
+  if (d.readUInt32BE(0) === 0x89504e47) return [d.readUInt32BE(16), d.readUInt32BE(20)];
+  for (let i = 2; i < d.length - 9;) {
+    const m = d[i + 1];
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [d.readUInt16BE(i + 7), d.readUInt16BE(i + 5)];
+    i += 2 + d.readUInt16BE(i + 2);
+  }
+  throw new Error("Cannot read the size of " + file);
+};
+const setupMissing = [];
+const setupPic = (s) => {
+  const name = [".png", ".jpg"].map((x) => s.file + x).find((n) => fs.existsSync(path.join(here, "img", n)));
+  if (!name) {
+    setupMissing.push(s.file + ": " + s.need);
+    return GAPS ? `<div class="gap"><b>Picture needed</b><span>${esc(s.need)}</span><code>img/${esc(s.file)}.png</code></div>` : "";
+  }
+  const [w, h] = picSize(path.join(here, "img", name));
+  if (!s.alt) throw new Error("setup.js: " + s.file + " has a picture and no alt text");
+  const spot = s.spot ? `<i class="spot${s.spot[2] ? " wide" : ""}" style="left:${s.spot[0]}%;top:${s.spot[1]}%"></i>` : "";
+  return `<figure class="shot"><span class="frame"style="max-width:${s.half ? Math.round(w / 2) : w}px"><img src="img/${name}" alt="${esc(s.alt)}" width="${w}" height="${h}" loading="lazy">${spot}</span></figure>`;
+};
+const setupStep = (s) => {
+  const pic = setupPic(s);
+  const copy = s.copy ? `<div class="addr"><code>${esc(SETUP.ADDRESS)}</code><button type="button">Copy</button></div>` : "";
+  const say = s.say ? `<p class="say-this">${esc(s.say)}</p>` : "";
+  return `        <li${pic ? "" : ' class="plain"'}><div class="txt"><h3>${esc(s.title)}</h3><p>${s.text}</p>${copy}${say}</div>${pic}</li>`;
+};
+const setupApp = (a) => {
+  const listed = LISTED[a.id];
+  const lead = listed ? a.listed : a.address;
+  const other = listed ? `
+      <details class="other-way" id="${a.id}-address"><summary>Cannot find Opus Juris in ${esc(a.directory)}? Add it by its address</summary><div>
+      <ol class="guide">
+${a.address.map(setupStep).join("\n")}
+      </ol>
+      <p class="note" style="padding-bottom:28px">Then sign in to Opus Juris as shown above.</p>
+      </div></details>` : "";
+  return `    <section class="app" id="${a.id}" aria-labelledby="${a.id}-title">
+      <h2 id="${a.id}-title">In ${esc(a.name)}</h2>
+      <ol class="guide">
+${[...lead, ...a.signIn, a.ask].map(setupStep).join("\n")}
+      </ol>${other}
+      <p class="note plan-note">${a.plan}</p>
+    </section>`;
+};
+const setupPage = assemble("mcp-setup-page.html", "mcp-setup").replace("__SHARED_CSS__", () => sharedCss)
+  .replace("__WHICH__", () => SETUP.apps.map((a) => `<button type="button" data-app="${a.id}" aria-pressed="false">${esc(a.name)}</button>`).join(""))
+  .replace("__APPS__", () => SETUP.apps.map(setupApp).join("\n"))
+  .replace("__TROUBLES__", () => SETUP.troubles.map((t) => `      <details><summary>${esc(t[0])}</summary><p>${t[1]}</p></details>`).join("\n"));
+// The MCP page's own short step, in the same words as the guide's setting.
+const CONNECT_STEP = SETUP.apps.every((a) => LISTED[a.id]) ? "Find Opus Juris in Claude's connectors or ChatGPT's plugins, and click Connect."
+  : "Add Opus Juris to Claude or ChatGPT. The setup guide shows every step.";
 // The MCP tutorial (mcp-tutorial-page.html), served at /mcp-tutorial (the owner, 2026-12-12: the How to moved off the MCP page).
 const mcpTutorial = assemble("mcp-tutorial-page.html", "mcp-tutorial").replace("__SHARED_CSS__", () => sharedCss);
 // The text pages: each file in legal/ is the content of one page built through doc-page.html.
@@ -149,7 +219,7 @@ fs.writeFileSync(path.join(here, "dist", "page.embedded.html"), page);
 // Hosted pages link to clean addresses: GitHub Pages serves demo.html at /demo,
 // so the links say /demo, and the home page is /. The sources keep the file
 // names so the embedded preview copy, which has no server, still works.
-const CLEAN = { "index.html": "/", "demo.html": "/demo", "full-suite.html": "/full-suite", "mcp.html": "/mcp", "mcp-tutorial.html": "/mcp-tutorial", "privacy.html": "/privacy", "terms.html": "/terms", "security.html": "/security", "accessibility.html": "/accessibility" };
+const CLEAN = { "index.html": "/", "demo.html": "/demo", "full-suite.html": "/full-suite", "mcp.html": "/mcp", "mcp-setup.html": "/mcp-setup", "mcp-tutorial.html": "/mcp-tutorial", "privacy.html": "/privacy", "terms.html": "/terms", "security.html": "/security", "accessibility.html": "/accessibility" };
 for (const f of FEATURES) CLEAN[f.slug + ".html"] = "/" + f.slug;
 const cleanLinks = (html) => html.replace(/href="([a-z-]+\.html)(#[a-z-]+)?"/g, (m, f, h) => (CLEAN[f] ? 'href="' + CLEAN[f] + (h || "") + '"' : m));
 // Visit log (the owner, 2026-12-15): each hosted page reports itself to the
@@ -189,11 +259,13 @@ fs.writeFileSync(path.join(here, "dist", "index.html"), indexDoc);
 fs.writeFileSync(path.join(here, "dist", "CNAME"), "opusjuris.com\n");
 fs.writeFileSync(path.join(here, "dist", ".nojekyll"), "");
 fs.writeFileSync(path.join(here, "dist", "demo.html"), demoDoc);
-fs.writeFileSync(path.join(here, "dist", "mcp.html"), wrap(mcp, "Opus Juris MCP: legal research with checked citations, citation and quotation validation, and the law library, inside Claude and ChatGPT. $95 a month after a 7-day free trial."));
+fs.writeFileSync(path.join(here, "dist", "mcp.html"), wrap(mcp.replace("__CONNECT_STEP__", () => CONNECT_STEP), "Opus Juris MCP: legal research with checked citations, citation and quotation validation, and the law library, inside Claude and ChatGPT. $95 a month after a 7-day free trial."));
+fs.writeFileSync(path.join(here, "dist", "mcp-setup.html"), wrap(setupPage, "How to add Opus Juris to Claude or ChatGPT, step by step with pictures: add it, sign in with the email you joined with, and ask your first question."));
 fs.writeFileSync(path.join(here, "dist", "mcp-tutorial.html"), wrap(mcpTutorial, "How to use Opus Juris MCP in Claude and ChatGPT: research with checked citations, citation validation, reading authorities, and putting an authority in the chat."));
 for (const doc of docs) fs.writeFileSync(path.join(here, "dist", doc.name), wrap(doc.html, doc.title + " for opusjuris.com, the website of " + ENTITY + "."));
 fs.writeFileSync(path.join(here, "dist", "full-suite.html"), wrap(suitePage, "The Opus Juris Full Suite: court drafting, legal research and citation validation, discovery and trial preparation, built around the case file."));
 for (const p of featurePages) fs.writeFileSync(path.join(here, "dist", p.name), wrap(p.html, p.description));
 console.log("built " + featurePages.map((p) => "dist/" + p.name).join(", "));
 console.log("built " + docs.map((d) => "dist/" + d.name).join(", "));
+console.log("setup guide: " + SETUP.apps.map((a) => a.name + (LISTED[a.id] ? " as listed" : " by address")).join(", ") + (setupMissing.length ? "; pictures still to take: " + new Set(setupMissing.map((m) => m.split(":")[0])).size : "; every picture is in"));
 console.log("built dist/index.html (" + Math.round(indexDoc.length / 1024) + " KB), dist/demo.html (" + Math.round(demoDoc.length / 1024) + " KB) and dist/page.embedded.html");
