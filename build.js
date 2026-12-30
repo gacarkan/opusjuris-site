@@ -69,7 +69,9 @@ const WORD_MENU = [
   ["word-tutorial.html", "Tutorial"],
 ];
 const isWord = (current) => WORD_MENU.some(([href]) => href === current + ".html");
-const wordMenu = (current) => menu("word-menu", WORD_NAME, WORD_MENU, isWord(current), current);
+// The menu's own label (the owner, 2026-12-30: "The menu item Opus in Word should be Word Plugin"); the pages still say Opus in Word.
+const WORD_MENU_LABEL = "Word Plugin";
+const wordMenu = (current) => menu("word-menu", WORD_MENU_LABEL, WORD_MENU, isWord(current), current);
 // What the Word pages ask the visitor to do. Sign-up and buying are not open to the public yet, so the button asks for
 // access by email and the note beside it says so. The day sign-up opens: WORD_CTA_HREF becomes
 // https://app.opusjuris.com/join/#word, WORD_CTA_LABEL the words for it (for example "Get started"), and
