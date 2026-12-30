@@ -77,9 +77,9 @@ const wordMenu = (current) => menu("word-menu", WORD_MENU_LABEL, WORD_MENU, isWo
 // https://app.opusjuris.com/join/#word, WORD_CTA_LABEL the words for it (for example "Get started"), and
 // WORD_CTA_NOTE the line that belongs under the button then. Every Word page and the header's button on them read
 // these three; nothing else has to change for the button.
-const WORD_CTA_HREF = "mailto:info@opusjuris.com?subject=Opus%20in%20Word%20access";
+const WORD_CTA_HREF = "https://app.opusjuris.com/join/?for=word";   // sign-up is open (the owner, 2026-12-30): the registration page
 const WORD_CTA_LABEL = "7-Day Trial";   // the owner, 2026-12-30: instead of "Request access"
-const WORD_CTA_NOTE = 'Sign-up is not open yet. To ask for access, email <a href="mailto:info@opusjuris.com">info@opusjuris.com</a>.';
+const WORD_CTA_NOTE = 'Sign-up is open. No card is needed to start. Questions? Email <a href="mailto:info@opusjuris.com">info@opusjuris.com</a>.';
 // What the Word pages' close-ups need beyond the shared styles (word-closeups.css), placed with __WORD_CSS__ in the Word
 // pages only, so no other page changes when a Word close-up does.
 const WORD_CSS = fs.readFileSync(path.join(here, "word-closeups.css"), "utf8").trim();
