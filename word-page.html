@@ -1,0 +1,288 @@
+<title>Opus in Word | Case validation, quotation checks, AI assisted drafting and the law library inside Microsoft Word</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+__SHARED_CSS__
+<style>
+/* The Opus in Word page. After the hero, four chapters in the owner's order (2026-12-30): case validation with the
+   quotation check, AI assisted drafting, the whole library of opinions, statutes and rules, and the analysis. Then the
+   eight tools, what it costs, sharing tokens, how to start, the questions.
+   The styles are the MCP page's and the feature pages' own (the steps, the price card, the table, the questions, the cards). */
+__WORD_CSS__
+/* Two close-ups side by side; one under the other on a narrow page. */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; max-width: 1100px; margin-inline: auto; }
+.night .pair .v { max-width: none; margin: 0; }
+@media (max-width: 900px) { .pair { grid-template-columns: minmax(0, 1fr); max-width: 760px; } }
+/* A chapter's points: what the tool does, each in a line or two. Six of them stand in two rows of three. */
+.three.tight { margin-top: clamp(40px, 5vw, 64px); }
+.aside + .aside { margin-top: 10px; }
+.chapter .aside b, .night .aside b { font-weight: 600; color: var(--ink); }
+.night .aside b { color: #f5f7fa; }
+/* The three kinds of law in the library, named large. */
+.lib { list-style: none; margin: 0 0 clamp(36px, 5vw, 64px); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; }
+.lib strong { display: block; font-size: clamp(1.9rem, 1.4rem + 1.7vw, 3rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 10px; }
+.lib span { color: var(--ink-2); line-height: 1.5; }
+@media (max-width: 760px) { .lib { grid-template-columns: 1fr; } }
+.tile .pic .v.wrule { align-self: stretch; }
+.ai-note { max-width: 760px; margin: 28px auto 0; text-align: center; color: var(--ink-2); font-size: 0.92rem; line-height: 1.55; }
+.ai-note strong { color: var(--ink); font-weight: 600; }
+.hero .fine { max-width: 64ch; }
+.hero .fine a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.cards li { background: var(--panel); border-radius: 22px; padding: 28px; min-height: 160px; }
+.cards strong { display: block; font-weight: 600; font-size: 1.2rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+.cards span { color: var(--ink-2); font-size: 0.98rem; line-height: 1.5; }
+@media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cards { grid-template-columns: 1fr; } .cards li { min-height: 0; } }
+.tiles + .three li { border-top: 1px solid var(--rule); padding-top: 22px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: s; }
+.steps li { counter-increment: s; background: var(--panel); border-radius: 28px; padding: clamp(26px, 3vw, 40px); }
+.steps li::before { content: counter(s); display: block; font-size: 3rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--accent); margin-bottom: 40px; }
+.steps strong { display: block; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+.steps span { color: var(--ink-2); line-height: 1.5; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; gap: 16px; } .steps li::before { margin-bottom: 20px; } }
+.after { margin-top: 28px; text-align: center; color: var(--ink-2); }
+.after a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.price { max-width: 560px; margin-inline: auto; border: 1px solid var(--rule); border-radius: 28px; padding: clamp(24px, 3vw, 36px); background: var(--bg); box-shadow: 0 30px 80px rgba(15,23,42,0.10); }
+.price .tag { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; color: var(--accent); }
+.price .amt { font-size: clamp(2.8rem, 2rem + 3vw, 4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin-top: 14px; }
+.price .amt small { font-size: 0.32em; font-weight: 600; color: var(--ink-2); letter-spacing: 0; margin-left: 6px; }
+.price .trial { margin-top: 10px; color: var(--ink-2); }
+.price ul { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
+.price li { padding-left: 28px; position: relative; }
+.price li::before { content: ""; position: absolute; left: 4px; top: 0.45em; width: 11px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+.price .btn { display: block; text-align: center; margin-top: 26px; }
+.price .small { margin-top: 14px; font-size: 0.85rem; color: var(--ink-2); }
+.price .small a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.compare { width: 100%; max-width: 900px; margin: clamp(48px, 6vw, 72px) auto 0; border-collapse: collapse; font-size: 1rem; }
+.compare caption { caption-side: top; text-align: left; padding: 0 16px 10px; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
+.compare th, .compare td { padding: 14px 16px; border-bottom: 1px solid var(--rule); text-align: left; }
+.compare th { font-size: 0.85rem; color: var(--ink-2); font-weight: 700; }
+.compare td + td, .compare th + th { text-align: center; width: 22%; }
+@media (max-width: 560px) { .compare { font-size: 0.9rem; } .compare caption { padding-inline: 5px; } .compare th, .compare td { padding: 12px 5px; } .compare td + td, .compare th + th { width: 27%; } }
+.compare .y { color: var(--accent); font-weight: 700; }
+.compare .no { color: var(--ink-2); }
+.faq { max-width: 860px; margin: 28px auto 0; }
+.faq details { border-bottom: 1px solid var(--rule); padding: 18px 4px; }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent); font-weight: 700; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--ink-2); margin-top: 10px; line-height: 1.6; }
+.faq a { color: var(--accent); font-weight: 600; text-decoration: none; }
+</style>
+
+__HEADER__
+
+<main>
+  <div class="page">
+    <div class="hero">
+      <p class="eyebrow">For Microsoft Word on Windows</p>
+      <h1>Opus in Word.</h1>
+      <p>Every citation validated and every quotation checked. AI assisted drafting and the whole law library, in a pane beside your document.</p>
+      <div class="ctas"><a class="btn" href="__WORD_CTA_HREF__">__WORD_CTA_LABEL__</a><a class="go-on" href="word-setup.html">How to set it up</a></div>
+      <p class="fine">No monthly fee. Pay as you go. One pool of tokens for everyone in your firm.</p>
+      <p class="fine">__WORD_CTA_NOTE__</p>
+    </div>
+    <div class="stage">__V_WDESK__</div>
+    <p class="ai-note" role="note"><strong>The analysis and the assistant are written by AI.</strong> They can be wrong or incomplete. A lawyer must check every result, including each citation and quotation, before relying on it or filing anything. Opus Juris does not give legal advice and does not replace a lawyer's judgment.</p>
+  </div>
+
+  <section class="night" id="validate" aria-labelledby="validate-title">
+    <div class="page">
+      <div class="say mid">
+        <h2 id="validate-title">Every citation validated. Every quotation checked.</h2>
+        <p>Before you file, Opus in Word looks up each citation in your document, and reads each quotation against the decision it is cited to.</p>
+      </div>
+      <div class="pair">__V_WCITES____V_WQUOTES__</div>
+      <ul class="three">
+        <li><strong>Every citation is looked up.</strong><span>Each citation in the document is looked up in the law library and a citation database. You see which were found and which were not.</span></li>
+        <li><strong>What cannot be found is flagged.</strong><span>A made-up or mistyped citation does not reach the court unnoticed. A hallucinated citation is caught before you file.</span></li>
+        <li><strong>The name must match the citation.</strong><span>When a citation exists but the name written with it is another case, the pane says so and names the case it found.</span></li>
+        <li id="quotes"><strong>Every quotation is read against its decision.</strong><span>Each quotation is looked up in the decision cited after it. The answer is one of four: confirmed, found at another page, worded differently, or not found.</span></li>
+        <li><strong>You see the decision's own words.</strong><span>Found at another page, you get the right page. Worded differently, you see how the decision reads. One press opens the decision at that page.</span></li>
+        <li><strong>The citation style, too.</strong><span>The format check lists the citations that are not in your style: Bluebook, New York or New Jersey. Change the whole document to that style. Turn repeat citations into short form, with no AI. All of it is free.</span></li>
+      </ul>
+      <p class="aside">Validation tells you an authority is real; whether it supports your point is still yours to judge.</p>
+      <p class="aside"><b>What it costs.</b> Validating the citations: 0.01 token ($0.50) a call. The quotation check: 0.01 token ($0.50) for the whole document. Edit the document afterward, and the pane tells you the check is out of date.</p>
+    </div>
+  </section>
+
+  <section class="chapter page" id="draft" aria-labelledby="draft-title">
+    <div class="say">
+      <h2 id="draft-title">AI assisted drafting, beside the page.</h2>
+      <p>An assistant sits in the pane next to your document. It answers, revises and proofreads. Nothing in the document changes until you say so.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile w12 wide-row blue"><div class="t"><h3>Select a sentence. Say what you want.</h3><p>The assistant writes the revision. Press Apply, and it goes into the document in place of the selection.</p></div><div class="pic">__V_WASSIST__</div></div>
+    </div>
+    <ul class="three">
+      <li><strong>Ask about your draft.</strong><span>Ask about the words you selected, or about the whole document. The answer comes in the pane.</span></li>
+      <li><strong>Have a passage revised.</strong><span>Select a passage and say how it should change. The revision is put back in place of the selection.</span></li>
+      <li><strong>Changes wait for you.</strong><span>Changes the assistant proposes to the document are listed first. They are applied only when you say so.</span></li>
+      <li><strong>Proofread.</strong><span>One button proofreads the document and lists each correction. You choose which to make.</span></li>
+      <li><strong>Brief ready.</strong><span>Select a passage in an opinion and have it written up for your brief, with its citation.</span></li>
+      <li><strong>Work an authority in.</strong><span>When the analysis suggests an authority, have it applied to the draft. You can undo the change.</span></li>
+    </ul>
+    <p class="aside">The assistant is AI, charged by use. What each answer cost is shown after it. A lawyer must check every result.</p>
+  </section>
+
+  <section class="chapter page" id="library" aria-labelledby="library-title">
+    <div class="say">
+      <h2 id="library-title">The full library, inside Word.</h2>
+      <p>The whole Opus Juris law library is in the pane: court opinions, statutes, court rules and regulations. Search it and read it beside the document that cites it.</p>
+    </div>
+    <ul class="lib">
+      <li><strong>Opinions</strong><span>Search by case name or citation, and filter by jurisdiction and court level. Read the decision with the reporter's page numbers, find in text, and see the decisions citing it. A case opens straight from a citation in your document.</span></li>
+      <li><strong>Statutes</strong><span>Search by citation or by words of the heading, across statutes and regulations. Browse a code in the library tree, section by section. Read a section with its history notes where the library has them.</span></li>
+      <li><strong>Rules</strong><span>Court rules are searched the same way, by citation or by words of the heading. Browse a set of rules in the library tree, and read each rule in the pane.</span></li>
+    </ul>
+    <div class="tiles">
+      <div class="tile"><div class="t"><h3>The decision, page by page.</h3><p>The reporter's page numbers are in the text, so the pin cite is in front of you.</p></div><div class="pic">__V_WOPINION__</div></div>
+      <div class="tile blue"><div class="t"><h3>The rule, with the code around it.</h3><p>The library tree stands beside the text. Open the next rule or the next section from it.</p></div><div class="pic">__V_WRULE__</div></div>
+    </div>
+    <ul class="three">
+      <li><strong>All 50 states</strong><span>Published opinions of the courts of every state and the District of Columbia.</span></li>
+      <li><strong>Every federal level</strong><span>The Supreme Court, the courts of appeals and the district courts, in full text.</span></li>
+      <li><strong>Statutes and rules</strong><span>The U.S. Code, the Code of Federal Regulations, state statutes, and federal, local and state court rules.</span></li>
+      <li><strong>Copy with the citation.</strong><span>Select a passage and copy it with its citation: to the page for a decision, down to the subsection for a statute or a rule.</span></li>
+      <li><strong>Favorites and bookmarks.</strong><span>Your favorite jurisdictions are remembered. Bookmarks keep what you will need again, in one list: cases, statutes, rules. Both follow your account to your other computer.</span></li>
+      <li><strong>Reading is free.</strong><span>Reading opinions, statutes and rules and browsing the library tree cost nothing. A search costs 0.0025 token ($0.125).</span></li>
+    </ul>
+  </section>
+
+  <section class="chapter page" id="toa" aria-labelledby="toa-title">
+    <div class="say">
+      <h2 id="toa-title">The table of authorities, built for you.</h2>
+      <p>One press finds every authority in the document and builds the table in it. No AI is used, and it is free.</p>
+    </div>
+    <ul class="three">
+      <li><strong>Every authority, sorted.</strong><span>Before you build it, the pane lists what the table will hold: cases, statutes and court rules, each group in order.</span></li>
+      <li><strong>Built in the document.</strong><span>The table goes into your document under its heading, with the pages each authority is cited on. It is Word's own table of authorities, so it stays with the file.</span></li>
+      <li><strong>Page numbers that keep up.</strong><span>Edit the brief, then press Refresh page numbers. A note tells you when the document has changed since the table was made.</span></li>
+    </ul>
+    <p class="aside">Building the table and refreshing its page numbers cost nothing.</p>
+  </section>
+
+  <section class="chapter page" id="review" aria-labelledby="review-title">
+    <div class="say">
+      <h2 id="review-title">A second reader for your brief.</h2>
+      <p>The analysis is an AI review of the whole document. It suggests changes, and you decide which to take.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile w12 wide-row blue"><div class="t"><h3>Apply a suggestion. Undo it if you change your mind.</h3><p>Only the analysis is kept, and it stays tied to its document. Documents are not stored.</p></div><div class="pic">__V_ANALYSIS__</div></div>
+    </div>
+    <ul class="three">
+      <li><strong>Gaps, risks and weak points.</strong><span>The review reads the whole document and points to the gaps, the risks and the weak points in the argument.</span></li>
+      <li><strong>Authorities worth adding.</strong><span>It names authorities worth adding. Each one opens in the pane, so you read it before you cite it.</span></li>
+      <li><strong>It says when it is out of date.</strong><span>Edit the document after a review, and a note tells you the document has changed since.</span></li>
+    </ul>
+    <p class="aside">The analysis is AI, charged by use. What it cost is shown when it ends. A lawyer must check every result.</p>
+  </section>
+
+  <section class="chapter page" id="tools" aria-labelledby="tools-title">
+    <div class="say">
+      <h2 id="tools-title">Eight tools, beside your document.</h2>
+      <p>Press Draft on Word's Home tab and the pane opens next to the page. Nothing else needs to be open: no desktop app, no chat window.</p>
+    </div>
+    <ul class="cards">
+      <li><strong>Analysis</strong><span>An AI review of the whole document, with suggested changes you can apply and undo.</span></li>
+      <li><strong>Citations</strong><span>Validates every citation in the document, and changes the citation format of the whole document.</span></li>
+      <li><strong>Short Form</strong><span>Turns repeat citations into short form. No AI is used.</span></li>
+      <li><strong>ToA</strong><span>Builds a table of authorities in the document and refreshes its page numbers.</span></li>
+      <li><strong>Opinions</strong><span>Search and read court opinions in the pane, with the reporter's page numbers and the decisions citing a case.</span></li>
+      <li><strong>Statutes</strong><span>Search and read statutes, court rules and regulations, with a library tree to browse the code.</span></li>
+      <li><strong>Quotations</strong><span>Checks each quotation in the document against the decision cited after it.</span></li>
+      <li><strong>Privacy</strong><span>Removes metadata and hidden content before you share a document, and finds what should be redacted.</span></li>
+    </ul>
+  </section>
+
+  <section class="chapter page" id="price" aria-labelledby="price-head">
+    <div class="say mid">
+      <h2 id="price-head">No monthly fee. Pay as you go.</h2>
+      <p>You buy tokens and use them as you work. Tokens do not expire.</p>
+    </div>
+    <div class="price">
+      <p class="tag" id="price-title">Opus in Word tokens</p>
+      <p class="amt">$50<small>a token</small></p>
+      <p class="trial">No subscription. The first purchase is at least $400 (8 tokens). After that, tokens are bought in steps of $100 (2 tokens).</p>
+      <ul>
+        <li>Tokens do not expire</li>
+        <li>Share your tokens with the people you choose</li>
+        <li>Each person may use it on two computers</li>
+        <li>Unused tokens are refunded on written request</li>
+      </ul>
+      <a class="btn" href="__WORD_CTA_HREF__">__WORD_CTA_LABEL__</a>
+      <p class="small">__WORD_CTA_NOTE__</p>
+    </div>
+    <table class="compare">
+      <caption>What things cost</caption>
+      <thead><tr><th scope="col">What you do</th><th scope="col">Tokens</th><th scope="col">Price</th></tr></thead>
+      <tbody>
+        <tr><td>Validating citations, a call</td><td>0.01</td><td>$0.50</td></tr>
+        <tr><td>A quotation check of the document</td><td>0.01</td><td>$0.50</td></tr>
+        <tr><td>An opinion search</td><td>0.0025</td><td>$0.125</td></tr>
+        <tr><td>A statute and rule search</td><td>0.0025</td><td>$0.125</td></tr>
+        <tr><td>The analysis and the other AI tools</td><td class="no">By use</td><td class="no">By use</td></tr>
+        <tr><td>Reading opinions, statutes and rules</td><td class="no">None</td><td class="y">Free</td></tr>
+        <tr><td>Browsing the library tree</td><td class="no">None</td><td class="y">Free</td></tr>
+        <tr><td>Short form</td><td class="no">None</td><td class="y">Free</td></tr>
+        <tr><td>The table of authorities</td><td class="no">None</td><td class="y">Free</td></tr>
+        <tr><td>Checking and changing the citation format</td><td class="no">None</td><td class="y">Free</td></tr>
+        <tr><td>Bookmarks</td><td class="no">None</td><td class="y">Free</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="chapter page" id="share" aria-labelledby="share-title">
+    <div class="say">
+      <h2 id="share-title">One pool of tokens for the whole firm.</h2>
+      <p>Buy once and share your tokens with the people you choose, so everyone in the firm can work from the same pool.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>Invite</strong><span>Invite each person by email.</span></li>
+      <li><strong>They sign in</strong><span>Each person signs in with their own account, with a code sent to their email.</span></li>
+      <li><strong>You keep track</strong><span>You see each person's use, and you can remove someone.</span></li>
+    </ol>
+  </section>
+
+  <section class="chapter page" id="how" aria-labelledby="how-title">
+    <div class="say">
+      <h2 id="how-title">Installed once. Always current.</h2>
+      <p>A small installer adds Opus Juris to Word. Updates arrive by themselves, and there is no password to keep.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>Install</strong><span>Close Word and run the installer. It needs no administrator rights.</span></li>
+      <li><strong>Open the pane</strong><span>In Word, on the Home tab, press Draft in the Opus Juris group.</span></li>
+      <li><strong>Sign in</strong><span>Enter your email, then the code we send you. Your balance shows at the top of the pane.</span></li>
+    </ol>
+    <div class="ctas" style="margin-top:36px" id="howto"><a class="btn" href="word-setup.html">See every step</a><a class="go-on" href="word-tutorial.html">Then learn how to use it</a></div>
+  </section>
+
+  <section class="chapter page" aria-labelledby="faq-title">
+    <div class="say mid"><h2 id="faq-title">Questions</h2></div>
+      <div class="faq" style="text-align:left">
+        <details><summary>What do I need to use it?</summary><p>Microsoft Word on a Windows computer, and an email address you can receive codes at.</p></details>
+        <details><summary>Is there a monthly fee?</summary><p>No. You pay as you go with tokens. One token is $50. The first purchase is at least $400 (8 tokens); after that, tokens are bought in steps of $100 (2 tokens).</p></details>
+        <details><summary>Do tokens expire?</summary><p>No. Unused tokens are refunded on written request to <a href="mailto:info@opusjuris.com">info@opusjuris.com</a>.</p></details>
+        <details><summary>Can my whole firm use it?</summary><p>Yes. The person who buys can share their tokens with the people they choose, by email invitation, so everyone in the firm works from one pool. Each invited person signs in with their own account. The holder sees each person's use and can remove someone.</p></details>
+        <details><summary>How many computers can I use it on?</summary><p>Each person may use it on two computers.</p></details>
+        <details><summary>Do I need a password?</summary><p>No. You sign in with a code sent to your email.</p></details>
+        <details><summary>Do I need an Opus Juris MCP membership?</summary><p>No. Opus in Word works on its own. If you are an <a href="mcp.html">Opus Juris MCP</a> member, you can add it.</p></details>
+        <details><summary>Are my documents stored?</summary><p>No. Documents are not stored. Only the analysis is kept, and it stays tied to its document.</p></details>
+        <details><summary>How do updates work?</summary><p>They arrive by themselves. The pane is always current, and there is nothing to reinstall.</p></details>
+        <details><summary>Is this legal advice?</summary><p>No. Opus in Word is a tool for checking and research. Check every authority and quotation against the source before you rely on it.</p></details>
+        <details><summary>When can I sign up?</summary><p>__WORD_CTA_NOTE__</p></details>
+      </div>
+      <p class="after">Questions? Email <a href="mailto:info@opusjuris.com">info@opusjuris.com</a>.</p>
+  </section>
+
+  <section class="contact">
+    <div class="page plain">
+      <h2>Opus in Word. No monthly fee.</h2>
+      <p>Pay as you go, and share your tokens with your firm.</p>
+      <a class="btn" href="__WORD_CTA_HREF__">__WORD_CTA_LABEL__</a>
+      <div class="reach"><a href="mailto:info@opusjuris.com">info@opusjuris.com</a></div>
+    </div>
+  </section>
+</main>
+
+__FOOTER__

@@ -1,0 +1,124 @@
+<title>Opus in Word tutorial | One sitting with a brief, step by step</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+__SHARED_CSS__
+<style>
+/* The Opus in Word tutorial: one sitting with a brief, in order, and what each step costs.
+   The parts and the jump links are the MCP tutorial's; the numbered steps are the setup guide's. */
+__WORD_CSS__
+.hero { padding-bottom: 24px; }
+.hero h1 { font-size: clamp(2.4rem, 1.3rem + 4.2vw, 4.7rem); max-width: 16ch; }
+/* Where to jump: the parts of the tutorial. */
+.toc { display: flex; flex-wrap: wrap; gap: 10px 12px; justify-content: center; margin-top: 22px; }
+.toc a { padding: 9px 16px; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--ink); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.toc a:hover { border-color: var(--accent); color: var(--accent); }
+/* One count runs through every part. */
+.walk { counter-reset: g; }
+.part { padding-top: clamp(56px, 7vw, 96px); scroll-margin-top: 60px; }
+.part > h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); font-weight: 700; letter-spacing: -0.035em; margin-bottom: 12px; }
+.part > p { color: var(--ink-2); font-size: 1.1rem; max-width: 62ch; }
+/* The steps: a number, a few words, what it costs, and for some of them a close-up beside. */
+.guide { list-style: none; margin: 0; padding: 0; }
+.guide > li { counter-increment: g; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding-block: clamp(36px, 5vw, 64px); border-top: 1px solid var(--rule); }
+.guide > li:first-child { border-top: 0; }
+/* A step with no close-up: one column. (Not the shared .plain, which centers a chapter of words.) */
+.guide > li.solo { grid-template-columns: minmax(0, 1fr); padding-block: clamp(28px, 4vw, 44px); }
+.guide > li.solo p { max-width: 62ch; }
+.guide .txt::before { content: counter(g); display: block; font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--accent); margin-bottom: 18px; }
+.guide h3 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 10px; }
+.guide .txt p { color: var(--ink-2); font-size: 1.12rem; line-height: 1.5; max-width: 48ch; }
+.guide .txt p b { color: var(--ink); font-weight: 600; }
+.guide .txt p.cost { display: inline-block; margin-top: 16px; padding: 7px 16px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 0.95rem; font-weight: 600; max-width: none; }
+.shot { margin: 0; display: grid; justify-items: center; padding: clamp(18px, 3.5vw, 44px); border-radius: 28px; background: var(--panel); }
+.shot .v { width: 100%; max-width: 560px; }
+@media (max-width: 860px) { .guide > li { grid-template-columns: minmax(0, 1fr); gap: 24px; } .shot { border-radius: 22px; } }
+/* What the sitting cost, in one place. */
+.tip { max-width: 820px; margin: clamp(56px, 7vw, 96px) auto 0; padding: 24px 28px; border-radius: 22px; background: linear-gradient(180deg, var(--tint), var(--bg)); border: 1px solid var(--rule); color: var(--ink-2); line-height: 1.6; display: grid; gap: 10px; }
+.tip b { color: var(--ink); }
+.closing { text-align: center; padding-block: clamp(64px, 8vw, 110px) 96px; display: grid; gap: 14px; justify-items: center; }
+.closing h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); }
+.closing p { color: var(--ink-2); }
+.closing a.quiet { color: var(--accent); font-weight: 600; text-decoration: none; }
+</style>
+
+__HEADER__
+
+<main>
+  <div class="page">
+    <div class="hero">
+      <p class="eyebrow">Opus in Word tutorial</p>
+      <h1>How to use Opus in Word</h1>
+      <p>One sitting with a brief: validate the citations, check the quotations, read the law, draft with the assistant, and review. Each step says what it costs. Most cost nothing.</p>
+      <div class="ctas"><a class="go-on" href="word-setup.html">Not set up yet? Set it up first</a></div>
+      <nav class="toc" aria-label="In this tutorial"><a href="#open">Open the pane</a><a href="#citations">Check the citations</a><a href="#law">Read the law</a><a href="#draft">Draft with the assistant</a><a href="#finish">Review and finish</a><a href="#costs">What it cost</a></nav>
+    </div>
+  </div>
+
+  <div class="page walk">
+    <section class="part" id="open" aria-labelledby="open-title">
+      <h2 id="open-title">Open the pane</h2>
+      <ol class="guide">
+        <li class="solo"><div class="txt"><h3>Open your brief and press Draft.</h3><p>Open the brief in Word. On the <b>Home</b> tab, press <b>Draft</b> in the <b>Opus Juris</b> group. The pane opens beside the document with its eight tools, and your token balance at the top. Nothing else needs to be open.</p><p class="cost">Free</p></div></li>
+      </ol>
+    </section>
+
+    <section class="part" id="citations" aria-labelledby="citations-title">
+      <h2 id="citations-title">Check the citations</h2>
+      <p>First, whether each authority is real and each quotation is in the decision it is cited to. Then the citation style.</p>
+      <ol class="guide">
+        <li><div class="txt"><h3>Validate the citations.</h3><p>Open <b>Citations</b> and press <b>Validate</b>. Every citation in the document is looked up in the law library and a citation database. One that cannot be found is flagged, so a made-up or mistyped citation is caught before you file. The pane also says when a citation exists but the name written with it is another case. Look at each flagged citation before you rely on it.</p><p class="cost">0.01 token ($0.50) a call</p></div><div class="shot">__V_WCITES__</div></li>
+        <li><div class="txt"><h3>Check the quotations.</h3><p>Open <b>Quotations</b> and press <b>Check quotations</b>. Each quotation is read against the decision cited after it. The answer is one of four: confirmed, found at another page, worded differently, or not found. Found at another page, you get the right page. Worded differently, you see how the decision reads. Open the decision at that page from the same row.</p><p class="cost">0.01 token ($0.50) for the whole document</p></div><div class="shot">__V_WQUOTES__</div></li>
+        <li class="solo"><div class="txt"><h3>Fix the citation style.</h3><p>Back in <b>Citations</b>, run the format check. It lists the citations that are not in your style: Bluebook, New York or New Jersey. Then change the whole document to that style.</p><p class="cost">Free</p></div></li>
+        <li class="solo"><div class="txt"><h3>Turn repeat citations into short form.</h3><p>Open <b>Short Form</b>. A citation that appears again is turned into its short form. No AI is used.</p><p class="cost">Free</p></div></li>
+      </ol>
+    </section>
+
+    <section class="part" id="law" aria-labelledby="law-title">
+      <h2 id="law-title">Read the law</h2>
+      <p>The whole Opus Juris law library is in the pane: court opinions, statutes, court rules and regulations. The source opens beside the sentence that cites it.</p>
+      <ol class="guide">
+        <li><div class="txt"><h3>Read a cited case and copy from it.</h3><p>Open <b>Opinions</b> and search by case name or citation. Filter by jurisdiction and court level. Or open the case straight from a citation in your document. Read the decision in the pane, with the reporter's page numbers. Use find in text to reach the passage, and see the decisions citing the case. Then select the passage, copy it with its citation and paste it into your brief.</p><p class="cost">The search: 0.0025 token ($0.125). Reading is free</p></div><div class="shot">__V_WOPINION__</div></li>
+        <li class="solo"><div class="txt"><h3>Bookmark it.</h3><p>Bookmark the opinion to find it again. Your bookmarks are in one list, grouped as a table of authorities is: cases, statutes, rules. They follow your account to your other computer.</p><p class="cost">Free</p></div></li>
+        <li><div class="txt"><h3>Look up a statute or a rule.</h3><p>Open <b>Statutes</b>. Search statutes, court rules and regulations by citation or by words of the heading. Or browse a code or a set of rules in the library tree. Read a section with its history notes where the library has them, and copy from it with the citation, down to the subsection. Your favorite jurisdictions are remembered with your account.</p><p class="cost">The search: 0.0025 token ($0.125). Reading and browsing are free</p></div><div class="shot">__V_WRULE__</div></li>
+      </ol>
+    </section>
+
+    <section class="part" id="draft" aria-labelledby="draft-title">
+      <h2 id="draft-title">Draft with the assistant</h2>
+      <p>AI assisted drafting, in the pane. Nothing in the document changes until you say so.</p>
+      <ol class="guide">
+        <li><div class="txt"><h3>Revise a passage.</h3><p>Select a passage in the document. In the box at the bottom of the pane, say how it should change. The assistant writes the revision, and <b>Apply</b> puts it in place of the selection. With nothing selected, ask about the whole document. Changes it proposes to the document are listed first and applied only when you say so.</p><p class="cost">An AI tool, charged by use</p></div><div class="shot">__V_WASSIST__</div></li>
+        <li class="solo"><div class="txt"><h3>Make a passage brief ready.</h3><p>In an opinion open in the pane, select a passage and choose <b>Brief ready</b>. The passage is written up for your brief, with its citation.</p><p class="cost">An AI tool, charged by use</p></div></li>
+        <li class="solo"><div class="txt"><h3>Proofread.</h3><p>Press <b>Proofread</b>, beside the assistant's box. Each correction is listed, and you choose which to make.</p><p class="cost">An AI tool, charged by use</p></div></li>
+      </ol>
+    </section>
+
+    <section class="part" id="finish" aria-labelledby="finish-title">
+      <h2 id="finish-title">Review and finish</h2>
+      <p>A second reading of the argument, then the table of authorities, then a clean copy to send.</p>
+      <ol class="guide">
+        <li><div class="txt"><h3>Run the analysis and apply a suggestion.</h3><p>Open <b>Analysis</b>. It is an AI review of the whole document: gaps, risks, weak points and authorities worth adding, with suggested changes. Apply the ones you agree with, and undo one if you change your mind. If you edit the document afterward, a note tells you it has changed since the review. The analysis is kept and stays tied to the document. The document itself is not stored.</p><p class="cost">An AI tool, charged by use</p></div><div class="shot">__V_ANALYSIS__</div></li>
+        <li class="solo"><div class="txt"><h3>Build the table of authorities.</h3><p>Open <b>ToA</b>. It builds a table of authorities in the document. After a later edit, refresh its page numbers.</p><p class="cost">Free</p></div></li>
+        <li class="solo"><div class="txt"><h3>Clean the document before you send it.</h3><p>Open <b>Privacy</b>. It removes metadata and hidden content, and finds what should be redacted.</p><p class="cost">Removing metadata is free. Finding what to redact is an AI tool, charged by use</p></div></li>
+      </ol>
+    </section>
+
+    <div class="tip" id="costs">
+      <p><b>What this sitting cost.</b> Validating the citations: 0.01 token ($0.50) a call. The quotation check of the document: 0.01 token ($0.50). Each opinion search and each statute and rule search: 0.0025 token ($0.125). AI tools, such as the analysis, the assistant, Brief ready and Proofread, are charged by use.</p>
+      <p><b>What was free.</b> Reading opinions, statutes and rules, browsing the library tree, short form, the table of authorities, checking and changing the citation format, removing metadata and bookmarks.</p>
+      <p><b>The assistant.</b> At any step you can ask the assistant in the pane about the selection or the document, or have a passage revised.</p>
+      <p><b>Check the work.</b> Validation tells you an authority is real; whether it supports your point is still yours to judge. The analysis and the assistant are written by AI. They can be wrong or incomplete. Check every result before you rely on it.</p>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="closing">
+      <h2>No monthly fee. Pay as you go.</h2>
+      <p>One token is $50. Tokens do not expire, and you can share them with your firm.</p>
+      <a class="btn" href="__WORD_CTA_HREF__">__WORD_CTA_LABEL__</a>
+      <p class="fine">__WORD_CTA_NOTE__</p>
+      <a class="quiet" href="word.html">Back to Opus in Word</a>
+    </div>
+  </div>
+</main>
+
+__FOOTER__

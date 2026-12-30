@@ -1,0 +1,99 @@
+<title>Set up Opus in Word | Opus in Word</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+__SHARED_CSS__
+<style>
+/* The Opus in Word setup guide: every step in order, then what to know once it runs. What each part is: word-setup.js.
+   The steps and the troubles are styled as on the MCP setup guide. */
+.hero { padding-bottom: 24px; }
+.hero h1 { font-size: clamp(2.4rem, 1.3rem + 4.2vw, 4.7rem); max-width: 16ch; }
+.hero .need { margin-top: 2px; font-size: 1rem; max-width: none; }
+.need a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.steps-part { padding-top: clamp(24px, 4vw, 48px); }
+/* The steps' own heading is for screen readers: the page's headline already says it. */
+.steps-part > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* The steps: a number and a few words. */
+.guide { list-style: none; margin: 0; padding: 0; counter-reset: g; }
+.guide > li { counter-increment: g; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding-block: clamp(36px, 5vw, 64px); border-top: 1px solid var(--rule); }
+.guide > li:first-child { border-top: 0; }
+.guide > li.plain { grid-template-columns: minmax(0, 1fr); padding-block: clamp(28px, 4vw, 44px); }
+.guide .txt::before { content: counter(g); display: block; font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--accent); margin-bottom: 18px; }
+.guide h3 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 10px; }
+.guide p { color: var(--ink-2); font-size: 1.12rem; line-height: 1.5; max-width: 44ch; }
+.guide p b { color: var(--ink); font-weight: 600; }
+/* A picture, on a quiet ground (for the day a step has one). */
+.shot { margin: 0; display: grid; justify-items: center; padding: clamp(18px, 3.5vw, 44px); border-radius: 28px; background: var(--panel); }
+.shot .frame { position: relative; display: block; width: 100%; max-width: 100%; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 1px 2px rgba(15,23,42,0.08), 0 18px 48px rgba(15,23,42,0.14); }
+/* Shown only by `node build.js --gaps`: a picture still to be taken. */
+.gap { display: grid; gap: 8px; align-content: center; justify-items: center; text-align: center; min-height: 240px; padding: 28px; border: 2px dashed var(--line); border-radius: 28px; color: var(--ink-2); }
+.gap b { color: var(--accent); font-size: 0.95rem; }
+.gap span { max-width: 38ch; line-height: 1.45; color: var(--ink); }
+.gap code { font-size: 0.85rem; }
+/* Once it runs: four things to know. */
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cards li { background: var(--panel); border-radius: 22px; padding: 28px; }
+.cards strong { display: block; font-weight: 600; font-size: 1.2rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+.cards span { color: var(--ink-2); font-size: 0.98rem; line-height: 1.5; }
+.cards span b { color: var(--ink); font-weight: 600; }
+@media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+/* What goes wrong, and what to do. */
+.troubles { max-width: 860px; margin-inline: auto; }
+.troubles details { border-top: 1px solid var(--rule); }
+.troubles details:last-of-type { border-bottom: 1px solid var(--rule); }
+.troubles summary { cursor: pointer; padding: 20px 4px; font-size: 1.12rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.troubles summary::-webkit-details-marker { display: none; }
+.troubles summary::after { content: "+"; color: var(--accent); font-weight: 500; font-size: 1.3rem; line-height: 1; }
+.troubles details[open] summary::after { content: "\2212"; }
+.troubles p { padding: 0 4px 22px; color: var(--ink-2); line-height: 1.55; max-width: 62ch; }
+.troubles p a, .still a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.troubles p b { color: var(--ink); font-weight: 600; }
+.still { margin-top: 28px; text-align: center; color: var(--ink-2); }
+@media (max-width: 860px) { .guide > li { grid-template-columns: minmax(0, 1fr); gap: 24px; } .shot { border-radius: 22px; } }
+</style>
+
+__HEADER__
+
+<main>
+  <div class="page">
+    <div class="hero">
+      <p class="eyebrow">Opus in Word setup guide</p>
+      <h1>Set up Opus in Word.</h1>
+      <p>Run a small installer, sign in with a code, and the pane opens beside your document. No password to keep.</p>
+      <p class="need">You need Microsoft Word on a Windows computer. __WORD_CTA_NOTE__</p>
+    </div>
+    <section class="steps-part" id="steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">The steps</h2>
+      <ol class="guide">
+__STEPS__
+      </ol>
+    </section>
+  </div>
+
+  <section class="chapter page" id="after" aria-labelledby="after-title">
+    <div class="say">
+      <h2 id="after-title">Once it is running.</h2>
+      <p>Nothing to keep up to date, and one pool of tokens for the people you choose.</p>
+    </div>
+    <ul class="cards">
+__AFTER__
+    </ul>
+  </section>
+
+  <section class="chapter page" id="help" aria-labelledby="help-title">
+    <div class="say mid"><h2 id="help-title">If something goes wrong.</h2></div>
+    <div class="troubles">
+__TROUBLES__
+    </div>
+    <p class="still">Still stuck? Email <a href="mailto:info@opusjuris.com">info@opusjuris.com</a>.</p>
+  </section>
+
+  <section class="contact">
+    <div class="page plain">
+      <h2>Set up? Learn the tools.</h2>
+      <p>The tutorial walks through one sitting with a brief.</p>
+      <a class="btn" href="word-tutorial.html">Open the tutorial</a>
+    </div>
+  </section>
+</main>
+
+__FOOTER__

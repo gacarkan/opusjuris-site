@@ -55,17 +55,45 @@ const MCP_MENU = [
   ["mcp-setup.html", "Setup guide"],
   ["mcp-tutorial.html", "Tutorial"],
 ];
-const mcpMenu = (current) => `<div class="menu"${current.startsWith("mcp") ? " data-here" : ""}><span class="menu-label">MCP</span><button type="button" class="menu-btn" aria-expanded="false" aria-controls="mcp-menu">MCP ${CHEVRON}</button><div class="menu-list" id="mcp-menu"><div class="menu-card">${MCP_MENU.map(([href, label]) => `<a href="${href}"${href === current + ".html" ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("")}</div></div></div>`;
+// A header menu: its name, its pages, and whether the page being built is one of them.
+const menu = (id, name, items, here, current) => `<div class="menu"${here ? " data-here" : ""}><span class="menu-label">${name}</span><button type="button" class="menu-btn" aria-expanded="false" aria-controls="${id}">${name} ${CHEVRON}</button><div class="menu-list" id="${id}"><div class="menu-card">${items.map(([href, label]) => `<a href="${href}"${href === current + ".html" ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("")}</div></div></div>`;
+const mcpMenu = (current) => menu("mcp-menu", "MCP", MCP_MENU, current.startsWith("mcp"), current);
+// Opus in Word (the owner, 2026-12-30: "Say opus in Word"): the add-in for Microsoft Word that stands on its own, with
+// the same three pages as the MCP menu. "Opus in Word" is how the site speaks of it; its formal name, where one is
+// needed (the installer, the sign-in page), is Opus Juris Word. It is not the Full Suite's Word Add-in feature page
+// (word-add-in), so a Word page is told by its name, never by how the name begins.
+const WORD_NAME = "Opus in Word";
+const WORD_MENU = [
+  ["word.html", "Overview"],
+  ["word-setup.html", "Setup guide"],
+  ["word-tutorial.html", "Tutorial"],
+];
+const isWord = (current) => WORD_MENU.some(([href]) => href === current + ".html");
+const wordMenu = (current) => menu("word-menu", WORD_NAME, WORD_MENU, isWord(current), current);
+// What the Word pages ask the visitor to do. Sign-up and buying are not open to the public yet, so the button asks for
+// access by email and the note beside it says so. The day sign-up opens: WORD_CTA_HREF becomes
+// https://app.opusjuris.com/join/#word, WORD_CTA_LABEL the words for it (for example "Get started"), and
+// WORD_CTA_NOTE the line that belongs under the button then. Every Word page and the header's button on them read
+// these three; nothing else has to change for the button.
+const WORD_CTA_HREF = "mailto:info@opusjuris.com?subject=Opus%20in%20Word%20access";
+const WORD_CTA_LABEL = "Request access";
+const WORD_CTA_NOTE = 'Sign-up is not open yet. To ask for access, email <a href="mailto:info@opusjuris.com">info@opusjuris.com</a>.';
+// What the Word pages' close-ups need beyond the shared styles (word-closeups.css), placed with __WORD_CSS__ in the Word
+// pages only, so no other page changes when a Word close-up does.
+const WORD_CSS = fs.readFileSync(path.join(here, "word-closeups.css"), "utf8").trim();
+const wordFill = (html) => html.replace("__WORD_CSS__", () => WORD_CSS).replace(/__WORD_CTA_HREF__/g, () => esc(WORD_CTA_HREF)).replace(/__WORD_CTA_LABEL__/g, () => esc(WORD_CTA_LABEL)).replace(/__WORD_CTA_NOTE__/g, () => WORD_CTA_NOTE);
 // The header every page shares: the logo, the links, one button. On a phone the links fold behind the last button.
 const NAV_SCRIPT = `<script>(function(){var h=document.currentScript.parentNode,b=h.querySelector(".nav-toggle");function set(o){h.classList.toggle("nav-open",o);b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Close menu":"Open menu");}b.addEventListener("click",function(){set(!h.classList.contains("nav-open"));});document.addEventListener("click",function(e){if(!h.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&h.classList.contains("nav-open")){set(false);b.focus();}});})();</script>`;
 const header = (current) => {
   const isMcp = current.startsWith("mcp");
   const signin = isMcp ? '<a class="signin" href="https://app.opusjuris.com/member/">Member sign in</a>' : '<a class="signin" href="https://app.opusjuris.com">Sign in</a>';
-  const button = isMcp ? '<a class="btn" href="https://app.opusjuris.com/join/">Start free trial</a>' : '<a class="btn" href="demo.html">Request a demo</a>';
+  const button = isMcp ? '<a class="btn" href="https://app.opusjuris.com/join/">Start free trial</a>'
+    : isWord(current) ? `<a class="btn" href="${esc(WORD_CTA_HREF)}">${esc(WORD_CTA_LABEL)}</a>`
+    : '<a class="btn" href="demo.html">Request a demo</a>';
   return fill(`<header>
   <div class="nav">
     <a class="logo" href="index.html" aria-label="Opus Juris home">${LOGO_IMG}</a>
-    <nav class="nav-links" id="nav-links" aria-label="Main">${features(current)}${mcpMenu(current)}${MENU_SCRIPT}${signin}</nav>
+    <nav class="nav-links" id="nav-links" aria-label="Main">${features(current)}${mcpMenu(current)}${wordMenu(current)}${MENU_SCRIPT}${signin}</nav>
     ${button}
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 8.5h16M4 15.5h16"/><path class="x" d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
@@ -119,6 +147,7 @@ const picSize = (file) => {
 };
 const setupMissing = [];
 const setupPic = (s) => {
+  if (!s.file) return "";
   const name = [".png", ".jpg"].map((x) => s.file + x).find((n) => fs.existsSync(path.join(here, "img", n)));
   if (!name) {
     setupMissing.push(s.file + ": " + s.need);
@@ -162,6 +191,15 @@ const CONNECT_STEP = SETUP.apps.every((a) => LISTED[a.id]) ? "Find Opus Juris in
   : "Add Opus Juris to Claude or ChatGPT. The setup guide shows every step.";
 // The MCP tutorial (mcp-tutorial-page.html), served at /mcp-tutorial (the owner, 2026-12-12: the How to moved off the MCP page).
 const mcpTutorial = assemble("mcp-tutorial-page.html", "mcp-tutorial").replace("__SHARED_CSS__", () => sharedCss);
+// Opus in Word: the page (word-page.html, served at /word), the setup guide (word-setup.js through word-setup-page.html,
+// /word-setup) and the tutorial (word-tutorial-page.html, /word-tutorial).
+const wordPage = wordFill(assemble("word-page.html", "word").replace("__SHARED_CSS__", () => sharedCss));
+const WORD_SETUP = require("./word-setup.js");
+const wordSetupPage = wordFill(assemble("word-setup-page.html", "word-setup").replace("__SHARED_CSS__", () => sharedCss)
+  .replace("__STEPS__", () => WORD_SETUP.steps.map(setupStep).join("\n"))
+  .replace("__AFTER__", () => WORD_SETUP.after.map((a) => `      <li><strong>${esc(a[0])}</strong><span>${a[1]}</span></li>`).join("\n"))
+  .replace("__TROUBLES__", () => WORD_SETUP.troubles.map((t) => `      <details><summary>${esc(t[0])}</summary><p>${t[1]}</p></details>`).join("\n")));
+const wordTutorial = wordFill(assemble("word-tutorial-page.html", "word-tutorial").replace("__SHARED_CSS__", () => sharedCss));
 // The text pages: each file in legal/ is the content of one page built through doc-page.html.
 const docTemplate = assemble("doc-page.html", "").replace("__SHARED_CSS__", () => sharedCss);
 const docs = fs.readdirSync(path.join(here, "legal")).filter((f) => f.endsWith(".html")).map((f) => {
@@ -219,7 +257,7 @@ fs.writeFileSync(path.join(here, "dist", "page.embedded.html"), page);
 // Hosted pages link to clean addresses: GitHub Pages serves demo.html at /demo,
 // so the links say /demo, and the home page is /. The sources keep the file
 // names so the embedded preview copy, which has no server, still works.
-const CLEAN = { "index.html": "/", "demo.html": "/demo", "full-suite.html": "/full-suite", "mcp.html": "/mcp", "mcp-setup.html": "/mcp-setup", "mcp-tutorial.html": "/mcp-tutorial", "privacy.html": "/privacy", "terms.html": "/terms", "security.html": "/security", "accessibility.html": "/accessibility" };
+const CLEAN = { "index.html": "/", "demo.html": "/demo", "full-suite.html": "/full-suite", "mcp.html": "/mcp", "mcp-setup.html": "/mcp-setup", "mcp-tutorial.html": "/mcp-tutorial", "word.html": "/word", "word-setup.html": "/word-setup", "word-tutorial.html": "/word-tutorial", "privacy.html": "/privacy", "terms.html": "/terms", "security.html": "/security", "accessibility.html": "/accessibility" };
 for (const f of FEATURES) CLEAN[f.slug + ".html"] = "/" + f.slug;
 const cleanLinks = (html) => html.replace(/href="([a-z-]+\.html)(#[a-z-]+)?"/g, (m, f, h) => (CLEAN[f] ? 'href="' + CLEAN[f] + (h || "") + '"' : m));
 // Visit log (the owner, 2026-12-15): each hosted page reports itself to the
@@ -262,10 +300,14 @@ fs.writeFileSync(path.join(here, "dist", "demo.html"), demoDoc);
 fs.writeFileSync(path.join(here, "dist", "mcp.html"), wrap(mcp.replace("__CONNECT_STEP__", () => CONNECT_STEP), "Opus Juris MCP: legal research with checked citations, citation and quotation validation, and the law library, inside Claude and ChatGPT. $95 a month after a 7-day free trial."));
 fs.writeFileSync(path.join(here, "dist", "mcp-setup.html"), wrap(setupPage, "How to add Opus Juris to Claude or ChatGPT, step by step with pictures: add it, sign in with the email you joined with, and ask your first question."));
 fs.writeFileSync(path.join(here, "dist", "mcp-tutorial.html"), wrap(mcpTutorial, "How to use Opus Juris MCP in Claude and ChatGPT: research with checked citations, citation validation, reading authorities, and putting an authority in the chat."));
+fs.writeFileSync(path.join(here, "dist", "word.html"), wrap(wordPage, "Opus in Word: case validation and quotation checks, AI assisted drafting, the whole library of opinions, statutes and rules, and an AI review of your brief, in a pane inside Microsoft Word. No monthly fee: pay as you go, and share your tokens with your firm."));
+fs.writeFileSync(path.join(here, "dist", "word-setup.html"), wrap(wordSetupPage, "How to set up Opus in Word: run the installer, press Draft on the Home tab of Microsoft Word, and sign in with a code sent to your email."));
+fs.writeFileSync(path.join(here, "dist", "word-tutorial.html"), wrap(wordTutorial, "How to use Opus in Word: validate citations, check quotations, draft with the assistant, read opinions, statutes and rules, run the analysis and build the table of authorities, with what each step costs."));
 for (const doc of docs) fs.writeFileSync(path.join(here, "dist", doc.name), wrap(doc.html, doc.title + " for opusjuris.com, the website of " + ENTITY + "."));
 fs.writeFileSync(path.join(here, "dist", "full-suite.html"), wrap(suitePage, "The Opus Juris Full Suite: court drafting, legal research and citation validation, discovery and trial preparation, built around the case file."));
 for (const p of featurePages) fs.writeFileSync(path.join(here, "dist", p.name), wrap(p.html, p.description));
 console.log("built " + featurePages.map((p) => "dist/" + p.name).join(", "));
 console.log("built " + docs.map((d) => "dist/" + d.name).join(", "));
 console.log("setup guide: " + SETUP.apps.map((a) => a.name + (LISTED[a.id] ? " as listed" : " by address")).join(", ") + (setupMissing.length ? "; pictures still to take: " + new Set(setupMissing.map((m) => m.split(":")[0])).size : "; every picture is in"));
+console.log("built dist/word.html, dist/word-setup.html, dist/word-tutorial.html");
 console.log("built dist/index.html (" + Math.round(indexDoc.length / 1024) + " KB), dist/demo.html (" + Math.round(demoDoc.length / 1024) + " KB) and dist/page.embedded.html");

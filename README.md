@@ -70,3 +70,35 @@ invented as a statistic.
 The Opus Juris MCP menu: build.js MCP_MENU, beside the Full Suite link on every page. It links to the
 pages only: the MCP page (/mcp), the setup guide (/mcp-setup) and the tutorial (/mcp-tutorial). Page names only, no descriptions, and no links to parts
 of a page. The free trial (the Join page) is the button at the right of the header on the two MCP pages.
+
+## Opus in Word
+
+- The add-in for Microsoft Word that stands on its own (Windows): no monthly fee, pay as you go with tokens, and one pool of
+  tokens shared with the people the buyer chooses. The site calls it "Opus in Word" (the owner, 2026-12-30); its formal
+  name, where one is needed (the installer, the sign-in page), is Opus Juris Word. It is not the Full Suite feature page
+  Word Add-in (/word-add-in).
+- Pages: word-page.html (dist/word.html, /word), word-setup.js through word-setup-page.html (dist/word-setup.html,
+  /word-setup) and word-tutorial-page.html (dist/word-tutorial.html, /word-tutorial). The header menu is WORD_MENU in
+  build.js, beside the MCP menu on every page; the home page has a tile for it.
+- Sign-up and buying are not open yet, so no page has a Buy or Sign up button. The button and the line under it are three
+  settings in build.js: WORD_CTA_HREF, WORD_CTA_LABEL and WORD_CTA_NOTE. The day sign-up opens, WORD_CTA_HREF becomes
+  https://app.opusjuris.com/join/#word and the other two the words for it. Then also change step 1 of word-setup.js
+  ("You receive the installer after you sign up") to say where the installer is.
+- The prices and what is free are written out in word-page.html (the price card, the table, the questions) and in
+  word-tutorial-page.html (under each step and in the summary). Change both when a price changes.
+- The order of the overview is the owner's (2026-12-30). After the hero, four chapters: case validation with the quotation
+  check (one chapter, validation first, the citation style as a supporting point), AI assisted drafting, the whole library
+  of opinions, statutes and rules, and the analysis. Then the eight tools, the prices, the shared pool, setup, the
+  questions. The weight is on what each feature does, said plainly; the pictures are secondary. Do not promise that an
+  error cannot happen: validation says an authority is real, not that it supports the point.
+- No screenshots of the Word pane (the owner, 2026-12-30). The pages use close-ups drawn in code, as the rest of the site
+  does: vignettes.js WDESK, WCITES, WQUOTES, WASSIST, WOPINION and WRULE (and ANALYSIS, which the Full Suite also uses).
+  Their styles beyond the shared ones are word-closeups.css, which build.js puts in the Word pages only (`__WORD_CSS__`),
+  so a change to a Word close-up changes no other page. The document in them is made up (Sample Supply Co. v. Meridian
+  Example LLC). The authorities are public and cited as they are, and where the words of one are shown they are its own
+  words and nothing more: Ashcroft v. Iqbal, 556 U.S. 662, 678 (2009) and Fed. R. Civ. P. 8(a). Smith v. Jones, 999 F.3d
+  1234, is made up on purpose (not found), and "Celotex Corp. v. Carter" is a wrong name on purpose (the name does not
+  match the citation).
+- What the Word pages say the library holds is what the MCP page says (mcp-page.html, "A complete library behind every
+  answer."), in the same words: it is the same library. Change both together.
+- The setup guide is steps in words. A step in word-setup.js takes a picture the way setup.js does (file, alt, need).
