@@ -78,7 +78,7 @@ const wordMenu = (current) => menu("word-menu", WORD_MENU_LABEL, WORD_MENU, isWo
 // WORD_CTA_NOTE the line that belongs under the button then. Every Word page and the header's button on them read
 // these three; nothing else has to change for the button.
 const WORD_CTA_HREF = "mailto:info@opusjuris.com?subject=Opus%20in%20Word%20access";
-const WORD_CTA_LABEL = "Request access";
+const WORD_CTA_LABEL = "7-Day Trial";   // the owner, 2026-12-30: instead of "Request access"
 const WORD_CTA_NOTE = 'Sign-up is not open yet. To ask for access, email <a href="mailto:info@opusjuris.com">info@opusjuris.com</a>.';
 // What the Word pages' close-ups need beyond the shared styles (word-closeups.css), placed with __WORD_CSS__ in the Word
 // pages only, so no other page changes when a Word close-up does.
