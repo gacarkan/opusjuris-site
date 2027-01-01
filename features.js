@@ -1063,15 +1063,15 @@ module.exports = [
   {
     "slug": "case-management",
     "menu": "Case Management",
-    "blurb": "Start with the case number.",
-    "title": "Start with the case number.",
-    "lead": "Open a case to see what is due, who has the assignment and which papers are on the way.",
-    "description": "Case Management in Opus Juris. Open a case to see what is due, who has the assignment and which papers are on the way.",
+    "blurb": "One case. A day’s work.",
+    "title": "One case. A day’s work.",
+    "lead": "See the tasks due, record time on your timesheet and enter expenses against the same case.",
+    "description": "Case Management in Opus Juris. See the tasks due, record time on your timesheet and enter expenses against the same case.",
     "stage": "CASELIVE",
     "points": [
       [
-        "Start with the client.",
-        "Open a case, give it a reference and add the email addresses that belong with it. Organize related cases into groups your firm names."
+        "Give each case a reference.",
+        "Add the client and the email addresses that belong to the case. Organize related cases into case groups."
       ],
       [
         "Follow the work.",
@@ -1084,11 +1084,60 @@ module.exports = [
     ],
     "sections": [
       {
-        "title": "What needs a reply?",
-        "text": "Open the case calendar, search filed email or check the task notes before you call the client back.",
+        "title": "From the timesheet to the invoice.",
+        "text": "Record the date, time and work done. Attach a receipt to an expense. The billing team can review both entries on the case before preparing an invoice.",
         "links": [
           [
-            "Case communications",
+            "Billing and payments",
+            "billing"
+          ],
+          [
+            "Reports",
+            "reports"
+          ]
+        ]
+      }
+    ],
+    "details": [
+      [
+        "Case access.",
+        "The firm decides which cases each person can open. A task assignment does not change those permissions."
+      ],
+      [
+        "Timesheet review.",
+        "Each person can check their own entries. A Timesheet Admin can approve entries and adjust the hours to bill while keeping the time originally recorded."
+      ]
+    ]
+  },
+  {
+    "slug": "groups",
+    "menu": "Groups",
+    "blurb": "Who’s handling this case?",
+    "title": "Who’s handling this case?",
+    "lead": "Bring attorneys and staff together in a group, choose a leader and assign work to the people handling the case.",
+    "description": "Groups in Opus Juris. Bring attorneys and staff together in a group, choose a leader and assign work to the people handling the case.",
+    "stage": "GROUPS",
+    "points": [
+      [
+        "Join more than one group.",
+        "An attorney can lead the trial group, work with discovery and join a separate group for appeals. Firm administrators appoint group leaders."
+      ],
+      [
+        "Assign one shared task.",
+        "Give the group a task, set the priority and choose a due date. Everyone assigned sees the same task and its notes."
+      ],
+      [
+        "Follow up by person.",
+        "Leaders can switch between the groups they lead, filter by member and update assignments, priorities and deadlines."
+      ]
+    ],
+    "sections": [
+      {
+        "title": "A conversation for the group.",
+        "text": "Ask the trial group who is available for a hearing. For a question about the client’s papers, open the case chat so only people with case access can join.",
+        "links": [
+          [
+            "Case chat",
             "case-communications"
           ],
           [
@@ -1100,98 +1149,49 @@ module.exports = [
     ],
     "details": [
       [
-        "Case access.",
-        "The firm decides which cases each person can open. A task assignment does not change those permissions."
+        "Membership and access.",
+        "Assigning work to a group does not grant case access. Resolve missing permissions before assigning a case task to everyone."
       ],
       [
-        "Time and expenses.",
-        "Enter work and costs against the case so billing can review both together."
-      ]
-    ]
-  },
-  {
-    "slug": "opus-juris-mini",
-    "menu": "Opus Juris Mini",
-    "blurb": "One shortcut to the file you need.",
-    "title": "One shortcut to the file you need.",
-    "lead": "Keep the case list, daily tasks, conversations and files in a compact Windows app.",
-    "description": "Opus Juris Mini in Opus Juris. Keep the case list, daily tasks, conversations and files in a compact Windows app.",
-    "stage": "MINIFIND",
-    "points": [
-      [
-        "Search from your keyboard.",
-        "Press Ctrl+Shift+J, type the five characters of the case reference and add a date or part of a file name. Choose your own shortcut in Settings."
-      ],
-      [
-        "Read and mark up a PDF.",
-        "Open a result in the built-in viewer, move a page or place a signature and date. Save a separate copy when you need the original."
-      ],
-      [
-        "Pick up where you left off.",
-        "Close Mini to the system tray. Bring it back from the tray or open a chat notification to reply without leaving your document."
-      ]
-    ],
-    "sections": [
-      {
-        "title": "A morning in Mini.",
-        "text": "Check the calendar, review the tasks due today and look over suggested time before saving a timesheet entry.",
-        "links": [
-          [
-            "Case Management",
-            "case-management"
-          ],
-          [
-            "PDF Tools",
-            "pdf-tools"
-          ]
-        ]
-      }
-    ],
-    "details": [
-      [
-        "Quick entries.",
-        "Start a task, time entry or expense from the search box. Review the form before you save it."
-      ],
-      [
-        "Firm access.",
-        "Members sign in with their firm account. A Viewer can use Cases and Case Explorer for the cases the firm has shared."
+        "Time by group.",
+        "With reporting access, filter timesheets by group or person and see the work behind the total hours."
       ]
     ]
   },
   {
     "slug": "case-communications",
-    "menu": "Case communications",
-    "blurb": "Find the email that set the date.",
-    "title": "Find the email that set the date.",
-    "lead": "Search filed messages and calendar events from the same case where you read the papers.",
-    "description": "Case communications in Opus Juris. Search filed messages and calendar events from the same case where you read the papers.",
-    "stage": "CASEMAIL",
+    "menu": "Chat, email and calendar",
+    "blurb": "Keep the conversation with the case.",
+    "title": "Keep the conversation with the case.",
+    "lead": "Mention a colleague, share a file in the case chat and find the email that set the hearing date.",
+    "description": "Chat, email and calendar in Opus Juris. Mention a colleague, share a file in the case chat and find the email that set the hearing date.",
+    "stage": "CASECHAT",
     "points": [
       [
-        "File the right email.",
-        "Opus checks the case reference and the parties’ email addresses. When the match is unclear, review it before the message goes into a case."
+        "Open a case chat.",
+        "Only people with access to the case can join its conversation. Mention someone with @ to get their attention."
       ],
       [
-        "Find a hearing.",
-        "Start a calendar entry with the five-character case reference. The event appears on the case calendar, where you can search the title, place and notes."
+        "Tag the document.",
+        "Type @ followed by the case reference and a space. Narrow the list by date or description, then choose the file to share."
       ],
       [
-        "Ask a colleague.",
-        "In Mini, mention a person or tag a file in chat. Keep conversations with the case or the group working on it."
+        "Talk to a group.",
+        "Ask the group about an assignment, or use a direct message for a quick question. A notification opens the conversation."
       ]
     ],
     "sections": [
       {
-        "title": "Which attachment did they send?",
-        "text": "Search for a word from the email, check who sent it and open the filed copy alongside the case documents.",
+        "title": "Which email set the date?",
+        "text": "Search filed email and calendar events in Case Explorer. Start an event title with the five-character case reference to link it to the case calendar.",
         "links": [
           [
             "Case Explorer",
             "case-explorer"
           ],
           [
-            "Opus Juris Mini",
-            "opus-juris-mini"
+            "Groups",
+            "groups"
           ]
         ]
       }
@@ -1202,8 +1202,8 @@ module.exports = [
         "Choose a color for each calendar and switch calendars on or off. Use the day list or look across the week."
       ],
       [
-        "Case conversations.",
-        "Only people with access to the case can open its chat. Filing a message does not give anyone access to the mailbox."
+        "Email filing.",
+        "Opus checks the case reference and the parties’ email addresses. Review unclear matches before filing. Case access does not give anyone access to the mailbox."
       ]
     ]
   },
@@ -1239,7 +1239,7 @@ module.exports = [
             "case-management"
           ],
           [
-            "Case communications",
+            "Case chat",
             "case-communications"
           ]
         ]
@@ -1261,8 +1261,8 @@ module.exports = [
     "menu": "PDF Tools",
     "blurb": "Put the record in order.",
     "title": "Put the record in order.",
-    "lead": "Rearrange a production, make scans searchable and stamp the pages in Mini.",
-    "description": "PDF Tools in Opus Juris. Rearrange a production, make scans searchable and stamp the pages in Mini.",
+    "lead": "Rearrange a production, make scans searchable and stamp the pages before sharing a copy.",
+    "description": "PDF Tools in Opus Juris. Rearrange a production, make scans searchable and stamp the pages before sharing a copy.",
     "stage": "PAGEORDER",
     "points": [
       [
@@ -1288,8 +1288,8 @@ module.exports = [
             "electronic-signatures"
           ],
           [
-            "Opus Juris Mini",
-            "opus-juris-mini"
+            "Case Explorer",
+            "case-explorer"
           ]
         ]
       }
@@ -1297,7 +1297,7 @@ module.exports = [
     "details": [
       [
         "From Case Explorer.",
-        "Open a PDF directly in the viewer from the case file list or from Mini’s floating search."
+        "Open a PDF directly in the viewer from the case file list or the floating search results."
       ],
       [
         "Save a copy.",
@@ -1377,6 +1377,10 @@ module.exports = [
       ]
     ],
     "sections": [
+      {
+        "title": "Coming soon to invoices.",
+        "text": "Clients will be able to pay your firm directly from the invoice you send them."
+      },
       {
         "title": "When is a flat fee earned?",
         "text": "Choose a date or wait for confirmation that the work is complete. Save standard arrangements as templates for the next engagement.",
@@ -1516,7 +1520,7 @@ module.exports = [
       ],
       [
         "Connect a mailbox.",
-        "Mini checks new inbox and sent messages while it runs. Review uncertain matches and search for older messages to file by hand."
+        "Opus checks new inbox and sent messages while it runs. Review uncertain matches and search for older messages to file by hand."
       ],
       [
         "Connect the books.",
@@ -1529,7 +1533,7 @@ module.exports = [
         "text": "Create an API token in the portal, choose which records it can read or change, and update its permissions or revoke it when needed.",
         "links": [
           [
-            "Case communications",
+            "Chat, email and calendar",
             "case-communications"
           ],
           [

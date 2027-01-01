@@ -37,7 +37,7 @@ const MENU_SCRIPT = `<script>(function(){var ms=[].slice.call(document.currentSc
 // chapters (the owner, 2026-12-29: fifteen links in one menu is not a normal convention). The link is lit on that page
 // and on every feature page.
 const SUITE_GROUPS = [
-  ["Case management", ["case-management", "opus-juris-mini", "case-communications", "workflows"]],
+  ["Case management", ["case-management", "groups", "case-communications", "workflows"]],
   ["Documents and signatures", ["pdf-tools", "electronic-signatures"]],
   ["Accounting and integrations", ["billing", "trust-accounting", "reports", "integrations"]],
   ["Drafting", ["ai-assisted-drafting", "smart-drafting", "precision-drafting", "collaborative-drafting", "word-add-in"]],
@@ -309,7 +309,7 @@ fs.writeFileSync(path.join(here, "dist", "word.html"), wrap(wordPage, "Opus in W
 fs.writeFileSync(path.join(here, "dist", "word-setup.html"), wrap(wordSetupPage, "How to set up Opus in Word: run the installer, press Draft on the Home tab of Microsoft Word, and sign in with a code sent to your email."));
 fs.writeFileSync(path.join(here, "dist", "word-tutorial.html"), wrap(wordTutorial, "How to use Opus in Word: validate citations, check quotations, draft with the assistant, read opinions, statutes and rules, run the analysis and build the table of authorities, with what each step costs."));
 for (const doc of docs) fs.writeFileSync(path.join(here, "dist", doc.name), wrap(doc.html, doc.title + " for opusjuris.com, the website of " + ENTITY + "."));
-fs.writeFileSync(path.join(here, "dist", "full-suite.html"), wrap(suitePage, "Explore the Opus Juris Full Suite, from case management and Mini to drafting, research, discovery, trial, PDF tools, signatures, accounting and reports."));
+fs.writeFileSync(path.join(here, "dist", "full-suite.html"), wrap(suitePage, "Explore the Opus Juris Full Suite, from drafting, research and discovery to PDF tools, signatures, group tasks, case chat, timesheets, trust accounting and reports."));
 for (const p of featurePages) fs.writeFileSync(path.join(here, "dist", p.name), wrap(p.html, p.description));
 console.log("built " + featurePages.map((p) => "dist/" + p.name).join(", "));
 console.log("built " + docs.map((d) => "dist/" + d.name).join(", "));

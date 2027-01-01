@@ -80,18 +80,17 @@ const miniPage = (num, title) => `<div><div class="sheet"><b>${title}</b><div></
 const aging = [["Current", 650], ["1 to 30 days", 1250], ["31 to 60 days", 950], ["61 to 90 days", 250]];
 
 Object.assign(module.exports, {
-  CASELIVE: panel("Harbor Point v. Meridian", ref, "Case 01482, Harbor Point v. Meridian. Two tasks and a subpoena.",
-    entry("File witness list", "Morgan Lee · Due Feb 11", "In Review") +
-    entry("Prepare exhibit list", "Trial group · Due Feb 15", "Working on it") +
-    entry("Subpoena for records", "Meridian Fabrication Corp.", "Delivered")),
-  MINIFIND: panel("File search", "Ctrl+Shift+J", "Mini file search for a delivery receipt in case 01482",
-    `<div class="find"><b>${ref}</b> delivery<i></i></div>` +
-    entry("Delivery receipt", "Mar 3, 2025", "PDF") +
-    entry("Proof of delivery", "Mar 5, 2025", "PDF")),
-  CASEMAIL: panel("Harbor Point", ref, "Search results in Case Explorer for messages about the conference",
-    '<div class="strip"><span>Files</span><strong>Emails</strong><span>Calendar</span></div>' +
-    entry("Pretrial conference", "Thomas Reyes · Feb 10", "9:30 am") +
-    entry("Re: Pretrial conference", "Morgan Lee · Feb 10", "10:05 am")),
+  CASELIVE: panel("Harbor Point v. Meridian", ref, "Case 01482 with an assigned task, a timesheet entry and a delivery expense",
+    entry("File witness list", "Task · Morgan Lee · Due Feb 11", "In Review") +
+    entry("Review witness testimony", "Timesheet · Morgan Lee · Feb 8", "1.5 hrs") +
+    entry("Delivery", "Expense · Feb 8", "$50.00")),
+  GROUPS: panel("Trial group", "3 members", "The trial group with Morgan Lee as leader and two other members",
+    entry("Morgan Lee", "Trial and Discovery groups", "Leader") +
+    entry("Jordan Ellis", "Trial group", "Member") +
+    entry("Taylor Bell", "Trial and Appeals groups", "Member")),
+  CASECHAT: panel("Case chat", ref, "In the Harbor Point case chat Morgan asks Jordan to check the signed receipt, and Jordan tags the file",
+    '<div class="message"><small>Morgan Lee · 9:30 am</small><strong>@Jordan</strong> Do we have the signed receipt?</div>' +
+    '<div class="message"><small>Jordan Ellis · 9:32 am</small>Yes, here’s the scan.<br><strong>Delivery receipt.pdf</strong></div>'),
   GROUPTASK: panel("Group tasks", "Trial group", "Trial group tasks assigned to individual members",
     entry("Review deposition", "Jordan Ellis · Feb 8", "Done") +
     entry("File witness list", "Morgan Lee · Feb 11", "In Review") +
