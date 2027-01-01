@@ -37,7 +37,7 @@ const MENU_SCRIPT = `<script>(function(){var ms=[].slice.call(document.currentSc
 // chapters (the owner, 2026-12-29: fifteen links in one menu is not a normal convention). The link is lit on that page
 // and on every feature page.
 const SUITE_GROUPS = [
-  ["Case management", ["case-management", "groups", "case-communications", "workflows"]],
+  ["Case management", ["case-management", "collaboration", "case-communications", "workflows"]],
   ["Documents and signatures", ["pdf-tools", "electronic-signatures"]],
   ["Accounting and integrations", ["billing", "trust-accounting", "reports", "integrations"]],
   ["Drafting", ["ai-assisted-drafting", "smart-drafting", "precision-drafting", "collaborative-drafting", "word-add-in"]],

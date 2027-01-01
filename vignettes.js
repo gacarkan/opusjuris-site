@@ -84,13 +84,14 @@ Object.assign(module.exports, {
     entry("File witness list", "Task · Morgan Lee · Due Feb 11", "In Review") +
     entry("Review witness testimony", "Timesheet · Morgan Lee · Feb 8", "1.5 hrs") +
     entry("Delivery", "Expense · Feb 8", "$50.00")),
-  GROUPS: panel("Trial group", "3 members", "The trial group with Morgan Lee as leader and two other members",
-    entry("Morgan Lee", "Trial and Discovery groups", "Leader") +
-    entry("Jordan Ellis", "Trial group", "Member") +
-    entry("Taylor Bell", "Trial and Appeals groups", "Member")),
-  CASECHAT: panel("Case chat", ref, "In the Harbor Point case chat Morgan asks Jordan to check the signed receipt, and Jordan tags the file",
-    '<div class="message"><small>Morgan Lee · 9:30 am</small><strong>@Jordan</strong> Do we have the signed receipt?</div>' +
-    '<div class="message"><small>Jordan Ellis · 9:32 am</small>Yes, here’s the scan.<br><strong>Delivery receipt.pdf</strong></div>'),
+  COLLABORATION: panel("Trial group", "3 members", "Trial group leader Morgan Lee asks Jordan to cover a hearing. Jordan confirms in the group chat.",
+    entry("Morgan Lee", "Jordan Ellis and Taylor Bell", "Leader") +
+    '<div class="message"><small>Morgan Lee · 9:30 am</small><strong>@Jordan</strong> Can you cover the pretrial conference?</div>' +
+    '<div class="message"><small>Jordan Ellis · 9:32 am</small>Yes, I’ll be there.</div>'),
+  CASEMAIL: panel("Harbor Point", ref, "Two filed emails about the pretrial conference and its case calendar entry",
+    entry("Pretrial conference", "Email · Thomas Reyes · Feb 10", "9:30 am") +
+    entry("Re: Pretrial conference", "Email · Morgan Lee · Feb 10", "10:05 am") +
+    entry("01482 Pretrial conference", "Calendar · Feb 22 · Room 570", "11:00 am")),
   GROUPTASK: panel("Group tasks", "Trial group", "Trial group tasks assigned to individual members",
     entry("Review deposition", "Jordan Ellis · Feb 8", "Done") +
     entry("File witness list", "Morgan Lee · Feb 11", "In Review") +
@@ -108,7 +109,6 @@ Object.assign(module.exports, {
     entry("Balance", "Feb 28", "$4,350")),
   AGECHART: panel("Receivables", "$3,100", "Receivables by age in the sample firm, with 1,250 dollars overdue by up to 30 days",
     `<div class="age">${aging.map(([period, amount]) => `<span>${period}</span><div><i style="width:${amount/12.5}%"></i></div><b>$${amount.toLocaleString("en-US")}</b>`).join("")}</div>`),
-  CONNECTORS: panel("API token", "Intranet", "The intranet token has read access for cases, timesheets and expenses",
-    tokenRow("Cases", "Read") + tokenRow("Timesheets", "Read") + tokenRow("Expenses", "Read")),
+  CONNECTORS: panel("QuickBooks Online", "Connected", "Harbor Point is linked to a customer and a trust account, and invoice 1042 has posted",
+    tokenRow("Harbor Point Supply LLC", "Linked") + tokenRow("Trust account · 01482", "Linked") + tokenRow("Invoice 1042", "Posted")),
 });
-

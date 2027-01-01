@@ -1110,47 +1110,57 @@ module.exports = [
     ]
   },
   {
-    "slug": "groups",
-    "menu": "Groups",
-    "blurb": "Who’s handling this case?",
-    "title": "Who’s handling this case?",
-    "lead": "Bring attorneys and staff together in a group, choose a leader and assign work to the people handling the case.",
-    "description": "Groups in Opus Juris. Bring attorneys and staff together in a group, choose a leader and assign work to the people handling the case.",
-    "stage": "GROUPS",
+    "slug": "collaboration",
+    "menu": "Collaboration",
+    "blurb": "Bring the case team together.",
+    "title": "Bring the case team together.",
+    "lead": "Message a colleague, ask the group or open a chat for everyone with access to the case.",
+    "description": "Collaboration in Opus Juris. Message a colleague, ask the group or open a chat for everyone with access to the case.",
+    "stage": "COLLABORATION",
     "points": [
       [
-        "Join more than one group.",
-        "An attorney can lead the trial group, work with discovery and join a separate group for appeals. Firm administrators appoint group leaders."
+        "One to one.",
+        "Send a direct message to the attorney handling a hearing. They can open the notification to reply from a floating chat window."
       ],
       [
-        "Assign one shared task.",
-        "Give the group a task, set the priority and choose a due date. Everyone assigned sees the same task and its notes."
+        "Group chat.",
+        "Ask the trial group who can cover a conference. Mention @Jordan to bring a specific colleague into the exchange."
       ],
       [
-        "Follow up by person.",
-        "Leaders can switch between the groups they lead, filter by member and update assignments, priorities and deadlines."
+        "Case chat.",
+        "Discuss the witness list with the people working on the case. Only members with access to that case can open its chat."
       ]
     ],
     "sections": [
       {
-        "title": "A conversation for the group.",
-        "text": "Ask the trial group who is available for a hearing. For a question about the client’s papers, open the case chat so only people with case access can join.",
+        "title": "Tag the file you mean.",
+        "text": "In chat, type @01482 followed by a space. Enter “receipt” or the date, then choose the delivery receipt from the matching case files.",
         "links": [
           [
-            "Case chat",
-            "case-communications"
-          ],
+            "Case Explorer",
+            "case-explorer"
+          ]
+        ]
+      },
+      {
+        "title": "Who leads the trial group?",
+        "text": "A firm administrator appoints the group leader. A person can belong to several groups and lead more than one. Leaders switch groups to review tasks, change assignments and adjust deadlines.",
+        "links": [
           [
             "Workflows",
             "workflows"
+          ],
+          [
+            "Case Management",
+            "case-management"
           ]
         ]
       }
     ],
     "details": [
       [
-        "Membership and access.",
-        "Assigning work to a group does not grant case access. Resolve missing permissions before assigning a case task to everyone."
+        "Membership and case access.",
+        "Assigning a task to a group does not give anyone access to the case. Check each member’s permissions before assigning the work."
       ],
       [
         "Time by group.",
@@ -1160,38 +1170,38 @@ module.exports = [
   },
   {
     "slug": "case-communications",
-    "menu": "Chat, email and calendar",
-    "blurb": "Keep the conversation with the case.",
-    "title": "Keep the conversation with the case.",
-    "lead": "Mention a colleague, share a file in the case chat and find the email that set the hearing date.",
-    "description": "Chat, email and calendar in Opus Juris. Mention a colleague, share a file in the case chat and find the email that set the hearing date.",
-    "stage": "CASECHAT",
+    "menu": "Case email and calendar",
+    "blurb": "Find the email that set the date.",
+    "title": "Find the email that set the date.",
+    "lead": "Search the correspondence and calendar events that belong to the case, right beside its documents.",
+    "description": "Case email and calendar in Opus Juris. Search the correspondence and calendar events that belong to the case, right beside its documents.",
+    "stage": "CASEMAIL",
     "points": [
       [
-        "Open a case chat.",
-        "Only people with access to the case can join its conversation. Mention someone with @ to get their attention."
+        "File the message.",
+        "Opus checks the case reference and the parties’ email addresses. Review uncertain matches before filing."
       ],
       [
-        "Tag the document.",
-        "Type @ followed by the case reference and a space. Narrow the list by date or description, then choose the file to share."
+        "Find the reply.",
+        "Search the case emails for a word from the conversation. Check the sender and date, then open the filed message."
       ],
       [
-        "Talk to a group.",
-        "Ask the group about an assignment, or use a direct message for a quick question. A notification opens the conversation."
+        "Link the hearing.",
+        "Start the event title with the five-character case reference. Search the case calendar by title, location or notes."
       ]
     ],
     "sections": [
       {
-        "title": "Which email set the date?",
-        "text": "Search filed email and calendar events in Case Explorer. Start an event title with the five-character case reference to link it to the case calendar.",
+        "title": "A conference on case 01482.",
+        "text": "Title the event “01482 Pretrial conference” to see it on the Harbor Point case calendar. Open the case chat to ask who can attend.",
         "links": [
+          [
+            "Collaboration",
+            "collaboration"
+          ],
           [
             "Case Explorer",
             "case-explorer"
-          ],
-          [
-            "Groups",
-            "groups"
           ]
         ]
       }
@@ -1202,8 +1212,8 @@ module.exports = [
         "Choose a color for each calendar and switch calendars on or off. Use the day list or look across the week."
       ],
       [
-        "Email filing.",
-        "Opus checks the case reference and the parties’ email addresses. Review unclear matches before filing. Case access does not give anyone access to the mailbox."
+        "Separate permissions.",
+        "Filing an email does not open the mailbox to other people. Calendar access requires the firm’s calendar permission."
       ]
     ]
   },
@@ -1239,8 +1249,8 @@ module.exports = [
             "case-management"
           ],
           [
-            "Case chat",
-            "case-communications"
+            "Collaboration",
+            "collaboration"
           ]
         ]
       }
@@ -1510,40 +1520,54 @@ module.exports = [
     "menu": "Integrations",
     "blurb": "Connect the systems you use.",
     "title": "Connect the systems you use.",
-    "lead": "Bring calendars, case email and accounting into the firm’s daily work, and give internal tools access through the API.",
-    "description": "Integrations in Opus Juris. Bring calendars, case email and accounting into the firm’s daily work, and give internal tools access through the API.",
+    "lead": "Connect QuickBooks Online to your firm, link client and case ledgers, and post finalized invoices.",
+    "description": "Integrations in Opus Juris. Connect QuickBooks Online to your firm, link client and case ledgers, and post finalized invoices.",
     "stage": "CONNECTORS",
     "points": [
       [
-        "Connect calendars.",
-        "Show several shared calendars together. Select a writable calendar to add or change events, or subscribe to a read-only feed."
+        "Connect the company.",
+        "A firm administrator opens Settings → Firm → Accounting Settings → QuickBooks to connect the company. Connecting it does not grant billing permissions."
       ],
       [
-        "Connect a mailbox.",
-        "Opus checks new inbox and sent messages while it runs. Review uncertain matches and search for older messages to file by hand."
+        "Post finalized invoices.",
+        "Map the case to a customer and the firm’s services to a service item. With these links in place, finalized invoices post to QuickBooks automatically."
       ],
       [
-        "Connect the books.",
-        "A firm administrator connects the accounting company. With billing access, link cases to customers and post finalized invoices to the linked company."
+        "Link trust ledgers.",
+        "Choose an existing QuickBooks account or create a new one for a client or a single case. Trust Admins can also record deposits and disbursements without QuickBooks."
       ]
     ],
     "sections": [
       {
-        "title": "Give the intranet its own access.",
-        "text": "Create an API token in the portal, choose which records it can read or change, and update its permissions or revoke it when needed.",
+        "title": "One client, two cases.",
+        "text": "Use a single client trust ledger for both cases, or link a separate account for one case. A ledger entry records the transaction. The firm moves the funds through its bank.",
         "links": [
           [
-            "Chat, email and calendar",
-            "case-communications"
+            "Trust Accounting",
+            "trust-accounting"
           ],
           [
             "Billing and payments",
             "billing"
           ]
         ]
+      },
+      {
+        "title": "Give the intranet its own access.",
+        "text": "Create an API token in the portal, choose which records it can read or change, and update its permissions or revoke it when needed.",
+        "links": [
+          [
+            "Case email and calendar",
+            "case-communications"
+          ]
+        ]
       }
     ],
     "details": [
+      [
+        "Mailboxes.",
+        "Check new inbox and sent messages for a case match. Review uncertain matches and search older messages to file by hand."
+      ],
       [
         "Calendar options.",
         "Connect through a calendar API or CalDAV, or add an iCalendar feed for viewing only."
