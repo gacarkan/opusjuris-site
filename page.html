@@ -1,4 +1,4 @@
-<title>Opus Juris</title>
+<title>AI Native Software for Litigation Firms | Opus Juris</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
 <style>
 /* Colors are the app's own: white surfaces on a slate ground, slate text,
@@ -251,15 +251,50 @@ footer nav { display: flex; gap: 6px 20px; flex-wrap: wrap; }
 footer a { text-decoration: none; color: inherit; font-weight: 500; }
 footer a:hover { color: var(--accent); }
 
+
+/* The same example case, from the daily list to the accounts. */
+.hero.home h1 { max-width: 20ch; text-wrap: balance; }
+.hero.home p { max-width: 48ch; }
+.suite-index { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px clamp(14px, 2.5vw, 36px); padding: 20px 0; border-block: 1px solid var(--rule); }
+.suite-index a { font-size: 1rem; color: var(--accent); font-weight: 600; text-decoration: none; }
+.suite-index a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.v.practice { min-width: 0; width: 100%; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.v.practice .cap { flex-wrap: wrap; gap: 6px 14px; }
+.v.practice .row em { color: var(--b); flex-shrink: 0; }
+.v.practice .row { align-items: center; }
+.v.practice .message { max-width: 94%; width: fit-content; padding: 10px 14px; border-radius: 12px 12px 12px 2px; background: #f1f5f9; font-size: 0.95rem; }
+.v.practice .message strong { color: var(--b); font-weight: 600; }
+.v.practice .message small { color: var(--j); display: block; margin-bottom: 4px; }
+.v.practice .message + .message { background: #eff6ff; margin: 12px 0 0 auto; border-radius: 12px 12px 2px; }
+.v.practice .sign-paper { padding: 1.25em 0; border-top: 1px solid var(--l); font-family: Georgia, serif; }
+.v.practice .sign-paper div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 12px; }
+.v.practice .sign-paper i { flex: 1 0 auto; border-bottom: 1px solid var(--j); color: #153983; font: italic 1.7em/1.3 "Segoe Script", "Snell Roundhand", cursive; }
+.v.practice .sheets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; color: var(--j); background: #f1f5f9; border-radius: 12px; padding: 18px 10px 10px; font-size: 0.84rem; }
+.v.practice .sheet { position: relative; margin: 0 auto 10px; padding: 14% 8%; aspect-ratio: 8.5 / 11; background: white; max-width: 152px; color: var(--i); font: 0.85em Georgia, serif; box-shadow: 0 2px 6px #182b461a; }
+.v.practice .sheet div { margin-top: 12%; height: 20%; background: repeating-linear-gradient(#cbd5e1 0 1px, transparent 1px 5px); }
+.v.practice .sheet small { position: absolute; bottom: 3%; right: 6%; font-size: 0.74em; }
+.v.practice .sheets > div:nth-child(2) .sheet { outline: 2px solid var(--b); }
+.v.practice .age { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px 12px; border-top: 1px solid var(--l); padding: 20px 0; font-size: 0.9em; }
+.v.practice .age div { background: #eff6ff; }
+.v.practice .age i { display: block; height: 16px; background: var(--b); }
+.v.practice .age b { font-weight: 600; text-align: right; }
+@media (max-width: 420px), (min-width: 821px) and (max-width: 985px) {
+  .v.practice .sheets { gap: 6px; font-size: 0.68rem; }
+  .v.practice .sheet { min-height: 82px; width: 100%; }
+  .v.practice .sheets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v.practice .row em { font-size: 0.85rem; }
+}
+
+
 </style>
 
 __HEADER__
 
 <main>
   <div class="page">
-    <div class="hero">
-      <h1>Lawyer Controlled, AI Assisted.</h1>
-      <p>Court papers drafted from the case file, with every citation checked before you file.</p>
+    <div class="hero home">
+      <h1>AI Native Software for Litigation Firms</h1>
+      <p>Draft from the case file, check citations and manage the work from the first assignment to the final invoice.</p>
       <div class="ctas"><a class="btn" href="demo.html">Request a demo</a><a class="go-on" href="full-suite.html">See the Full Suite</a></div>
     </div>
     <div class="stage">__V_DESK__</div>
@@ -281,7 +316,7 @@ __HEADER__
       <h2 id="two-title">Three ways to work with Opus Juris.</h2>
     </div>
     <div class="tiles">
-      <a class="tile" href="full-suite.html"><div class="t"><span class="k">Full Suite</span><h3>For the whole firm, on every case.</h3><p>Drafting, research, discovery and trial, around one case file.</p><span class="more-to">Explore the Full Suite</span></div><div class="pic">__V_FILES__</div></a>
+      <a class="tile" href="full-suite.html"><div class="t"><span class="k">Full Suite</span><h3>For the whole firm, on every case.</h3><p>Draft, research and prepare for trial. Keep group tasks, chat, timesheets and billing with the case.</p><span class="more-to">Explore the Full Suite</span></div><div class="pic">__V_FILES__</div></a>
       <a class="tile blue" href="mcp.html"><div class="t"><span class="k">Opus Juris MCP</span><h3>For the assistant you already use.</h3><p>Legal research and citation checks inside Claude and ChatGPT.</p><span class="more-to">Explore Opus Juris MCP</span></div><div class="pic">__V_CHAT__</div></a>
       <a class="tile w12 wide-row" href="word.html"><div class="t"><span class="k">Opus in Word</span><h3>For the brief you have open in Word.</h3><p>Case validation and quotation checks, AI assisted drafting and the whole law library, in a pane beside your document. Try it free for 7 days. No monthly fee.</p><span class="more-to">Explore Opus in Word</span></div><div class="pic">__V_WORD__</div></a>
     </div>
