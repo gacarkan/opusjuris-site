@@ -69,3 +69,47 @@ module.exports = {
   TRIAL: v("card trial", "The Trial Toolkit: the trial date, the pretrial conference and the courtroom of one case",
     `<div class="cap"><b>Harbor Point Trial</b></div><dl><div><dt>Pretrial conference</dt><dd>02/22/2027</dd></div><div><dt>Final pretrial order due</dt><dd>03/01/2027</dd></div><div><dt>Trial start</dt><dd>03/16/2027</dd></div><div><dt>Courtroom</dt><dd>Part 41, Room 570</dd></div></dl>`),
 };
+
+// The firm pages follow the same example case from filing to payment.
+const heading = (title, status) => `<div class="cap"><b>${title}</b><span>${status}</span></div>`;
+const entry = (name, note, status = "") => `<div class="row"><span><b>${name}</b><small>${note}</small></span>${status ? `<em>${status}</em>` : ""}</div>`;
+const panel = (title, status, label, body) => v("card practice", label, heading(title, status) + body);
+const ref = "01482";
+const tokenRow = (name, scope) => `<div class="row">${ok}<span><b>${name}</b></span><em>${scope}</em></div>`;
+const miniPage = (num, title) => `<div><div class="sheet"><b>${title}</b><div></div><div></div><small>HP00${num}</small></div>${num}</div>`;
+const aging = [["Current", 650], ["1 to 30 days", 1250], ["31 to 60 days", 950], ["61 to 90 days", 250]];
+
+Object.assign(module.exports, {
+  CASELIVE: panel("Harbor Point v. Meridian", ref, "Case 01482, Harbor Point v. Meridian. Two tasks and a subpoena.",
+    entry("File witness list", "Morgan Lee · Due Feb 11", "In Review") +
+    entry("Prepare exhibit list", "Trial group · Due Feb 15", "Working on it") +
+    entry("Subpoena for records", "Meridian Fabrication Corp.", "Delivered")),
+  MINIFIND: panel("File search", "Ctrl+Shift+J", "Mini file search for a delivery receipt in case 01482",
+    `<div class="find"><b>${ref}</b> delivery<i></i></div>` +
+    entry("Delivery receipt", "Mar 3, 2025", "PDF") +
+    entry("Proof of delivery", "Mar 5, 2025", "PDF")),
+  CASEMAIL: panel("Harbor Point", ref, "Search results in Case Explorer for messages about the conference",
+    '<div class="strip"><span>Files</span><strong>Emails</strong><span>Calendar</span></div>' +
+    entry("Pretrial conference", "Thomas Reyes · Feb 10", "9:30 am") +
+    entry("Re: Pretrial conference", "Morgan Lee · Feb 10", "10:05 am")),
+  GROUPTASK: panel("Group tasks", "Trial group", "Trial group tasks assigned to individual members",
+    entry("Review deposition", "Jordan Ellis · Feb 8", "Done") +
+    entry("File witness list", "Morgan Lee · Feb 11", "In Review") +
+    entry("Confirm witnesses", "Jordan Ellis · Feb 12", "Not Started")),
+  PAGEORDER: panel("Organize pages", "3 pages", "Three numbered PDF pages with the delivery receipt selected",
+    `<div class="sheets">${miniPage(1,"Agreement")}${miniPage(2,"Receipt")}${miniPage(3,"Invoice")}</div>`),
+  SIGNEDDOC: panel("Signature request", "Complete", "Thomas Reyes signed the Harbor Point declaration on February 8",
+    '<div class="sign-paper">Declaration of Thomas Reyes<div><i>Thomas Reyes</i><span>Feb 8, 2027</span></div></div>' +
+    row(ok, "Thomas Reyes", "Signed on Feb 8 at 2:24 pm")),
+  BILLING: panel("Invoice 1042", "Harbor Point", "Harbor Point invoice for 600 dollars in time and 50 dollars in expenses",
+    entry("Review witness testimony", "1.5 hours at $400", "$600.00") +
+    entry("Delivery", "Expense", "$50.00") + entry("Balance due", "Invoice 1042", "$650.00")),
+  TRUSTLEDGER: panel("Harbor Point", "Client ledger", "Client ledger with a 5,000 dollar deposit and a 650 dollar payment",
+    entry("Deposit", "Feb 1 · Wire", "+$5,000") + entry("Invoice 1042", "Feb 28 · Payment", "−$650") +
+    entry("Balance", "Feb 28", "$4,350")),
+  AGECHART: panel("Receivables", "$3,100", "Receivables by age in the sample firm, with 1,250 dollars overdue by up to 30 days",
+    `<div class="age">${aging.map(([period, amount]) => `<span>${period}</span><div><i style="width:${amount/12.5}%"></i></div><b>$${amount.toLocaleString("en-US")}</b>`).join("")}</div>`),
+  CONNECTORS: panel("API token", "Intranet", "The intranet token has read access for cases, timesheets and expenses",
+    tokenRow("Cases", "Read") + tokenRow("Timesheets", "Read") + tokenRow("Expenses", "Read")),
+});
+

@@ -783,7 +783,7 @@ module.exports = [
     "menu": "Case Explorer",
     "blurb": "Every file in the case, one question away.",
     "title": "Every file in the case, one question away.",
-    "lead": "Every document of the matter in one place, and answers that name the document they come from.",
+    "lead": "Move between case files, filed emails and calendar events. Ask about a document and see where the answer comes from.",
     "description": "Case Explorer in Opus Juris: every document of the matter in one place, and answers about the case drawn from its files.",
     "stage": "FILES",
     "points": [
@@ -1052,11 +1052,501 @@ module.exports = [
       ],
       [
         "Client billing",
-        "Usage recorded per client, ready for the invoice."
+        "Review time and expenses, finalize invoices and follow payments by case."
       ],
       [
         "Private by design",
         "Each firm's data kept in its own private environment."
+      ]
+    ]
+  },
+  {
+    "slug": "case-management",
+    "menu": "Case Management",
+    "blurb": "Start with the case number.",
+    "title": "Start with the case number.",
+    "lead": "Open a case to see what is due, who has the assignment and which papers are on the way.",
+    "description": "Case Management in Opus Juris. Open a case to see what is due, who has the assignment and which papers are on the way.",
+    "stage": "CASELIVE",
+    "points": [
+      [
+        "Start with the client.",
+        "Open a case, give it a reference and add the email addresses that belong with it. Organize related cases into groups your firm names."
+      ],
+      [
+        "Follow the work.",
+        "Give each task a priority and a due date. Assign one person or several, add a note and mention the colleague who needs to see it."
+      ],
+      [
+        "Track service.",
+        "Mark a shipment as a subpoena to follow delivery and the response separately. Filter the list to find the papers still outstanding."
+      ]
+    ],
+    "sections": [
+      {
+        "title": "What needs a reply?",
+        "text": "Open the case calendar, search filed email or check the task notes before you call the client back.",
+        "links": [
+          [
+            "Case communications",
+            "case-communications"
+          ],
+          [
+            "Workflows",
+            "workflows"
+          ]
+        ]
+      }
+    ],
+    "details": [
+      [
+        "Case access.",
+        "The firm decides which cases each person can open. A task assignment does not change those permissions."
+      ],
+      [
+        "Time and expenses.",
+        "Enter work and costs against the case so billing can review both together."
+      ]
+    ]
+  },
+  {
+    "slug": "opus-juris-mini",
+    "menu": "Opus Juris Mini",
+    "blurb": "One shortcut to the file you need.",
+    "title": "One shortcut to the file you need.",
+    "lead": "Keep the case list, daily tasks, conversations and files in a compact Windows app.",
+    "description": "Opus Juris Mini in Opus Juris. Keep the case list, daily tasks, conversations and files in a compact Windows app.",
+    "stage": "MINIFIND",
+    "points": [
+      [
+        "Search from your keyboard.",
+        "Press Ctrl+Shift+J, type the five characters of the case reference and add a date or part of a file name. Choose your own shortcut in Settings."
+      ],
+      [
+        "Read and mark up a PDF.",
+        "Open a result in the built-in viewer, move a page or place a signature and date. Save a separate copy when you need the original."
+      ],
+      [
+        "Pick up where you left off.",
+        "Close Mini to the system tray. Bring it back from the tray or open a chat notification to reply without leaving your document."
+      ]
+    ],
+    "sections": [
+      {
+        "title": "A morning in Mini.",
+        "text": "Check the calendar, review the tasks due today and look over suggested time before saving a timesheet entry.",
+        "links": [
+          [
+            "Case Management",
+            "case-management"
+          ],
+          [
+            "PDF Tools",
+            "pdf-tools"
+          ]
+        ]
+      }
+    ],
+    "details": [
+      [
+        "Quick entries.",
+        "Start a task, time entry or expense from the search box. Review the form before you save it."
+      ],
+      [
+        "Firm access.",
+        "Members sign in with their firm account. A Viewer can use Cases and Case Explorer for the cases the firm has shared."
+      ]
+    ]
+  },
+  {
+    "slug": "case-communications",
+    "menu": "Case communications",
+    "blurb": "Find the email that set the date.",
+    "title": "Find the email that set the date.",
+    "lead": "Search filed messages and calendar events from the same case where you read the papers.",
+    "description": "Case communications in Opus Juris. Search filed messages and calendar events from the same case where you read the papers.",
+    "stage": "CASEMAIL",
+    "points": [
+      [
+        "File the right email.",
+        "Opus checks the case reference and the parties’ email addresses. When the match is unclear, review it before the message goes into a case."
+      ],
+      [
+        "Find a hearing.",
+        "Start a calendar entry with the five-character case reference. The event appears on the case calendar, where you can search the title, place and notes."
+      ],
+      [
+        "Ask a colleague.",
+        "In Mini, mention a person or tag a file in chat. Keep conversations with the case or the group working on it."
+      ]
+    ],
+    "sections": [
+      {
+        "title": "Which attachment did they send?",
+        "text": "Search for a word from the email, check who sent it and open the filed copy alongside the case documents.",
+        "links": [
+          [
+            "Case Explorer",
+            "case-explorer"
+          ],
+          [
+            "Opus Juris Mini",
+            "opus-juris-mini"
+          ]
+        ]
+      }
+    ],
+    "details": [
+      [
+        "Calendar views.",
+        "Choose a color for each calendar and switch calendars on or off. Use the day list or look across the week."
+      ],
+      [
+        "Case conversations.",
+        "Only people with access to the case can open its chat. Filing a message does not give anyone access to the mailbox."
+      ]
+    ]
+  },
+  {
+    "slug": "workflows",
+    "menu": "Workflows",
+    "blurb": "Give each step an owner.",
+    "title": "Give each step an owner.",
+    "lead": "Assign recurring work to a group and follow each task through review.",
+    "description": "Workflows in Opus Juris. Assign recurring work to a group and follow each task through review.",
+    "stage": "GROUPTASK",
+    "points": [
+      [
+        "Set the routine.",
+        "A Workflow Admin defines the steps and schedules recurring tasks for work the firm handles the same way each time."
+      ],
+      [
+        "Assign the group.",
+        "One shared task appears for the people assigned to it. Each new occurrence checks current group membership and case access."
+      ],
+      [
+        "Review the work.",
+        "Group leaders can filter by group and person, update priority and deadlines, and change assignments on the cases they can open."
+      ]
+    ],
+    "sections": [
+      {
+        "title": "When a deadline changes.",
+        "text": "The group leader can change the due date, leave instructions on the task and ask the group to review the revised papers.",
+        "links": [
+          [
+            "Case Management",
+            "case-management"
+          ],
+          [
+            "Case communications",
+            "case-communications"
+          ]
+        ]
+      }
+    ],
+    "details": [
+      [
+        "Multiple groups.",
+        "An attorney can lead the trial group and work on discovery with a different group. Firm administrators appoint the leaders."
+      ],
+      [
+        "Access checks.",
+        "Resolve missing case access before assigning the group. The assignment itself cannot open a case for a new person."
+      ]
+    ]
+  },
+  {
+    "slug": "pdf-tools",
+    "menu": "PDF Tools",
+    "blurb": "Put the record in order.",
+    "title": "Put the record in order.",
+    "lead": "Rearrange a production, make scans searchable and stamp the pages in Mini.",
+    "description": "PDF Tools in Opus Juris. Rearrange a production, make scans searchable and stamp the pages in Mini.",
+    "stage": "PAGEORDER",
+    "points": [
+      [
+        "See the whole document.",
+        "Open Organize Pages and zoom out to see the order. Select several pages, drag them together, rotate a scan or extract a separate file."
+      ],
+      [
+        "Prepare a copy.",
+        "Run text recognition on a scan, mark redactions, remove metadata or compress the file. Check the result before you share it."
+      ],
+      [
+        "Number the production.",
+        "Choose a Bates prefix, starting page, first number and number of digits. Set the type and margins, then apply the stamp."
+      ]
+    ],
+    "sections": [
+      {
+        "title": "Signing your own copy?",
+        "text": "Place a saved signature image and date on the page. For a client signature, send a signing request and follow its progress.",
+        "links": [
+          [
+            "E-Signature",
+            "electronic-signatures"
+          ],
+          [
+            "Opus Juris Mini",
+            "opus-juris-mini"
+          ]
+        ]
+      }
+    ],
+    "details": [
+      [
+        "From Case Explorer.",
+        "Open a PDF directly in the viewer from the case file list or from Mini’s floating search."
+      ],
+      [
+        "Save a copy.",
+        "Save updates the open file. Save As gives the edited version its own name."
+      ]
+    ]
+  },
+  {
+    "slug": "electronic-signatures",
+    "menu": "E-Signature",
+    "blurb": "Send one PDF for signature.",
+    "title": "Send one PDF for signature.",
+    "lead": "Set a place for each signature and signing date, then follow the request until everyone has signed.",
+    "description": "E-Signature in Opus Juris. Set a place for each signature and signing date, then follow the request until everyone has signed.",
+    "stage": "SIGNEDDOC",
+    "points": [
+      [
+        "Place the fields.",
+        "Enter each recipient’s name and email. Drag their signature and date fields into position, resize them on the page and review the request."
+      ],
+      [
+        "Sign in a browser.",
+        "Each recipient follows an email link to a signing page, draws a signature or adopts a typed one, fills the required fields and submits."
+      ],
+      [
+        "Keep the signed copy.",
+        "After everyone submits, Opus locks the final document and sends a completion notice. The sender can check the history of the request."
+      ]
+    ],
+    "sections": [
+      {
+        "title": "Who has opened it?",
+        "text": "Look up visits, signing times and the recorded IP addresses in the request history before following up with a signer.",
+        "links": [
+          [
+            "PDF Tools",
+            "pdf-tools"
+          ],
+          [
+            "Case Management",
+            "case-management"
+          ]
+        ]
+      }
+    ],
+    "details": [
+      [
+        "One place per signer.",
+        "Assign each field to its recipient, even when several people sign the same page."
+      ],
+      [
+        "Final review.",
+        "The recipient reviews the completed fields and selects Submit to finish signing."
+      ]
+    ]
+  },
+  {
+    "slug": "billing",
+    "menu": "Billing and payments",
+    "blurb": "From time entry to paid invoice.",
+    "title": "From time entry to paid invoice.",
+    "lead": "Review time and expenses by case, finalize an invoice and see the balance after each payment.",
+    "description": "Billing and payments in Opus Juris. Review time and expenses by case, finalize an invoice and see the balance after each payment.",
+    "stage": "BILLING",
+    "points": [
+      [
+        "Set the fee.",
+        "Start with a rate for each timekeeper and set different rates by case. Choose hourly, flat or contingency fees to match the engagement."
+      ],
+      [
+        "Check the draft.",
+        "Review individual services and expenses. Add the firm name and logo, then finalize a PDF for the client."
+      ],
+      [
+        "Follow the balance.",
+        "Record a payment against the invoice. Open the client view to see the cases you can access, their invoices, payments and remaining balances."
+      ]
+    ],
+    "sections": [
+      {
+        "title": "When is a flat fee earned?",
+        "text": "Choose a date or wait for confirmation that the work is complete. Save standard arrangements as templates for the next engagement.",
+        "links": [
+          [
+            "Trust Accounting",
+            "trust-accounting"
+          ],
+          [
+            "Reports",
+            "reports"
+          ]
+        ]
+      }
+    ],
+    "details": [
+      [
+        "Retainer agreements.",
+        "Billing Admins can keep a retainer with the client or a particular case, separate from the case files."
+      ],
+      [
+        "Billing access.",
+        "Billing Viewers can read case billing. Billing Admins can also update clients, rates, invoices and payments."
+      ]
+    ]
+  },
+  {
+    "slug": "trust-accounting",
+    "menu": "Trust Accounting",
+    "blurb": "A ledger for each client or case.",
+    "title": "A ledger for each client or case.",
+    "lead": "Record money received and paid out, follow each balance and reconcile the ledgers to the bank statement.",
+    "description": "Trust Accounting in Opus Juris. Record money received and paid out, follow each balance and reconcile the ledgers to the bank statement.",
+    "stage": "TRUSTLEDGER",
+    "points": [
+      [
+        "Choose the ledger.",
+        "Keep a client balance across cases or open a separate ledger for one case. Check the balance and transaction history before recording a payment."
+      ],
+      [
+        "Record the method.",
+        "Enter a check, wire or cash transaction. Record a disbursement back to the client or apply funds to an invoice with both trust and billing authority."
+      ],
+      [
+        "Reconcile three ways.",
+        "Compare the adjusted statement balance, the trust register and the total of the individual ledgers. Review differences before closing the period."
+      ]
+    ],
+    "sections": [
+      {
+        "title": "Keep the books connected.",
+        "text": "Link a ledger to an existing account or create a new one. You can also keep the ledger in Opus without an accounting connection.",
+        "links": [
+          [
+            "Billing and payments",
+            "billing"
+          ],
+          [
+            "Integrations",
+            "integrations"
+          ]
+        ]
+      }
+    ],
+    "details": [
+      [
+        "Separate permissions.",
+        "Billing Viewers and Billing Admins can read accessible balances. Recording transactions and reconciling require Trust Admin."
+      ],
+      [
+        "Bank activity.",
+        "A ledger entry records a transaction. The firm handles the movement of funds through its bank."
+      ]
+    ]
+  },
+  {
+    "slug": "reports",
+    "menu": "Reports",
+    "blurb": "What is still outstanding?",
+    "title": "What is still outstanding?",
+    "lead": "Follow unbilled work, invoices and collections, then open the entries behind the totals.",
+    "description": "Reports in Opus Juris. Follow unbilled work, invoices and collections, then open the entries behind the totals.",
+    "stage": "AGECHART",
+    "points": [
+      [
+        "Review time.",
+        "Select a person, a group or the firm. Compare hours by day and filter the detail by client, case or billing status."
+      ],
+      [
+        "Find overdue balances.",
+        "Review receivables by age or split the balance into services and expenses. Switch from responsible attorney to client or invoice."
+      ],
+      [
+        "Compare periods.",
+        "See work in progress, amounts billed and payments received. Check how much work remains ready to bill at the end of the period."
+      ]
+    ],
+    "sections": [
+      {
+        "title": "Who put in the hours?",
+        "text": "Review the work by timekeeper and see which cases accounted for the time. Export the detail to discuss it with the group.",
+        "links": [
+          [
+            "Billing and payments",
+            "billing"
+          ],
+          [
+            "Workflows",
+            "workflows"
+          ]
+        ]
+      }
+    ],
+    "details": [
+      [
+        "Access by permission.",
+        "Billing Admins and members with Reporting access can open reports for the cases they can see. Trust information requires additional access."
+      ],
+      [
+        "Partial payments.",
+        "When a receipt has no line allocations, the reports apply it to expenses first and fees second."
+      ]
+    ]
+  },
+  {
+    "slug": "integrations",
+    "menu": "Integrations",
+    "blurb": "Connect the systems you use.",
+    "title": "Connect the systems you use.",
+    "lead": "Bring calendars, case email and accounting into the firm’s daily work, and give internal tools access through the API.",
+    "description": "Integrations in Opus Juris. Bring calendars, case email and accounting into the firm’s daily work, and give internal tools access through the API.",
+    "stage": "CONNECTORS",
+    "points": [
+      [
+        "Connect calendars.",
+        "Show several shared calendars together. Select a writable calendar to add or change events, or subscribe to a read-only feed."
+      ],
+      [
+        "Connect a mailbox.",
+        "Mini checks new inbox and sent messages while it runs. Review uncertain matches and search for older messages to file by hand."
+      ],
+      [
+        "Connect the books.",
+        "A firm administrator connects the accounting company. With billing access, link cases to customers and post finalized invoices to the linked company."
+      ]
+    ],
+    "sections": [
+      {
+        "title": "Give the intranet its own access.",
+        "text": "Create an API token in the portal, choose which records it can read or change, and update its permissions or revoke it when needed.",
+        "links": [
+          [
+            "Case communications",
+            "case-communications"
+          ],
+          [
+            "Billing and payments",
+            "billing"
+          ]
+        ]
+      }
+    ],
+    "details": [
+      [
+        "Calendar options.",
+        "Connect through a calendar API or CalDAV, or add an iCalendar feed for viewing only."
+      ],
+      [
+        "API permissions.",
+        "Choose access for cases, tasks, timesheets, expenses, shipping and subpoenas. A token stays within the permissions of its owner."
       ]
     ]
   }
